@@ -1,0 +1,94 @@
+# VA-CfC affect and urge evaluation
+
+This repository evaluates continuous valence and arousal (VA) and follow-up and recall urges on the supplied synthetic trajectory corpus. The primary experiment uses the provided split hints and evaluates predictions at recorded probes. A separate leave-one-scenario-out experiment measures sensitivity to unseen scenario families.
+
+## Environment
+
+Use Python 3.11 on CPU. The recorded training environment used Python 3.11.9, PyTorch 2.13.0+cpu, NumPy 2.3.5 and ncps 1.0.1. From the repository root, create and activate a virtual environment and install the pinned dependencies.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+~~~
+
+The reference runtime, evaluator and timing diagnostic use the Python standard library. Training and baseline fitting require the packages above. The CPU wheel index is included in requirements.txt.
+
+## Data and provenance
+
+- `data/trajectories.jsonl` contains 226 trajectories with recorded events, probe targets and split hints. There are 154 training, 33 validation and 39 test trajectories, with 118 test probes.
+- `data/factory.json` contains the supplied factory weights from the kit’s `weights/va_cfc_v3_2_weights.json`. The trajectories originate from `training/07_dual_axis_va_cfc_v3_2.jsonl`. The pure Python runtime in `reference/dsh_semantic_va_cfc_pure.py` is the supplied reference. Factory weights are evaluated as provided and are not retrained in this experiment.
+- Targets are ordered as valence, arousal, follow-up and recall. Event order is preserved, including when a probe and a subsequent sent event share a timestamp. Predictions use events available at the probe.
+- The test set contains all 12 scenario families. Twelve of 39 test trajectories share an event, pulse and zone sequence with training when timing is omitted. The sequences can differ in time of day and intervals. This limits claims about independent generalization.
+
+## Reproduce
+
+Run from the repository root. Existing result files are overwritten by the corresponding scripts.
+
+~~~powershell
+python baselines.py
+python learned.py --epochs 200
+python evaluate.py --strict
+python -m unittest discover -s tests -v
+~~~
+
+The learned experiment fits VA-CfC, GRU and standard CfC with seeds 42, 102 and 202. Validation loss selects the checkpoint. Training uses one CPU thread per process. Predictions and checkpoints are saved under `results/`. The baseline script fits the fixed schedule and an exponential linear model using training and validation data.
+
+The evaluator regenerates factory and zero-hidden-state predictions, validates exact test-probe coverage and scores all available prediction files. Strict mode requires all 13 model/seed pairs. Use `python evaluate.py --strict --reuse` to score existing factory and ablation predictions without regenerating them. Results are in `results/metrics.csv` and `results/metrics_summary.json`.
+
+Additional diagnostics can be run separately.
+
+~~~powershell
+python audit_timing.py
+python generalization.py --workers 3
+~~~
+
+The timing experiment uses hourly hooks from 08:00 through 20:00 at UTC+08, one-second probes for three hours, and no partner replies. The original condition sends an acknowledgement after five seconds with `expectsReply` absent. The closed condition sets it to false. The no-feedback condition records eligible seconds and inclusive windows. Independent no-sent probes at 6, 24, 48 and 72 hours measure potential reactivation. The experiment is diagnostic and has no ground-truth timing labels.
+
+The leave-one-scenario-out script excludes each scenario from both training and validation, then evaluates that scenario's original test probes. It saves `results/generalization_summary.json` and `results/generalization_predictions.csv`. This is a separate experiment with new fitted weights for each fold.
+
+## Primary test results
+
+VA MAE is the mean of valence and arousal absolute errors over pooled probes. Urge classification uses the intrinsic pre-guard score at threshold 0.45. Learned results show mean and population standard deviation across three seeds.
+
+| Model | VA MAE | Follow-up F1 | Recall F1 |
+| --- | ---: | ---: | ---: |
+| Factory | 0.02653 | 1.000 | 1.000 |
+| Zero hidden state | 0.21074 | 0.000 | 0.952 |
+| Fixed schedule | — | 1.000 | 0.800 |
+| Exponential | 0.05974 | 0.929 | 1.000 |
+| VA-CfC | 0.02649 ± 0.00206 | 1.000 | 1.000 |
+| GRU | 0.02946 ± 0.00219 | 1.000 | 1.000 |
+| Standard CfC | 0.02064 ± 0.00110 | 1.000 | 1.000 |
+
+Standard CfC has the lowest VA error on the primary split. Fixed scheduling also achieves perfect follow-up F1 on this small test set. The test set has only 13 positive follow-up and 10 positive recall probes, so these scores have limited resolution.
+
+The summary includes paired trajectory bootstrap intervals for VA-CfC minus each comparator's mean VA MAE. Each trajectory receives equal weight in this comparison, and seed losses are averaged before resampling. The 5,000 resamples quantify variation across the observed trajectories conditional on the fitted models. They do not account for uncertainty in the synthetic labels or the choice of model family.
+
+## Limitations
+
+The supplied corpus is synthetic and highly structured. Shared templates and scenario families can make random or supplied splits optimistic. Leave-one-scenario-out results are provided to examine this limitation. Neither experiment establishes performance on real conversations. Pre-guard urge scores do not measure the final action under sleep, alarm or clue-delivery guards. The timing simulation illustrates behavior under specified inputs and acknowledgement conventions and cannot establish appropriate intervention times.
+
+## Held-out scenario results
+
+Each fold removes one scenario from training and validation and scores only that scenario’s original test probes. Scores below average the three seed-level pooled scores across all 118 test probes.
+
+| Model | VA MAE | Follow-up F1 | Recall F1 |
+| --- | ---: | ---: | ---: |
+| VA-CfC | 0.14599 | 0.4414 | 0.5094 |
+| GRU | 0.13270 | 0.4480 | 0.6661 |
+| Standard CfC | 0.15222 | 0.4364 | 0.5544 |
+
+These results show substantial degradation on unseen scenario families. GRU has the lowest VA error and highest recall F1 in this experiment. The folds share training data and the synthetic scenarios are not independent real-world samples.
+
+## Timing observations
+
+At 15:00 local time, the first follow-up fires after 395 seconds. Over the three-hour simulation the original acknowledgement convention produces four fires, while explicitly setting `expectsReply=false` produces one. The first latency is unchanged. Across the 13 hourly starts, first latency varies with time of day and the 08:00 start has no fire within three hours. Independent no-sent probes still yield eligible follow-ups at 6 hours in 7 of 13 starts and at 24, 48 and 72 hours in 6 of 13 starts each. These are diagnostic observations under the specified simulation.
+
+## Paper
+
+The accompanying paper is in `output/pdf/va-cfc.pdf`. With Tectonic installed, reproduce it from the repository root.
+
+~~~powershell
+tectonic -o output/pdf paper/va-cfc.tex
+~~~

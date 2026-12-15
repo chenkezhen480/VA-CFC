@@ -1,0 +1,101 @@
+{
+  "epochs": 200,
+  "optimizer": "AdamW",
+  "lr": 0.008,
+  "weightDecay": 0.001,
+  "cosineEtaMin": 0.0004,
+  "gradientClip": 1.5,
+  "threads": 1,
+  "python": "3.11.9",
+  "torch": "2.13.0+cpu",
+  "ncps": "1.0.1",
+  "runtimeMaxError": 5.0067901611328125e-05,
+  "splitCounts": {
+    "train": 154,
+    "val": 33,
+    "test": 39
+  },
+  "runs": [
+    {
+      "model": "va_cfc",
+      "seed": 42,
+      "parameters": 5364,
+      "selectedEpoch": 200,
+      "validationLoss": 0.0031068800017237663,
+      "trainingLossBeforeSelectedStep": 0.002971838228404522,
+      "seconds": 1.8658637999906205
+    },
+    {
+      "model": "va_cfc",
+      "seed": 102,
+      "parameters": 5364,
+      "selectedEpoch": 200,
+      "validationLoss": 0.0037173849996179342,
+      "trainingLossBeforeSelectedStep": 0.003488037269562483,
+      "seconds": 1.7951548999990337
+    },
+    {
+      "model": "va_cfc",
+      "seed": 202,
+      "parameters": 5364,
+      "selectedEpoch": 200,
+      "validationLoss": 0.003186751389876008,
+      "trainingLossBeforeSelectedStep": 0.0029234648682177067,
+      "seconds": 1.6841737000504509
+    },
+    {
+      "model": "gru",
+      "seed": 42,
+      "parameters": 3676,
+      "selectedEpoch": 200,
+      "validationLoss": 0.004041757434606552,
+      "trainingLossBeforeSelectedStep": 0.0030085148755460978,
+      "seconds": 1.0821607999969274
+    },
+    {
+      "model": "gru",
+      "seed": 102,
+      "parameters": 3676,
+      "selectedEpoch": 200,
+      "validationLoss": 0.006848646327853203,
+      "trainingLossBeforeSelectedStep": 0.0028158777859061956,
+      "seconds": 1.1338611000101082
+    },
+    {
+      "model": "gru",
+      "seed": 202,
+      "parameters": 3676,
+      "selectedEpoch": 200,
+      "validationLoss": 0.004692113026976585,
+      "trainingLossBeforeSelectedStep": 0.003485538065433502,
+      "seconds": 1.0824526000069454
+    },
+    {
+      "model": "cfc",
+      "seed": 42,
+      "parameters": 5300,
+      "selectedEpoch": 200,
+      "validationLoss": 0.0032581936102360487,
+      "trainingLossBeforeSelectedStep": 0.00306748622097075,
+      "seconds": 1.4295949999941513
+    },
+    {
+      "model": "cfc",
+      "seed": 102,
+      "parameters": 5300,
+      "selectedEpoch": 200,
+      "validationLoss": 0.003518933430314064,
+      "trainingLossBeforeSelectedStep": 0.0033138280268758535,
+      "seconds": 1.5096871000132523
+    },
+    {
+      "model": "cfc",
+      "seed": 202,
+      "parameters": 5300,
+      "selectedEpoch": 200,
+      "validationLoss": 0.0032334327697753906,
+      "trainingLossBeforeSelectedStep": 0.0029083508998155594,
+      "seconds": 1.503518199955579
+    }
+  ]
+}
