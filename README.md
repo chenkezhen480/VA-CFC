@@ -41,6 +41,7 @@ Additional diagnostics can be run separately.
 ~~~powershell
 python audit_timing.py
 python generalization.py --workers 3
+python supplemental.py
 ~~~
 
 The timing experiment uses hourly hooks from 08:00 through 20:00 at UTC+08, one-second probes for three hours, and no partner replies. The original condition sends an acknowledgement after five seconds with `expectsReply` absent. The closed condition sets it to false. The no-feedback condition records eligible seconds and inclusive windows. Independent no-sent probes at 6, 24, 48 and 72 hours measure potential reactivation. The experiment is diagnostic and has no ground-truth timing labels.
@@ -71,15 +72,17 @@ The supplied corpus is synthetic and highly structured. Shared templates and sce
 
 ## Held-out scenario results
 
-Each fold removes one scenario from training and validation and scores only that scenario’s original test probes. Scores below average the three seed-level pooled scores across all 118 test probes.
+Each fold removes one scenario from training and validation and scores only that scenario’s original test probes. The recurrent rows average the three seed-level pooled scores across all 118 test probes. The exploratory simple baselines are refitted for every fold. Run `python supplemental.py` after the scenario evaluation for per-fold support and a common set of replay guards.
 
-| Model | VA MAE | Follow-up F1 | Recall F1 |
-| --- | ---: | ---: | ---: |
-| VA-CfC | 0.14599 | 0.4414 | 0.5094 |
-| GRU | 0.13270 | 0.4480 | 0.6661 |
-| Standard CfC | 0.15222 | 0.4364 | 0.5544 |
+| Model | VA MAE | Follow-up F1 | Recall F1 | Guarded follow-up F1 | Guarded recall F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed | — | 0.455 | 0.800 | 0.455 | 0.800 |
+| Exponential | 0.1900 | 0.250 | 0.800 | 0.400 | 0.800 |
+| VA-CfC | 0.1460 | 0.441 | 0.509 | 0.455 | 0.546 |
+| GRU | 0.1327 | 0.448 | 0.666 | 0.455 | 0.677 |
+| Standard CfC | 0.1522 | 0.436 | 0.554 | 0.455 | 0.554 |
 
-These results show substantial degradation on unseen scenario families. GRU has the lowest VA error and highest recall F1 in this experiment. The folds share training data and the synthetic scenarios are not independent real-world samples.
+The GRU achieved the lowest affect error. The two simple baselines had the highest recall F1. Guarded scores use the same recorded history and apply the runtime constraints before scoring. They do not simulate how different actions would change later events. The anxious follow-up family accounts for 12 of 13 positive test probes for follow-up. Leaving it out removes all ranking sequences from training.
 
 ## Timing observations
 
@@ -87,7 +90,7 @@ At 15:00 local time, the first follow-up fires after 395 seconds. Over the three
 
 ## Paper
 
-The accompanying paper is in `output/pdf/va-cfc.pdf`. With Tectonic installed, reproduce it from the repository root.
+The [v1 manuscript](output/pdf/va-cfc.pdf) is accompanied by the [LaTeX source](paper/va-cfc.tex) and [standalone source archive](output/arxiv/va-cfc-v1-source.zip). With Tectonic installed, reproduce it from the repository root.
 
 ~~~powershell
 tectonic -o output/pdf paper/va-cfc.tex

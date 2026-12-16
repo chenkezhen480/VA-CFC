@@ -99,10 +99,7 @@ def predict(model_name, trajectories, config=None):
     return rows
 
 
-def fit():
-    data = [json.loads(line) for line in (ROOT / "data/trajectories.jsonl").read_text(encoding="utf8").splitlines()]
-    train = [t for t in data if t["split_hint"] == "train"]
-    val = [t for t in data if t["split_hint"] == "val"]
+def fit_config(train, val):
     def targets(ts):
         return np.asarray([t["targets"][e["ts"]] for t in ts for e in t["events"] if e["type"] == "probe"])
     yt, yv = targets(train), targets(val)
@@ -134,6 +131,14 @@ def fit():
                 best = loss, dict(taus=taus, ridge=penalty, weights=weights.tolist(), validation_mse=loss)
     config = dict(fixed=fixed, exponential=best[1],
                   method="Fixed grid minimizes train action MSE; exponential ridge fits train and selects time constants and penalty by validation joint MSE. Times in minutes. Scores clipped to valid ranges. Threshold 0.45. Scores are intrinsic pre-guard predictions. Clue validity follows reference event registration, expiration and delivered IDs.")
+    return config
+
+
+def fit():
+    data = [json.loads(line) for line in (ROOT / "data/trajectories.jsonl").read_text(encoding="utf8").splitlines()]
+    train = [t for t in data if t["split_hint"] == "train"]
+    val = [t for t in data if t["split_hint"] == "val"]
+    config = fit_config(train, val)
     CONFIG.write_text(json.dumps(config, indent=2), encoding="utf8")
     test = [t for t in data if t["split_hint"] == "test"]
     with (ROOT / "results/baseline_predictions.csv").open("w", newline="", encoding="utf8") as f:
@@ -141,7 +146,7 @@ def fit():
         writer.writeheader()
         for name in ("fixed", "exponential"):
             writer.writerows(predict(name, test, config))
-    print("fixed", fixed, "exponential validation MSE", best[0])
+    print("fixed", config["fixed"], "exponential validation MSE", config["exponential"]["validation_mse"])
 
 
 if __name__ == "__main__":

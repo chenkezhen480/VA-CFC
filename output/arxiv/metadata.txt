@@ -1,0 +1,14 @@
+Title
+VA-CfC for Proactive Agent Scheduling: A Synthetic Replay Study
+
+Authors
+Kezhen Chen (Independent Researcher)
+
+Abstract
+When should a conversational agent follow up on an unanswered message or bring up a remembered event? We study this scheduling problem using VA-CfC, a recurrent model that uses elapsed time to predict valence, arousal and two action scores. We compare it with standard CfC, a time-aware GRU, a fixed scheduler and exponentially decaying features on 226 synthetic trajectories. On the regular split, all three recurrent models reach F1 = 1.00 on both binary tasks before runtime constraints at 118 labeled probes. Standard CfC has the lowest mean absolute error for affect (0.0206). When each scenario family is excluded from training and validation in turn, the GRU has the lowest affect error (0.1327). A fixed rule matches the recurrent models on follow-up F1 after common runtime constraints (0.455) and exceeds them on memory recall F1 (0.800). The results show how template overlap and controller rules shape apparent performance. They provide no evidence of a consistent advantage for the modified cell or of effectiveness in live conversations.
+
+Comments
+8 pages, 1 figure, 2 tables
+
+Suggested primary category
+cs.LG (Machine Learning)

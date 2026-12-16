@@ -2,24 +2,25 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
 \usepackage{fancyhdr}
-\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=black,urlcolor=blue,pdfauthor={Kezhen Chen},pdftitle={VA-CfC for Proactive Agent Scheduling: A Synthetic Replay Study}}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{VA-CfC \quad Anonymous working draft}
-\rhead{Synthetic replay study}
+\lhead{Kezhen Chen}
+\rhead{Preprint v1}
 \cfoot{\thepage}
 \setlength{\headheight}{14pt}
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
-\title{VA-CfC: Continuous-Time Affective State for Proactive Agent Scheduling}
-\author{Anonymous working draft}
+\title{VA-CfC for Proactive Agent Scheduling: A Synthetic Replay Study}
+\author{Kezhen Chen\\\small Independent Researcher}
 \date{}
 \begin{document}
+
 \maketitle
 \begin{abstract}
-Proactive conversational agents must decide when an intervention is appropriate after an event, while respecting the changing context of a conversation. This study examines a compact recurrent state with explicit elapsed-time conditioning and separate readouts for valence, arousal, follow-up and recall. We evaluate a modified closed-form continuous-time cell (VA-CfC) on synthetic event replays against a standard CfC cell, a time-aware GRU, fixed scheduling and exponentially decaying features. The regular split contains 39 test trajectories and 118 probes. All three learned recurrent models attain perfect action F1 on these probes at the chosen threshold. Standard CfC obtains lower mean affect error than VA-CfC, while a hidden-state ablation performs substantially worse. On 12 held-out scenario folds, performance deteriorates for all recurrent models. GRU with time has the lowest affect MAE (0.1327), and the modified cell has no consistent advantage. These results establish behavior on a small, template-based replay corpus. They do not establish deployment effectiveness or a benefit from the modified cell.
+When should a conversational agent follow up on an unanswered message or bring up a remembered event? We study this scheduling problem using VA-CfC, a recurrent model that uses elapsed time to predict valence, arousal and two action scores. We compare it with standard CfC, a time-aware GRU, a fixed scheduler and exponentially decaying features on 226 synthetic trajectories. On the regular split, all three recurrent models reach F1 = 1.00 on both binary tasks before runtime constraints at 118 labeled probes. Standard CfC has the lowest mean absolute error for affect (0.0206). When each scenario family is excluded from training and validation in turn, the GRU has the lowest affect error (0.1327). A fixed rule matches the recurrent models on follow-up F1 after common runtime constraints (0.455) and exceeds them on memory recall F1 (0.800). The results show how template overlap and controller rules shape apparent performance. They provide no evidence of a consistent advantage for the modified cell or of effectiveness in live conversations.
 \end{abstract}
-\textbf{Keywords}\quad proactive agents; continuous-time networks; affective state; event replay
+\textbf{Keywords}\quad proactive agents, continuous-time networks, affective state, event replay
 
 \section{Introduction}
 A conversational agent that initiates a follow-up faces a timing problem. An immediate response may be premature, a later response may be unwelcome, and a saved clue may become relevant again. A scheduler can use elapsed time, event history and explicit constraints such as clue validity. The challenge is to distinguish these sources of information and measure what a recurrent state contributes.
@@ -29,7 +30,7 @@ We study a model that represents conversational context through a 24-dimensional
 Our questions are whether the state can reproduce the corpus targets, whether a modified time update improves on standard recurrent alternatives, and whether the result survives changes in scenario structure. The main contribution is an auditable comparison of implementations and evaluation protocols. We also examine the distinction between scores at isolated probes and behavior when actions feed back into the event stream.
 
 \subsection{Scope}
-The study uses supplied synthetic trajectories and reference weights. It includes no human participants, live conversations or deployment outcomes. An external language model is not used to generate or evaluate the reported predictions. Appraisal of natural language and periodic training on real interaction data remain future work.
+The evaluation uses synthetic events and fixed replay targets. It excludes live conversations, language-model appraisal and online personalization.
 \section{Related work}
 Recurrent neural networks summarize sequential inputs in a hidden representation. The gated recurrent unit introduced by Cho et al. provides a discrete recurrent comparison \cite{cho}. In this study the GRU receives elapsed time as an additional input, which gives it access to the same timing information.
 
@@ -38,10 +39,9 @@ Hasani et al. describe closed-form continuous-time neural models and motivate ti
 Work on proactive conversation has explored internal deliberation for deciding when to speak \cite{liu}. Explicit state dynamics have also been investigated for controlling long-horizon agent behavior \cite{subaharan}. Multi-party benchmarks examine the timing of contributions in conversational settings \cite{wang}. The present experiment addresses a narrower question using labeled event replays. It does not measure conversational quality in those settings.
 
 \section{Method}
-\subsection{Event representation}
-Each trajectory contains timestamped events and probes. Events include emotional hooks, replies, follow-up sends, closure, busy declarations and clue-related events. A factual state tracker maintains the active clue, expiry and delivery records, and flags for the interaction. These records are updated from observed events.
+Each trajectory contains timestamped events and probes. A hook marks an outgoing message for which the agent expects a reply. A clue is a memory item available for possible mention. Follow-up means contacting the partner again while a reply is pending. Recall means bringing up an available clue. The tracker records replies, explicit closure, busy declarations, sent messages, clue expiry and prior deliveries. A probe is a read-only query at a particular time. It uses zero message pulses and zero event indicators, while the clue and time features reflect the query time.
 
-At an event or probe, the model receives a vector $x\in\mathbb{R}^{10}$. Its coordinates are valence and arousal pulses, hook and reply/closure indicators, a follow-up-sent indicator, a valid-clue indicator, clue valence and urgency, and sine and cosine encodings of local time. Missing pulse coordinates default to zero in the training event encoder unless an event-specific default applies. Inactive clue features are zero. Time differences are measured in hours. Real events receive a minimum time step of 0.25 hours to preserve their impulse contribution. Probes read from the most recent event state and do not modify that state.
+At each event or probe, the model receives a vector $x\in\mathbb{R}^{10}$. Its coordinates are valence and arousal pulses, hook and reply/closure indicators, a follow-up-sent indicator, a valid-clue indicator, clue valence and urgency, and sine and cosine encodings of local time. Missing pulse coordinates default to zero in the training event encoder unless an event-specific default applies. Inactive clue features are zero. Time differences are measured in hours. The first event uses 0.25 hours. Later events use the larger of 0.25 hours and the time since the previous event. Probes read from the most recent event state and do not modify that state.
 
 \subsection{Modified cell}
 Let $h$ be the previous hidden state and $\Delta\geq0$ the elapsed time. A shared backbone computes
@@ -56,7 +56,7 @@ With $g=\sigma(r\Delta+W_bz+b_b)$ and $d=\exp(-r\Delta)$, the update is
 \[
  h' = d\odot h+(1-d)\odot[(1-g)\odot f_1+g\odot f_2].
 \]
-All products are elementwise. The backbone has width 32 and the hidden state has width 24. The update is evaluated directly for each elapsed time.
+The symbol $\odot$ denotes elementwise multiplication. The backbone has width 32 and the hidden state has width 24. We evaluate the update directly at each elapsed time. Time-of-day features have minute resolution, whereas elapsed time has second resolution. There is no assumption that splitting an interval into two updates produces the same state as one update over the full interval.
 \subsection{Readouts and decision protocol}
 A two-output affect head maps the updated state to valence and arousal,
 \[
@@ -68,7 +68,7 @@ A second head receives the hidden state, affect outputs and three clue features,
 \]
 Here $c$ contains validity, clue valence and clue urgency. Each head uses a linear layer, layer normalization, GELU and a final linear layer. The outputs are bounded in $[-1,1]$ for affect and $[0,1]$ for urges.
 
-At a probe, the network computes a temporary transition from the last event state using the probe time. The temporary state is discarded. Thus repeated probes cannot themselves accumulate recurrent history. The evaluation thresholds each urge at 0.45. These intrinsic scores precede any runtime action guards. A deployed controller may also suppress actions according to factual constraints. Such suppression is outside the probe F1 calculation.
+At a probe, the network computes a temporary state from the last event and the full elapsed interval, with no minimum duration. It discards this state after readout. Repeated probes therefore leave future predictions unchanged. We threshold the two scores independently at 0.45. Table~1 reports the resulting binary predictions. Table~2 also reports predictions after a shared set of runtime constraints, which we call guards.
 
 \subsection{Comparators}
 \begin{itemize}
@@ -80,24 +80,32 @@ At a probe, the network computes a temporary transition from the last event stat
 \end{itemize}
 The learned models have 5,364, 5,300 and 3,676 parameters for VA-CfC, standard CfC and GRU respectively. Parameter counts differ, so the comparison does not isolate architecture at equal capacity.
 \section{Experimental setup}
-The corpus contains 226 synthetic trajectories, split by the supplied hints into 154 training, 33 validation and 39 test trajectories. Each trajectory is replayed in timestamp order. The test set contains 118 probes. Labels comprise two continuous affect coordinates and two binary urge targets. Some trajectories also specify an ordering of four follow-up probes.
+The corpus consists of 226 trajectories generated with seed 2026 by \texttt{generate\_va\_dataset} in the reference training script. Twelve scenario templates specify event sequences, timing ranges, affect targets and binary decisions. For example, the anxious follow-up template marks a probe 2--3 minutes after a hook as too early and sets a positive target at 13--17 minutes. This encodes a design choice about timing. The regular split contains 154 training, 33 validation and 39 test trajectories with 118 test probes. We replay events in recorded order. When a probe and a send share a timestamp, the probe precedes the send.
 
 The three recurrent architectures are trained with seeds 42, 102 and 202 for 200 epochs. Training uses AdamW with learning rate 0.008, weight decay 0.001, cosine annealing to 0.0004 and gradient clipping at 1.5. The selected checkpoint minimizes validation loss. The loss combines smooth L1 affect error with weight 1.5, binary cross-entropy on urges, and a margin ranking penalty with weight 0.8 where order labels exist. The ranking term operates on adjacent ordered probes using separate margins for arousal and follow-up urge. Loss is normalized by the number of target coordinates and ranking comparisons.
 
-Training runs on CPU with one PyTorch thread. The recorded environment uses Python 3.11.9, PyTorch 2.13.0 and ncps 1.0.1. A runtime parity check compares the tensor implementation with the pure-Python reference under the supplied factory weights. The maximum absolute discrepancy is approximately $5.01\times10^{-5}$.
+Training runs on CPU with one PyTorch thread. The recorded environment uses Python 3.11.9, PyTorch 2.13.0 and ncps 1.0.1. A runtime parity check compares the tensor implementation with the pure-Python reference under the supplied factory weights. The reference rounds its outputs to four decimal places. Over 677 probes, the maximum absolute discrepancy is approximately $5.01\times10^{-5}$.
 
 \subsection{Metrics and uncertainty}
-For each probe, affect error is the mean of absolute valence and arousal errors. Reported MAE pools probes. Precision, recall and F1 are computed separately for follow-up and recall using the 0.45 threshold. Undefined classification ratios are set to zero. Results for learned models are means across seeds, with population standard deviation across seeds where shown.
+For each probe, affect error is the mean of absolute valence and arousal errors. Reported MAE pools probes. Precision, recall and F1 are computed separately for follow-up and recall using the 0.45 threshold. Undefined classification ratios are set to zero. Results for retrained VA-CfC, standard CfC and GRU models are means across three seeds, with population standard deviation across seeds where shown. Factory and zero-state rows use the same supplied fixed weights.
 
-For paired uncertainty, we first average probe errors within each trajectory and then average across seeds for each model. We compute the difference between VA-CfC and each comparator per trajectory. A paired bootstrap resamples the 39 trajectories 5,000 times with a fixed random seed. The 2.5 and 97.5 percentiles form an interval. This estimand weights trajectories equally and can differ from the pooled-probe MAE in the table. The interval describes resampling of this corpus, with trained models held fixed. It does not capture uncertainty about new domains.
+For the paired analysis, we first average probe errors within each trajectory, then across seeds. We draw 5,000 bootstrap samples of 39 paired trajectory differences with replacement (seed 20261215). We report the 2.5th and 97.5th percentiles. This analysis weights trajectories equally and conditions on the fitted models and observed templates.
 
 \subsection{Reproduction}
-The repository contains the replay data, reference implementation, baseline fitting, learned training and evaluation scripts. From the repository root, run \texttt{python baselines.py}, \texttt{python learned.py --epochs 200}, and \texttt{python evaluate.py --strict}. The scripts write predictions and metrics under \texttt{results/}. The reference and local dependencies must be available as described by the repository environment. The evaluation script validates prediction keys and ranges.
+The following commands reproduce the regular split, scenario exclusions, shared guards and timing diagnostics from the research repository. The evaluation checks prediction keys and ranges.
+\begin{verbatim}
+python baselines.py
+python learned.py --epochs 200
+python evaluate.py --strict
+python generalization.py --workers 3
+python supplemental.py
+python audit_timing.py
+\end{verbatim}
 \section{Results}
 \subsection{Regular split}
 \begin{table}[htbp]
 \centering
-\caption{Pooled-probe test results. Neural rows average three seeds. Lower MAE is better.}
+\caption{Regular split, before guards. Retrained networks show mean and population standard deviation of affect MAE across three seeds. Factory and zero-state rows use one supplied checkpoint.}
 \begin{tabular}{lrrr}
 \toprule
 Model & Affect MAE & Follow-up F1 & Recall F1\\
@@ -116,11 +124,11 @@ Standard CfC has the lowest pooled affect MAE. The VA-CfC and factory results ar
 
 There are 13 positive follow-up and 10 positive recall labels among the 118 probes. Perfect F1 for the recurrent models leaves little room to distinguish them on this split. Fixed scheduling also achieves perfect follow-up F1. Consequently, action F1 alone offers limited evidence of a benefit from the modified update.
 
-The paired trajectory-weighted difference in affect MAE for VA-CfC minus standard CfC is 0.00439, with a 95\% interval of [0.00007, 0.00837]. Against GRU the difference is -0.00415, with interval [-0.00986, 0.00158]. Against exponential features it is -0.02349, with interval [-0.03298, -0.01397]. These intervals are conditional on the fitted models and the synthetic sample.
+The paired trajectory-weighted difference in affect MAE for VA-CfC minus standard CfC is 0.00439 (0.00585 with equal probe weights), with a 95\% interval of [0.00007, 0.00837]. Against GRU the difference is -0.00415, with interval [-0.00986, 0.00158]. Against exponential features it is -0.02349, with interval [-0.03298, -0.01397]. These intervals are conditional on the fitted models and the synthetic sample.
 
 \begin{figure}[htbp]
 \centering
-\begin{tabular}{lrr}
+\begin{tabular}{lll}
 \toprule
  & Regular & Held-out \\
 \midrule
@@ -129,58 +137,66 @@ VA-CfC & \rule{7.07mm}{2mm} 0.0265 & \rule{38.93mm}{2mm} 0.1460 \\
 GRU + time & \rule{7.87mm}{2mm} 0.0295 & \rule{35.39mm}{2mm} 0.1327 \\
 \bottomrule
 \end{tabular}
-\caption{Pooled affect MAE on the regular and held-out scenario evaluations. Bars share a scale of 2.667 mm per 0.01 MAE. Values average three seeds.}
+\caption{Affect MAE averaged over three seeds. The same scale is used in both columns. Shorter bars indicate lower error.}
 \end{figure}
 \subsection{What the regular split measures}
-The split separates trajectory instances, while scenario templates recur across splits. Timing and pulse variation can produce distinct instances with similar event structure. A model may therefore learn the templates and their target conventions. The regular split measures interpolation within this corpus. It provides no direct estimate of performance on novel conversational patterns.
+All 12 templates appear in every partition of the regular split. Ignoring timing, 12 of the 39 test trajectories have the same ordered event types, input pulses and zone tags as a training trajectory. The models do not receive zone tags. This overlap limits the evaluation to interpolation within the template collection.
 
 \subsection{Probe scores and trajectories}
 An isolated probe asks what the model predicts given the observed event history. A trajectory-level policy additionally determines which events occur next. When a follow-up is sent, its timestamp and feedback can alter subsequent state. The replay F1 scores use the recorded history and do not evaluate the distribution of histories induced by a policy.
 \subsection{Held-out scenario stress test}
-To test transfer across template types, we ran 12 folds. For each fold, the corresponding scenario type was excluded from both the original training and validation sets. The model was trained for 200 epochs using the same recipe and selected on the remaining validation data. Predictions were collected only for the original test probes belonging to the excluded type. Pooling those predictions across folds yields the same 118 test probes per seed. The three seeds were evaluated independently. This experiment required 108 fits across the three architectures.
+For each of the 12 scenario families, we removed all its trajectories from both training and validation. We fitted the three recurrent models with the same training recipe and evaluated only the original test probes from the omitted family. The 108 fits yield 118 pooled predictions per model and seed. We separately refitted the fixed and exponential baselines in each fold as an exploratory comparison.
 
 \begin{table}[htbp]
 \centering
-\caption{Held-out scenario results, averaged across seeds after pooling test probes across folds.}
-\begin{tabular}{lrrr}
+\caption{Scenario exclusion. Each F1 score pools the same 118 test probes before averaging across seeds for recurrent models. Guarded predictions use recorded histories throughout.}
+\small
+\begin{tabular}{lrrrrr}
 \toprule
-Model & Affect MAE & Follow-up F1 & Recall F1 \\
+ & & \multicolumn{2}{c}{Raw F1} & \multicolumn{2}{c}{Guarded F1}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Method & VA MAE & Follow-up & Recall & Follow-up & Recall \\
 \midrule
-VA-CfC & 0.1460 & 0.441 & 0.509 \\
-Standard CfC & 0.1522 & 0.436 & 0.554 \\
-GRU + time & 0.1327 & 0.448 & 0.666 \\
+Fixed rule & --- & 0.455 & 0.800 & 0.455 & 0.800 \\
+Exponential & 0.1900 & 0.250 & 0.800 & 0.400 & 0.800 \\
+VA-CfC & 0.1460 & 0.441 & 0.509 & 0.455 & 0.546 \\
+Standard CfC & 0.1522 & 0.436 & 0.554 & 0.455 & 0.554 \\
+GRU + time & 0.1327 & 0.448 & 0.666 & 0.455 & 0.677 \\
 \bottomrule
 \end{tabular}
+
 \end{table}
 
-All models lose substantial accuracy under scenario exclusion. GRU has the lowest affect MAE and highest recall F1 in this test. The modified cell has no consistent advantage. The folds share training examples and the results are descriptive. This stress test still uses the same synthetic feature vocabulary and target construction.
+The guards suppress both actions during sleep, while an alarm is active or within 20 minutes of the next alarm. Follow-up requires an unanswered hook and no busy declaration. Recall requires a valid undelivered clue. Follow-up takes priority if both qualify. No alarm was active or imminent at the test probes. The fixed scheduler has direct access to the unanswered flag and waiting time, while recurrent models infer waiting from event history. The GRU has the lowest affect MAE. Both simple baselines exceed all three recurrent models on recall F1. With guards, the fixed scheduler and all three recurrent models have the same follow-up F1.
 
-The experiment changes both the training distribution and the selected checkpoint for each test type. It therefore measures a different generalization setting from the regular split. A larger corpus with independently authored scenarios would help separate template memorization from transferable timing behavior.
+The anxious follow-up family (arc1) supplies 12 of 13 test positives from four trajectories and 42 of 47 training positives. Omitting it leaves five positive training probes and removes all 14 ranking sequences. Every recurrent model detects four of the twelve positives in that fold at each seed. The loss of ranking supervision and the change in scenario are confounded. In the mood--clue matching fold (arc10), VA-CfC misses all four positive recall probes at every seed.
+
+The folds share training examples. These exploratory differences are descriptive. Independently designed scenarios with positive examples distributed across more families would help distinguish template recognition from transferable scheduling behavior.
 
 \subsection{Timing diagnostics}
-A diagnostic script injects one emotional hook at each hour from 08:00 to 20:00 and probes once per second for three hours. It compares feedback with the default reply expectation, explicit closure after a five-second acknowledgement, and no send feedback. No partner replies are simulated. In the no-feedback condition, eligible seconds are counted individually and do not represent distinct delivered messages.
+Using the supplied factory weights, we injected a single hook with pulses $(-0.22,0.55)$ at each whole hour from 08:00 to 20:00 (UTC+08) in separate runs. We probed once per second for three hours without a partner reply. A simulated send was acknowledged five seconds after each trigger. While the acknowledgement was pending, additional sends were suppressed.
 
-In the original acknowledgement condition, 12 of 13 start hours produced a first action within three hours. The first action occurred between 390 and 8,520 seconds after the hook. Depending on start hour, the original condition produced one to four sends. For example, at 15:00 the original acknowledgement condition produced four follow-ups, while explicit closure produced one. Explicit closure produced one send for each of those 12 start hours. A later emotional hook can reactivate follow-up eligibility. At 08:00 no action occurred within the observation window. With no feedback, each eligible second was counted, producing up to 10,411 eligible seconds in a three-hour run. These counts describe a simulated controller and do not establish appropriate frequency.
-Independent probes at 6, 24, 48 and 72 hours examine the score when no send has occurred. The diagnostic has no ground-truth action labels. It can reveal behavior of the implementation under specified inputs, but cannot determine whether a particular intervention would be welcome.
+Twelve of thirteen start times produced a first trigger after 390 to 8,520 seconds. The 08:00 run produced none. In the 15:00 run, the first trigger came after 395 seconds. Leaving the unanswered flag active on acknowledgement produced four triggers in three hours. Clearing it produced one. The rule directly determines whether another follow-up remains eligible.
+In separate runs without sends, we counted eligible instants. The maximum was 10,411 of 10,801 probes, including both endpoints. For a single 15:00 hook with no subsequent events, the score fell below threshold at six hours (0.0725) and exceeded it again at 24 hours (0.8336), 48 hours (0.8366) and 72 hours (0.8368). Elapsed time and local time of day varied together. There are no human timing labels for these diagnostics.
 
 \section{Discussion and conclusion}
 \subsection{Limitations and next steps}
-The corpus is small and synthetic. Its targets encode design judgments and are not independent annotations of human experience. Repeated templates can make classification easier than real conversation. The three seeds provide limited information about training variability. Model sizes differ and hyperparameters have not been exhaustively matched.
+The synthetic targets reflect the generator's assumptions. Only five test trajectories contain positive follow-up labels. The three seeds capture limited training variability. Model sizes differ, and each architecture uses the same optimization schedule without separate hyperparameter searches.
 
-The supplied factory weights have an unknown relationship to the synthetic label construction beyond what the repository records. Factory results therefore should be interpreted as a reference implementation check. The zero-state intervention changes the distribution of hidden inputs and is not a retrained memoryless model.
+The factory checkpoint serves as an implementation reference. Its evaluation cannot provide independent validation of the synthetic labels. Zeroing its state changes the distribution of hidden inputs. A model trained from scratch without memory could behave differently.
 
 Further evaluation should inspect failure cases and test policies under explicit feedback rules. Human evaluation would require consent, a defensible annotation protocol and measures of interruption cost. A language-model appraisal component could map text to event features, but its calibration and errors would need separate evaluation. Periodic training on collected interactions would also require a data governance plan and a held-out evaluation set.
 
 \subsection{Conclusion}
-The modified cell reproduces synthetic affect and action targets on the regular split, while standard CfC achieves lower affect error. The results support the usefulness of history within the reference model and illustrate why probe accuracy and closed-loop behavior require separate evaluation. Evidence from realistic conversations remains open.
+On this synthetic corpus, the regular split makes several distinct policies look equally accurate. Removing whole scenario families exposes errors that the pooled regular scores conceal. The modified cell has no consistent advantage over standard CfC, the time-aware GRU or simple rules. Evaluating a scheduler for actual conversations will also require evidence about user preferences and the consequences of sending a message.
 
 \section*{Disclosure}
-This anonymous working draft was prepared with AI assistance for code inspection, analysis and writing. The experiments are synthetic and the draft makes no claim of independent human validation.
+OpenAI Codex assisted with study design, implementation, data analysis and manuscript preparation. The reported experiments used synthetic trajectories and did not include human evaluation.
 \begin{thebibliography}{9}
 \bibitem{hasani} R. Hasani et al. Closed-form Continuous-time Neural Models. 2021. \url{https://arxiv.org/abs/2106.13898}.
 \bibitem{cho} K. Cho et al. Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation. 2014. \url{https://arxiv.org/abs/1406.1078}.
-\bibitem{liu} Liu et al. Proactive Conversational Agents with Inner Thoughts. 2025. \url{https://arxiv.org/abs/2501.00383}.
-\bibitem{subaharan} Subaharan. Controlling Long-Horizon Behavior in Language Model Agents with Explicit State Dynamics. 2026. \url{https://arxiv.org/abs/2601.16087}.
-\bibitem{wang} Wang et al. When Should AI Chime In? Benchmarking Timely Contribution of Proactive Agents in Multi-Party Chat. 2026. \url{https://arxiv.org/abs/2610.25896}.
+\bibitem{liu} X. B. Liu et al. Proactive Conversational Agents with Inner Thoughts. 2025. \url{https://arxiv.org/abs/2501.00383v2}.
+\bibitem{subaharan} S. Subaharan. Controlling Long-Horizon Behavior in Language Model Agents with Explicit State Dynamics. 2026. \url{https://arxiv.org/abs/2601.16087}.
+\bibitem{wang} R. Wang et al. When Should AI Chime In? Benchmarking Timely Contribution of Proactive Agents in Multi-Party Chat. 2026. \url{https://arxiv.org/abs/2610.25896}.
 \end{thebibliography}
 \end{document}

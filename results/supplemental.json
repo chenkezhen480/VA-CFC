@@ -1,0 +1,259 @@
+{
+  "source": "4f972d7",
+  "heldOut": {
+    "va_cfc": {
+      "raw": {
+        "va_mae": 0.14598678065903023,
+        "followup_f1": 0.4413702239789196,
+        "recall_f1": 0.5094393592677345
+      },
+      "guarded": {
+        "va_mae": 0.14598678065903023,
+        "followup_f1": 0.45454545454545453,
+        "recall_f1": 0.5460526315789473
+      }
+    },
+    "gru": {
+      "raw": {
+        "va_mae": 0.13270441592547166,
+        "followup_f1": 0.4479578392621871,
+        "recall_f1": 0.6660818713450292
+      },
+      "guarded": {
+        "va_mae": 0.13270441592547166,
+        "followup_f1": 0.45454545454545453,
+        "recall_f1": 0.6771929824561403
+      }
+    },
+    "cfc": {
+      "raw": {
+        "va_mae": 0.15222075187206455,
+        "followup_f1": 0.43636363636363634,
+        "recall_f1": 0.5543859649122806
+      },
+      "guarded": {
+        "va_mae": 0.15222075187206455,
+        "followup_f1": 0.45454545454545453,
+        "recall_f1": 0.5543859649122806
+      }
+    },
+    "fixed": {
+      "raw": {
+        "va_mae": null,
+        "followup_f1": 0.45454545454545453,
+        "recall_f1": 0.8
+      },
+      "guarded": {
+        "va_mae": null,
+        "followup_f1": 0.45454545454545453,
+        "recall_f1": 0.8
+      }
+    },
+    "exponential": {
+      "raw": {
+        "va_mae": 0.19002101207680927,
+        "followup_f1": 0.25,
+        "recall_f1": 0.8
+      },
+      "guarded": {
+        "va_mae": 0.19002101207680927,
+        "followup_f1": 0.4,
+        "recall_f1": 0.8
+      }
+    }
+  },
+  "support": {
+    "arc10": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 4,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arc11": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 0,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arc12": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 0,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arc1": {
+      "testFollowupPositives": 12,
+      "testRecallPositives": 0,
+      "trainFollowupPositivesRemaining": 5,
+      "trainRankSequencesRemaining": 0,
+      "vaFollowupHitsBySeed": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arc2": {
+      "testFollowupPositives": 1,
+      "testRecallPositives": 0,
+      "trainFollowupPositivesRemaining": 42,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arc3": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 3,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        3.0,
+        3.0,
+        3.0
+      ]
+    },
+    "arc4": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 3,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        3.0,
+        3.0,
+        0.0
+      ]
+    },
+    "arc5": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 0,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arc6": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 0,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arc7": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 0,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arc8": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 0,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arc9": {
+      "testFollowupPositives": 0,
+      "testRecallPositives": 0,
+      "trainFollowupPositivesRemaining": 47,
+      "trainRankSequencesRemaining": 14,
+      "vaFollowupHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vaRecallHitsBySeed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
