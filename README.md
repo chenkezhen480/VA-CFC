@@ -21,6 +21,27 @@ The reference runtime, evaluator and timing diagnostic use the Python standard l
 - Targets are ordered as valence, arousal, follow-up and recall. Event order is preserved, including when a probe and a subsequent sent event share a timestamp. Predictions use events available at the probe.
 - The test set contains all 12 scenario families. Twelve of 39 test trajectories share an event, pulse and zone sequence with training when timing is omitted. The sequences can differ in time of day and intervals. This limits claims about independent generalization.
 
+## Optional semantic front end
+
+The [SemanticVAHead v4.4 checkpoint](data/semantic_va_head_v4_4_ctx_qwen3_mrl128.json) contains 6,386 learned parameters and two 128-dimensional clue prototypes. Its [bilingual corpus](data/09_contextual_bilingual_va_corpus_v4_4.jsonl) contains 395 training examples, 40 single-turn test examples and 12 minimal pairs (24 examples). Both files come from the original v4.4 kit. The paper's replay experiments consume recorded numeric pulses directly. Their scores do not measure text understanding.
+
+For text inference, use the external [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) encoder. Pass the exact prompt from `format_for_embedding` to the encoder once. Pool the last non-padding token. The Python head takes the first 128 coordinates and L2-normalizes them. The encoder itself is downloaded separately.
+
+~~~python
+from reference.dsh_semantic_va_cfc_pure import PurePythonSemanticVACfCPipeline
+
+pipeline = PurePythonSemanticVACfCPipeline(
+    "data/semantic_va_head_v4_4_ctx_qwen3_mrl128.json", "data/factory.json"
+)
+prompt = pipeline.format_for_embedding("Ready to go?", "Sure!")
+# Replace this test fixture with the encoder output for prompt in real use.
+vector = pipeline.head.clue_prototypes["lighthearted"]
+pulse = pipeline.on_embedded_message(vector, "2026-12-14T15:00:00+08:00")
+print(pulse, pipeline.probe("2026-12-14T15:05:00+08:00"))
+~~~
+
+Run `python -m unittest discover -s tests -p test_semantic.py` for offline checks using the embedded prototypes. No model download is required for these checks.
+
 ## Reproduce
 
 Run from the repository root. Existing result files are overwritten by the corresponding scripts.

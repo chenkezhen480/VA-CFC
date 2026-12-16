@@ -1,0 +1,459 @@
+{"split": "train", "prev": "(none)", "curr": "刚到家", "v": 0.03, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "我先去洗个澡", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "中午吃的拌面", "v": 0.04, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "下楼拿个外卖", "v": 0.01, "a": -0.02, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "外头好像下雨了", "v": 0.0, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "刚把电脑合上", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "今天路上有点堵车", "v": -0.05, "a": -0.02, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "在地铁上呢", "v": 0.01, "a": -0.03, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "晚饭准备随便煮点啥", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "刚喝完一杯美式", "v": 0.03, "a": 0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "今天风还挺大的", "v": 0.0, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "在看剧呢，挺下饭的", "v": 0.08, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "刚买完菜回来", "v": 0.03, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "这周过得还挺快的", "v": 0.04, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "待会儿打算把桌子收拾一下", "v": 0.02, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "嗯嗯，刚看到", "v": 0.05, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "好的收到", "v": 0.04, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "行，那晚点再说", "v": 0.04, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "just got home", "v": 0.03, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "grabbing coffee real quick", "v": 0.04, "a": 0.02, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "on the train rn", "v": 0.01, "a": -0.03, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "gonna take a shower first", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "making noodles for dinner", "v": 0.04, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "weather is kinda cloudy today", "v": 0.0, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "just finished groceries", "v": 0.03, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "watching some youtube while eating", "v": 0.06, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "traffic is a bit slow today", "v": -0.05, "a": -0.02, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "nothing much, just chilling at home", "v": 0.06, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "picked up my package downstairs", "v": 0.02, "a": -0.03, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "got it, sounds good", "v": 0.08, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "cool, talk later", "v": 0.06, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "刚到家，making some tea", "v": 0.05, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "ok 刚看到，待会回你", "v": 0.05, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "在外面买杯 coffee", "v": 0.04, "a": -0.02, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "今天挺正常的，nothing special", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "刚吃完午饭，稍微歇会儿", "v": 0.04, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "(none)", "curr": "困死了，睁不开眼了", "v": -0.02, "a": -0.52, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "今天累瘫了，不想动", "v": -0.06, "a": -0.48, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "好困啊，先眯一会儿", "v": 0.0, "a": -0.5, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "今天开了一整天会，脑子转不动了", "v": -0.08, "a": -0.44, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "太累了，洗完澡直接躺平", "v": -0.04, "a": -0.46, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "电量耗尽，今晚早点睡", "v": -0.02, "a": -0.5, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "下午困得不行，差点睡着", "v": -0.02, "a": -0.42, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "累成狗了今天", "v": -0.08, "a": -0.45, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "好倦，只想瘫在沙发上", "v": -0.04, "a": -0.48, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "眼皮打架了，先睡了啊", "v": 0.02, "a": -0.52, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "熬不动了，我先睡啦", "v": 0.04, "a": -0.48, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "今天工作量太大，整个人被掏空", "v": -0.08, "a": -0.46, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "so tired today, gonna crash early", "v": -0.04, "a": -0.5, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "brain is completely fried after work", "v": -0.08, "a": -0.45, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "sleepy af, can barely keep my eyes open", "v": -0.02, "a": -0.54, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "exhausted, just lying on the couch", "v": -0.06, "a": -0.48, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "long day, battery at 1%", "v": -0.05, "a": -0.46, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "need a nap so bad", "v": -0.02, "a": -0.44, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "too drained to cook tonight", "v": -0.06, "a": -0.42, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "gonna pass out soon", "v": 0.0, "a": -0.5, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "literally zero energy left today", "v": -0.06, "a": -0.48, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "had back to back meetings, im dead", "v": -0.08, "a": -0.44, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "im so sleepy rn", "v": 0.0, "a": -0.5, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "today wiped me out", "v": -0.06, "a": -0.46, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "so tired 今天累瘫了", "v": -0.05, "a": -0.48, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "brain is dead 我先去躺会儿", "v": -0.06, "a": -0.46, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "好困，gonna take a quick nap", "v": 0.0, "a": -0.48, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "今天真没电了，low battery", "v": -0.04, "a": -0.45, "category": "low_energy"}
+{"split": "train", "prev": "(none)", "curr": "人呢？", "v": -0.24, "a": 0.52, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "？？", "v": -0.26, "a": 0.56, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "在吗在吗？", "v": -0.2, "a": 0.48, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "你怎么突然不说话了", "v": -0.28, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "喂，回我一下呀", "v": -0.25, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "是不是我说错什么惹你生气了？", "v": -0.34, "a": 0.58, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "怎么半天没动静，出什么事了吗？", "v": -0.3, "a": 0.6, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "你看到我发的消息了吗？", "v": -0.24, "a": 0.48, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "咋不理我了呀", "v": -0.3, "a": 0.52, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "我有点担心你，安全到了吗？", "v": -0.26, "a": 0.56, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "等你好久了，怎么还不回", "v": -0.32, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "你是不是不开心了？别不说话呀", "v": -0.34, "a": 0.58, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "刚那句话你别误会，我真不是那个意思！", "v": -0.3, "a": 0.6, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "急死我了，电话也没接", "v": -0.36, "a": 0.66, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "还在吗？怎么突然消失了", "v": -0.28, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "心里有点慌，看到回我一声行不", "v": -0.3, "a": 0.52, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "你到底咋了，说句话嘛", "v": -0.32, "a": 0.56, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "怎么已读不回啊", "v": -0.34, "a": 0.55, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "喂！！还活着吗", "v": -0.22, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "你不会真生气了吧？", "v": -0.32, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "u there?", "v": -0.22, "a": 0.48, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "hello??", "v": -0.26, "a": 0.56, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "where did you go all of a sudden?", "v": -0.28, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "did i say something wrong?", "v": -0.34, "a": 0.58, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "why arent you replying?", "v": -0.32, "a": 0.56, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "hey are you okay? you went completely silent", "v": -0.3, "a": 0.58, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "are you mad at me?? please tell me", "v": -0.36, "a": 0.6, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "you left me on read, whats going on?", "v": -0.34, "a": 0.56, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "im getting really worried, text me back", "v": -0.32, "a": 0.62, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "did something happen? u didnt pick up", "v": -0.34, "a": 0.64, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "wait did i upset you earlier?", "v": -0.32, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "pls let me know u made it home safe", "v": -0.24, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "hey?? still waiting on you", "v": -0.28, "a": 0.52, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "dont just disappear like that, im anxious", "v": -0.34, "a": 0.58, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "you've been quiet for hours, everything alright?", "v": -0.28, "a": 0.52, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "hello? answer me pls", "v": -0.3, "a": 0.56, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "wait are we good? u seemed off", "v": -0.3, "a": 0.52, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "why so quiet suddenly?", "v": -0.26, "a": 0.48, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "hello?? 人去哪了", "v": -0.26, "a": 0.55, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "wait 你是不是生气了啊", "v": -0.32, "a": 0.56, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "u there? 怎么半天不回消息", "v": -0.28, "a": 0.54, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "别不说话呀，pls reply", "v": -0.32, "a": 0.56, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "did something happen? 有点担心你", "v": -0.28, "a": 0.58, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "怎么突然 offline 了？？", "v": -0.26, "a": 0.52, "category": "anxious_urgent"}
+{"split": "train", "prev": "(none)", "curr": "哈哈哈哈笑死我了！", "v": 0.52, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "卧槽！！真的假的！！", "v": 0.46, "a": 0.64, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "好耶！！终于抢到了！", "v": 0.56, "a": 0.64, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "快看快看！！我刚拍到一只超肥的橘猫！", "v": 0.5, "a": 0.56, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "天呐我过了！！第一个冲来告诉你！", "v": 0.58, "a": 0.66, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "你完蛋了哈哈哈哈哈，居然被我抓包了！", "v": 0.44, "a": 0.54, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "绝了！这家店好吃到起飞，周末必须带你来！", "v": 0.54, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "啊啊啊下周终于放假了！", "v": 0.52, "a": 0.6, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "猜猜我今天买到什么好东西了！", "v": 0.46, "a": 0.5, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "笑死，你怎么这么笨啊哈哈哈哈", "v": 0.42, "a": 0.5, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "太爽了吧！！项目终于上线了！", "v": 0.54, "a": 0.6, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "走走走，晚上去吃火锅庆祝！", "v": 0.5, "a": 0.56, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "刚刚偶遇超离谱的事，快上线听我讲！", "v": 0.46, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "好激动！倒计时三天就能见面了！", "v": 0.56, "a": 0.62, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "哈哈哈哈你这也太可爱了吧", "v": 0.5, "a": 0.48, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "救命我刚抽中大奖了！！", "v": 0.58, "a": 0.66, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "快来看今天的晚霞，绝美！", "v": 0.48, "a": 0.5, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "太开心了今天简直顺爆了！", "v": 0.54, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "哈哈哈我不行了，你太会整活了", "v": 0.48, "a": 0.54, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "耶！机票订好了！", "v": 0.52, "a": 0.56, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "hahahaha no way!!", "v": 0.5, "a": 0.6, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "omg wait seriously?! thats insane!!", "v": 0.48, "a": 0.64, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "YAYYY I GOT THE OFFER!!", "v": 0.6, "a": 0.68, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "lmfao ur so dumb i cant breathe", "v": 0.44, "a": 0.54, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "guess what!! we got upgraded for free!!", "v": 0.54, "a": 0.6, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "bro you HAVE to see this right now", "v": 0.46, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "im literally jumping rn, best news ever!!", "v": 0.58, "a": 0.66, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "so hyped for saturday!! cant wait!", "v": 0.52, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "hahaha you're dead, i caught you red handed!", "v": 0.44, "a": 0.52, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "this place is SO GOOD, im bringing you here next time!", "v": 0.52, "a": 0.56, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "wait till i tell you what just happened lol", "v": 0.46, "a": 0.52, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "woohoo!! finally done with exams!!", "v": 0.56, "a": 0.62, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "omg look at this sunset, its unreal!", "v": 0.48, "a": 0.5, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "lets gooo!! dinner is on me tonight!", "v": 0.54, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "haha you idiot, that actually made my day", "v": 0.48, "a": 0.48, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "i actually won!! are u kidding me!!", "v": 0.56, "a": 0.64, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "so pumped for our trip!!", "v": 0.52, "a": 0.56, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "lol stopppp thats hilarious", "v": 0.5, "a": 0.52, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "omg 快看这个笑死我了哈哈哈", "v": 0.5, "a": 0.56, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "yay!! 终于抢到票啦！", "v": 0.56, "a": 0.62, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "wait fr?? 太爽了吧！！", "v": 0.5, "a": 0.6, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "haha 你完蛋了 you owe me boba now", "v": 0.46, "a": 0.5, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "so hyped 明天终于能放假了！", "v": 0.52, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "bro 这家店绝了 must try!", "v": 0.5, "a": 0.54, "category": "excited_sharing"}
+{"split": "train", "prev": "(none)", "curr": "哦", "v": -0.38, "a": -0.26, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "行吧", "v": -0.36, "a": -0.24, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "随便你吧", "v": -0.48, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "算了，不说了", "v": -0.52, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "没事，你忙你的吧", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "嗯，知道了，不打扰你了", "v": -0.48, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "好吧，我自己搞定就行", "v": -0.44, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "呵呵，真行", "v": -0.52, "a": -0.22, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "没事，习惯了", "v": -0.56, "a": -0.38, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "不用勉强陪我聊，去忙吧", "v": -0.5, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "反正你也没空听，算了", "v": -0.54, "a": -0.36, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "行，那我不问了", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "嗯嗯，你高兴就好", "v": -0.44, "a": -0.26, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "好吧，当我没问过", "v": -0.5, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "挺失望的，不过算了", "v": -0.56, "a": -0.38, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "不用解释了，我都懂", "v": -0.5, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "没事啊，真的没事，你玩吧", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "我也懒得再等了，睡了", "v": -0.52, "a": -0.38, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "好，你忙，以后少烦你", "v": -0.54, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "哦，那挺好的", "v": -0.4, "a": -0.26, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "k", "v": -0.38, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "nvm", "v": -0.46, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "whatever", "v": -0.48, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "forget it, doesnt matter anymore", "v": -0.54, "a": -0.36, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "fine. do whatever you want.", "v": -0.5, "a": -0.26, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "im fine, just leave me alone", "v": -0.52, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "dont worry about me, im used to it", "v": -0.56, "a": -0.38, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "nvm shouldn't have brought it up", "v": -0.52, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "sure. go ahead, you're busy anyway", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "no need to explain, i get it.", "v": -0.5, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "k cool, ill just figure it out myself", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "yeah totally fine. whatever.", "v": -0.48, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "i dont even care anymore honestly", "v": -0.54, "a": -0.36, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "ok sure, wont bother you again", "v": -0.52, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "guess you forgot again. its fine.", "v": -0.54, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "k.", "v": -0.42, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "never mind, forget i asked", "v": -0.5, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "all good, just go have fun without me", "v": -0.48, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "ok fine 那你先忙吧", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "nvm 算了不说了", "v": -0.52, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "whatever 随便你吧", "v": -0.5, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "k 知道了，不打扰了", "v": -0.48, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "its fine 我自己弄就行", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "算了 forget it 睡了", "v": -0.54, "a": -0.38, "category": "disappointed_fading"}
+{"split": "train", "prev": "(none)", "curr": "真的没事啦，别瞎想，我没生气", "v": 0.42, "a": -0.14, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "抱歉抱歉，刚才开会静音了，现在有空陪你啦", "v": 0.44, "a": -0.1, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "有你在真好，听你说完安心多了", "v": 0.48, "a": -0.18, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "别担心呀，我一直都在", "v": 0.46, "a": -0.18, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "慢慢来不着急，你想聊多久我都听", "v": 0.44, "a": -0.2, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "刚看到你消息就笑了，谢谢你惦记着我", "v": 0.48, "a": -0.08, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "晚安啦，做个好梦，明天见", "v": 0.42, "a": -0.24, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "辛苦啦，快去好好休息吧", "v": 0.4, "a": -0.2, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "摸摸头，今天委屈你啦，我回来陪你了", "v": 0.48, "a": -0.16, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "放心吧，真的完全没放在心上", "v": 0.4, "a": -0.16, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "跟你聊完心情好多了，谢谢你", "v": 0.46, "a": -0.16, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "没事的呀，你先忙完，我在这等你", "v": 0.4, "a": -0.18, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "刚忙完第一件事就是来找你", "v": 0.48, "a": -0.06, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "乖，别多想，我怎么会生你气呢", "v": 0.46, "a": -0.14, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "今天跟你聊天好舒服，早点睡呀", "v": 0.44, "a": -0.22, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "记得好好吃饭，别又忙忘了", "v": 0.4, "a": -0.14, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "我在呢，慢慢跟我说怎么了", "v": 0.44, "a": -0.16, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "谢谢你一直陪着我，真的很暖心", "v": 0.5, "a": -0.18, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "别自责啦，真不是你的错", "v": 0.42, "a": -0.16, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "好啦不气了，抱抱", "v": 0.46, "a": -0.14, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "mb just saw this! i'm free now, tell me everything", "v": 0.42, "a": -0.08, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "hey don't worry at all, i'm really not mad at you", "v": 0.44, "a": -0.14, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "so glad i have you, feeling much calmer now", "v": 0.48, "a": -0.18, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "goodnight, sleep well! glad we talked today", "v": 0.42, "a": -0.24, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "take your time, no rush—i'm right here", "v": 0.42, "a": -0.2, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "aw thank you for checking in, that means a lot", "v": 0.48, "a": -0.14, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "sorry i missed your call, stuck in a meeting, here now!", "v": 0.42, "a": -0.08, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "seriously no worries at all, we're totally good", "v": 0.42, "a": -0.16, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "you always make me feel better, appreciate you", "v": 0.48, "a": -0.18, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "rest up tonight, you worked hard today", "v": 0.4, "a": -0.22, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "im here, take a deep breath and tell me what happened", "v": 0.44, "a": -0.18, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "dont overthink it, i promise im not upset", "v": 0.44, "a": -0.16, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "made me smile seeing your text", "v": 0.46, "a": -0.1, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "sweet dreams, talk tomorrow", "v": 0.4, "a": -0.24, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "all good really! no hard feelings at all", "v": 0.42, "a": -0.16, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "im glad youre safe, get some rest", "v": 0.42, "a": -0.2, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "thanks for being so patient with me", "v": 0.46, "a": -0.18, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "missed you too, finally done with work", "v": 0.46, "a": -0.12, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "sorry 刚在开会没看手机，现在回来啦", "v": 0.42, "a": -0.1, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "no worries 真的没事啦，别瞎想", "v": 0.44, "a": -0.16, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "晚安 sweet dreams, 明天聊", "v": 0.42, "a": -0.24, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "mb 刚手机静音了，im here now!", "v": 0.42, "a": -0.08, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "thank you 听你这么说安心多了", "v": 0.46, "a": -0.18, "category": "warm_content"}
+{"split": "train", "prev": "(none)", "curr": "辛苦啦，get some good rest tonight", "v": 0.42, "a": -0.22, "category": "warm_content"}
+{"split": "train", "prev": "忘了买你爱吃的蛋糕了，明天再说吧", "curr": "哦", "v": -0.48, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "明天早上九点半开会，别忘了带电脑", "curr": "哦", "v": 0.0, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "我还是想去跟同事喝酒，今晚不回来吃饭了", "curr": "哦", "v": -0.52, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "楼下超市今天牛奶打折", "curr": "哦", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "你昨天发的那条长消息我没细看，太长了", "curr": "哦", "v": -0.55, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "外面下雨了记得收衣服", "curr": "哦", "v": 0.01, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "我最近有点烦，先冷静两天别联系了吧", "curr": "嗯", "v": -0.5, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "我到地铁站了，大概二十分钟到家", "curr": "嗯", "v": 0.03, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "那件事我其实根本没放在心上，你想太多了", "curr": "嗯", "v": -0.45, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "太困了，你也早点睡吧晚安", "curr": "嗯", "v": 0.04, "a": -0.42, "category": "low_energy"}
+{"split": "train", "prev": "周末我想一个人待着，就不见你了", "curr": "嗯", "v": -0.52, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "文件我发你邮箱了，明天看就行", "curr": "嗯", "v": 0.02, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "算了，电影我不看了，你自己去吧", "curr": "行吧", "v": -0.48, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "今晚吃火锅还是烧烤？要不就火锅吧", "curr": "行吧", "v": 0.08, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "我忘记给你留晚饭了，你自己点外卖吧", "curr": "行吧", "v": -0.46, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "我们改到周日下午三点见面怎么样", "curr": "行吧", "v": 0.04, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "实在不好意思，答应你的旅行可能去不了了", "curr": "行吧", "v": -0.52, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "这家咖啡馆满了，去马路对面那家？", "curr": "行吧", "v": 0.03, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "我没空听你说这些，先挂了", "curr": "好吧", "v": -0.55, "a": -0.35, "category": "disappointed_fading"}
+{"split": "train", "prev": "下雨打不到车，我们坐地铁回去吧", "curr": "好吧", "v": 0.02, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "你别老问我在干嘛，挺烦的", "curr": "好吧", "v": -0.58, "a": -0.36, "category": "disappointed_fading"}
+{"split": "train", "prev": "今天太累了，明天再一起看剧好不好", "curr": "好吧", "v": 0.0, "a": -0.38, "category": "low_energy"}
+{"split": "train", "prev": "对不起又放你鸽子了，我真不是故意的", "curr": "没事", "v": -0.42, "a": -0.26, "category": "disappointed_fading"}
+{"split": "train", "prev": "哎呀不好意思刚刚踩到你鞋了", "curr": "没事", "v": 0.28, "a": -0.05, "category": "warm_content"}
+{"split": "train", "prev": "不好意思我把你送我的围巾弄丢了", "curr": "没事", "v": -0.46, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "我晚到五分钟，刚在路口等红灯", "curr": "没事", "v": 0.3, "a": -0.08, "category": "warm_content"}
+{"split": "train", "prev": "昨天忘了回你电话，打游戏忘了时间", "curr": "没事", "v": -0.48, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "谢谢你帮我带咖啡，差点洒你桌上", "curr": "没事", "v": 0.35, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "我都说了我不想讨论这个，别逼我了", "curr": "算了", "v": -0.56, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "要不要我再折回去给你买杯奶茶？", "curr": "算了", "v": 0.05, "a": -0.1, "category": "calm"}
+{"split": "train", "prev": "你每次都这样，我觉得沟通不了", "curr": "算了", "v": -0.6, "a": -0.36, "category": "disappointed_fading"}
+{"split": "train", "prev": "这家店要排队一小时，还吃吗？", "curr": "算了", "v": 0.02, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "我刚不小心把你电脑里的项目文件夹清空了", "curr": "？？", "v": -0.48, "a": 0.7, "category": "anxious_urgent"}
+{"split": "train", "prev": "开门！我买到你抢了三个月没抢到的演唱会门票了！", "curr": "？？", "v": 0.62, "a": 0.68, "category": "excited_sharing"}
+{"split": "train", "prev": "刚刚我跟别人说咱俩已经分了", "curr": "？", "v": -0.55, "a": 0.72, "category": "anxious_urgent"}
+{"split": "train", "prev": "猜猜谁今天中奖抽到一台新手机！", "curr": "？", "v": 0.55, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "你怎么到现在还没到，我等了快一小时了，算了我走了", "curr": "？", "v": -0.42, "a": 0.62, "category": "anxious_urgent"}
+{"split": "train", "prev": "老板刚宣布明天全员带薪放假一天！", "curr": "？？", "v": 0.65, "a": 0.7, "category": "excited_sharing"}
+{"split": "train", "prev": "你要是不开心我也没办法，爱咋咋地", "curr": "随便", "v": -0.58, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "中午点川菜还是粤菜，你挑一个", "curr": "随便", "v": 0.02, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "反正我说什么你都不听", "curr": "随便", "v": -0.55, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "周末看喜剧还是科幻片？", "curr": "随便", "v": 0.03, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "抱歉啊今天一直没顾上回你，一直在忙", "curr": "你忙吧", "v": -0.4, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "我还有五分钟发完邮件就下班来接你啦！", "curr": "你忙吧", "v": 0.32, "a": -0.08, "category": "warm_content"}
+{"split": "train", "prev": "消息太多被刷下去了，现在也抽不出空聊", "curr": "你忙吧", "v": -0.48, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "宝贝我开完这个短会马上回你，爱你想你", "curr": "你忙吧", "v": 0.38, "a": -0.1, "category": "warm_content"}
+{"split": "train", "prev": "我确实更想先陪朋友，你别多想", "curr": "懂了", "v": -0.52, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "把那个开关往右拨一下就能连上蓝牙了", "curr": "懂了", "v": 0.08, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "以后这种小事别给我发消息了", "curr": "好的", "v": -0.55, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "周三下午两点半记得签收一下包裹", "curr": "好的", "v": 0.06, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "I forgot it was our anniversary today, sorry", "curr": "k", "v": -0.55, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "Can you lock the back door before heading out?", "curr": "k", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "Honestly I'd rather just hang out with my roommates tonight", "curr": "k", "v": -0.52, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "I left the spare key on the kitchen counter", "curr": "k", "v": 0.01, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "Stop texting me so much when I'm out", "curr": "k", "v": -0.6, "a": -0.36, "category": "disappointed_fading"}
+{"split": "train", "prev": "Meeting got moved to 3pm", "curr": "k", "v": 0.0, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "I'm bailing on the trip, don't wait for me", "curr": "fine", "v": -0.54, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "Is 8pm okay for dinner instead of 7:30?", "curr": "fine", "v": 0.04, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "I didn't even read what you sent, too busy", "curr": "fine", "v": -0.56, "a": -0.35, "category": "disappointed_fading"}
+{"split": "train", "prev": "We can take the bus if you don't want to walk", "curr": "fine", "v": 0.03, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "Maybe we shouldn't talk for a few days", "curr": "sure", "v": -0.54, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "Want me to grab you an iced latte while I'm here?", "curr": "sure", "v": 0.3, "a": -0.02, "category": "warm_content"}
+{"split": "train", "prev": "I forgot to pick you up from the station, take an uber", "curr": "ok", "v": -0.5, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "Send me the doc whenever you get a chance", "curr": "ok", "v": 0.04, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "You're overreacting again, I don't have time for this", "curr": "whatever", "v": -0.6, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "Do you care which pizza toppings we order?", "curr": "whatever", "v": 0.02, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "Hey I accidentally deleted your entire thesis draft", "curr": "??", "v": -0.52, "a": 0.72, "category": "anxious_urgent"}
+{"split": "train", "prev": "WAIT CHECK YOUR EMAIL WE GOT UPGRADED TO FIRST CLASS!!", "curr": "??", "v": 0.62, "a": 0.68, "category": "excited_sharing"}
+{"split": "train", "prev": "I think I'm going to move out next month without telling you", "curr": "?", "v": -0.55, "a": 0.7, "category": "anxious_urgent"}
+{"split": "train", "prev": "Look outside your window, brought your favorite ramen!", "curr": "?", "v": 0.56, "a": 0.56, "category": "excited_sharing"}
+{"split": "train", "prev": "Don't bother coming over anymore", "curr": "alright", "v": -0.56, "a": -0.36, "category": "disappointed_fading"}
+{"split": "train", "prev": "I'm heading to bed now, super sleepy, night!", "curr": "alright", "v": 0.05, "a": -0.4, "category": "low_energy"}
+{"split": "train", "prev": "I told you I don't want to talk right now", "curr": "got it", "v": -0.5, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "Turn left at the second light to find parking", "curr": "got it", "v": 0.06, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "sorry 我又忘记回你了，just been gaming", "curr": "fine", "v": -0.5, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "明天早上10点出发 ok吗", "curr": "fine", "v": 0.04, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "i really dont care about what you think rn", "curr": "行吧", "v": -0.58, "a": -0.36, "category": "disappointed_fading"}
+{"split": "train", "prev": "lunch吃sushi还是pasta？", "curr": "行吧", "v": 0.03, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "我刚发现你票没买上，这次你自己留家里吧", "curr": "k", "v": -0.54, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "我到楼下了，下来拿快递吧", "curr": "k", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "sorry i cancelled our date again", "curr": "没事", "v": -0.46, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "sorry i bumped your elbow just now!", "curr": "没事", "v": 0.3, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "我实在睁不开眼了，明天醒了再聊哈", "curr": "嗯嗯", "v": 0.06, "a": -0.42, "category": "low_energy"}
+{"split": "train", "prev": "算了别说了，你永远都不懂", "curr": "嗯嗯", "v": -0.48, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "literally passing out right now, talk tmrw", "curr": "ok", "v": 0.04, "a": -0.42, "category": "low_energy"}
+{"split": "train", "prev": "I don't really want to see you this week", "curr": "ok", "v": -0.52, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "买到你最爱吃的草莓大福啦，马上给你送过去！", "curr": "好耶", "v": 0.58, "a": 0.58, "category": "excited_sharing"}
+{"split": "train", "prev": "那你先去和他们玩吧，不用管我", "curr": "好吧", "v": -0.44, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "今天好累啊，躺床上不想动了", "curr": "我也是", "v": -0.02, "a": -0.46, "category": "low_energy"}
+{"split": "train", "prev": "我觉得我们最近挺疏远的", "curr": "我也是", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "你刚是不是根本没在听我说话？", "curr": "啊？", "v": -0.32, "a": 0.52, "category": "anxious_urgent"}
+{"split": "train", "prev": "我中了两张免单券，走起吃大餐！", "curr": "啊？", "v": 0.54, "a": 0.56, "category": "excited_sharing"}
+{"split": "train", "prev": "昨晚真不好意思喝多了没接你电话", "curr": "算了", "v": -0.44, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "那件外套好像没你码了，要不等补货？", "curr": "算了", "v": 0.0, "a": -0.1, "category": "calm"}
+{"split": "train", "prev": "I forgot to invite you to the party, my bad", "curr": "cool", "v": -0.5, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "The new coffee shop down the street opens at 8", "curr": "cool", "v": 0.1, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "You're being way too clingy lately", "curr": "nvm", "v": -0.58, "a": -0.36, "category": "disappointed_fading"}
+{"split": "train", "prev": "Wait did you need me to grab eggs too?", "curr": "nvm", "v": 0.02, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "其实我根本没打算带你去", "curr": "哦哦", "v": -0.52, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "密码改成 123456 了", "curr": "哦哦", "v": 0.05, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "我手机刚不小心摔进水里黑屏了", "curr": "啊？？", "v": -0.42, "a": 0.68, "category": "anxious_urgent"}
+{"split": "train", "prev": "哈哈哈哈我升职加薪了今晚我请客！", "curr": "啊？？", "v": 0.62, "a": 0.66, "category": "excited_sharing"}
+{"split": "train", "prev": "明天不用来接我了，朋友送我", "curr": "行", "v": -0.44, "a": -0.28, "category": "disappointed_fading"}
+{"split": "train", "prev": "帮我把桌上的充电器带一下", "curr": "行", "v": 0.04, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "I already made plans with someone else tonight", "curr": "up to you", "v": -0.52, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "Should we sit inside or on the patio?", "curr": "up to you", "v": 0.04, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "快递柜取件码是 8842，下楼记得顺手拿", "curr": "哦", "v": 0.04, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "物业通知明天上午停水两小时", "curr": "哦", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "周四的牙医预约我帮你改到下午四点了", "curr": "哦", "v": 0.06, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "我把充电宝放你包侧袋里了", "curr": "哦", "v": 0.08, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "Do you want to grab tacos or ramen for dinner?", "curr": "whatever", "v": 0.06, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "Should we watch the 7pm or 8pm showing?", "curr": "whatever", "v": 0.05, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "I don't mind which seat you take on the train", "curr": "whatever", "v": 0.06, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "Can we push our call from 2pm to 2:30pm?", "curr": "fine", "v": 0.06, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "Is oat milk okay instead of regular milk?", "curr": "fine", "v": 0.08, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "We're taking the local train instead of the express", "curr": "fine", "v": 0.04, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "Want to split an appetizer before the mains?", "curr": "sure", "v": 0.24, "a": -0.02, "category": "warm_content"}
+{"split": "train", "prev": "Can I play some chill jazz while we cook?", "curr": "sure", "v": 0.26, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "Should I open the window a bit for fresh air?", "curr": "sure", "v": 0.22, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "Mind if I borrow your charger for 10 mins?", "curr": "sure", "v": 0.24, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "外面不下雨了，还要我再回去拿雨衣吗？", "curr": "算了", "v": 0.06, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "那家甜品店排太长队了，要不改天再买？", "curr": "算了", "v": 0.04, "a": -0.08, "category": "calm"}
+{"split": "train", "prev": "要不要我顺路帮你把那本厚书背回来？其实挺沉的", "curr": "算了", "v": 0.08, "a": -0.06, "category": "calm"}
+{"split": "train", "prev": "我把剩下的代码提交完就来陪你吃宵夜啦！", "curr": "你忙吧", "v": 0.32, "a": -0.05, "category": "warm_content"}
+{"split": "train", "prev": "再给我十五分钟把PPT收个尾，马上就下班找你！", "curr": "你忙吧", "v": 0.34, "a": -0.06, "category": "warm_content"}
+{"split": "train", "prev": "我这边正给客户回电话，五分钟后给你打回去哈！", "curr": "你忙吧", "v": 0.3, "a": -0.06, "category": "warm_content"}
+{"split": "train", "prev": "刚不小心碰到你肩膀了，没撞疼吧？", "curr": "没事", "v": 0.3, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "不好意思发错一个表情包哈哈", "curr": "没事", "v": 0.32, "a": -0.02, "category": "warm_content"}
+{"split": "train", "prev": "刚刚电话信号断了一下，现在听得清吗", "curr": "没事", "v": 0.24, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "I'll pick up groceries on my way home", "curr": "k", "v": 0.06, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "Parking is on level B2 near the elevator", "curr": "k", "v": 0.04, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "Don't forget to bring your umbrella just in case", "curr": "k", "v": 0.08, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "明天早上九点半楼下集合，别迟到哈", "curr": "ok", "v": 0.06, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "I updated the shared doc with the new dates", "curr": "ok", "v": 0.06, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "WiFi password is on the sticky note by the router", "curr": "ok", "v": 0.05, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "那我们下午先去逛书店，再去喝咖啡？", "curr": "行吧", "v": 0.08, "a": -0.04, "category": "calm"}
+{"split": "train", "prev": "今晚不想做饭了，随便点个轻食沙拉？", "curr": "行吧", "v": 0.06, "a": -0.05, "category": "calm"}
+{"split": "train", "prev": "眼皮打架了，我先睡啦，明早见", "curr": "嗯", "v": 0.04, "a": -0.42, "category": "low_energy"}
+{"split": "train", "prev": "累瘫了，躺下秒睡，晚安", "curr": "嗯", "v": 0.05, "a": -0.44, "category": "low_energy"}
+{"split": "train", "prev": "困死了先眯一会儿，待会儿醒了回你", "curr": "嗯", "v": 0.03, "a": -0.4, "category": "low_energy"}
+{"split": "train", "prev": "看门口！！我偷偷飞回来给你带了你最爱的伴手礼！！", "curr": "？？", "v": 0.62, "a": 0.66, "category": "excited_sharing"}
+{"split": "train", "prev": "哈哈哈哈咱俩抽中免单双人自助餐了！！", "curr": "？？", "v": 0.64, "a": 0.68, "category": "excited_sharing"}
+{"split": "train", "prev": "对不起又让你白等了一小时，我刚忙完才想起来", "curr": "没事", "v": -0.5, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "实在不好意思又放你鸽子了，你自己先去吃吧", "curr": "没事", "v": -0.52, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "抱歉我又忘了咱俩约好的饭局，改天补你", "curr": "没事", "v": -0.54, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "sorry i stood you up again, totally forgot our dinner", "curr": "没事", "v": -0.52, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "哎呀刚刚不小心把你桌子碰晃了一下，没洒吧", "curr": "没事", "v": 0.32, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "不好意思手滑点错了个表情哈哈", "curr": "没事", "v": 0.34, "a": -0.02, "category": "warm_content"}
+{"split": "train", "prev": "等我五分钟把这个表发完，马上上线陪你双排！", "curr": "你忙吧", "v": 0.36, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "我这边还有十分钟收尾工作，完事立刻来找你玩！", "curr": "你忙吧", "v": 0.38, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "马上写完这页PPT就下班找你吃火锅去！", "curr": "你忙吧", "v": 0.36, "a": -0.04, "category": "warm_content"}
+{"split": "train", "prev": "今天一直没空看手机，消息太多刷下去了，先不聊了", "curr": "你忙吧", "v": -0.52, "a": -0.34, "category": "disappointed_fading"}
+{"split": "train", "prev": "抱歉我把你生日给彻底忘干净了", "curr": "哦", "v": -0.56, "a": -0.32, "category": "disappointed_fading"}
+{"split": "train", "prev": "不好意思答应给你买的礼物我也忘了", "curr": "哦", "v": -0.54, "a": -0.3, "category": "disappointed_fading"}
+{"split": "train", "prev": "刚把快递放你家门口鞋柜上了", "curr": "哦", "v": 0.04, "a": -0.06, "category": "calm"}
+{"split": "test_single", "prev": "(none)", "curr": "今天天气还不错，晚上准备吃点清淡的。", "v": 0.04, "a": -0.05, "category": "calm"}
+{"split": "test_single", "prev": "(none)", "curr": "刚到公司，准备泡杯茶", "v": 0.02, "a": -0.04, "category": "calm"}
+{"split": "test_single", "prev": "(none)", "curr": "just finished lunch, heading back to my desk", "v": 0.02, "a": -0.04, "category": "calm"}
+{"split": "test_single", "prev": "(none)", "curr": "waiting for the bus right now", "v": 0.0, "a": -0.04, "category": "calm"}
+{"split": "test_single", "prev": "(none)", "curr": "刚下地铁，walking home", "v": 0.02, "a": -0.04, "category": "calm"}
+{"split": "test_single", "prev": "(none)", "curr": "嗯，看到了，晚点发你", "v": 0.04, "a": -0.05, "category": "calm"}
+{"split": "test_single", "prev": "(none)", "curr": "今天站了一天腿都软了，先睡了", "v": -0.04, "a": -0.48, "category": "low_energy"}
+{"split": "test_single", "prev": "(none)", "curr": "困得不行了，明天再聊", "v": 0.0, "a": -0.5, "category": "low_energy"}
+{"split": "test_single", "prev": "(none)", "curr": "im completely exhausted, gonna crash", "v": -0.05, "a": -0.48, "category": "low_energy"}
+{"split": "test_single", "prev": "(none)", "curr": "zero energy left, just staring at the ceiling", "v": -0.06, "a": -0.46, "category": "low_energy"}
+{"split": "test_single", "prev": "(none)", "curr": "太困了，eyes closing already", "v": -0.02, "a": -0.5, "category": "low_energy"}
+{"split": "test_single", "prev": "(none)", "curr": "忙了一整天累死，洗洗睡了", "v": -0.06, "a": -0.46, "category": "low_energy"}
+{"split": "test_single", "prev": "(none)", "curr": "你刚怎么突然不回我了？是不是我说错话了啊？", "v": -0.3, "a": 0.55, "category": "anxious_urgent"}
+{"split": "test_single", "prev": "(none)", "curr": "人呢？？怎么发消息不回", "v": -0.28, "a": 0.56, "category": "anxious_urgent"}
+{"split": "test_single", "prev": "(none)", "curr": "你不会真在生我气吧，回我一下嘛", "v": -0.32, "a": 0.56, "category": "anxious_urgent"}
+{"split": "test_single", "prev": "(none)", "curr": "Hey, are you still there? Did something happen?", "v": -0.26, "a": 0.54, "category": "anxious_urgent"}
+{"split": "test_single", "prev": "(none)", "curr": "Wait, why did you leave me on read? Are we okay?", "v": -0.3, "a": 0.55, "category": "anxious_urgent"}
+{"split": "test_single", "prev": "(none)", "curr": "hello? you went super quiet, im worried", "v": -0.3, "a": 0.56, "category": "anxious_urgent"}
+{"split": "test_single", "prev": "(none)", "curr": "u ok?? 怎么突然不说话了", "v": -0.28, "a": 0.54, "category": "anxious_urgent"}
+{"split": "test_single", "prev": "(none)", "curr": "是不是我惹你不开心了，tell me pls", "v": -0.34, "a": 0.58, "category": "anxious_urgent"}
+{"split": "test_single", "prev": "(none)", "curr": "天呐！我抢到周六那个展的票了，超级想快点带你去看！", "v": 0.52, "a": 0.58, "category": "excited_sharing"}
+{"split": "test_single", "prev": "(none)", "curr": "哈哈哈哈你个大笨蛋，笑死我了！", "v": 0.44, "a": 0.52, "category": "excited_sharing"}
+{"split": "test_single", "prev": "(none)", "curr": "OMG I just got the tickets!! Can't wait to tell you!", "v": 0.52, "a": 0.58, "category": "excited_sharing"}
+{"split": "test_single", "prev": "(none)", "curr": "lmao ur actually ridiculous, love it", "v": 0.46, "a": 0.5, "category": "excited_sharing"}
+{"split": "test_single", "prev": "(none)", "curr": "no way!! we actually pulled it off!!", "v": 0.54, "a": 0.62, "category": "excited_sharing"}
+{"split": "test_single", "prev": "(none)", "curr": "omg 这家奶茶巨好喝！下次带你来！", "v": 0.5, "a": 0.54, "category": "excited_sharing"}
+{"split": "test_single", "prev": "(none)", "curr": "太爽啦！提前下班了，晚上去哪浪！", "v": 0.52, "a": 0.58, "category": "excited_sharing"}
+{"split": "test_single", "prev": "(none)", "curr": "哦，没事，你忙你的吧，不用管我。", "v": -0.48, "a": -0.32, "category": "disappointed_fading"}
+{"split": "test_single", "prev": "(none)", "curr": "其实也有点失望，不过算了，早点睡吧。", "v": -0.5, "a": -0.34, "category": "disappointed_fading"}
+{"split": "test_single", "prev": "(none)", "curr": "行吧，那你玩开心，我不打扰了", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "test_single", "prev": "(none)", "curr": "It's fine. Really. Just go ahead, I'll figure it out myself.", "v": -0.48, "a": -0.3, "category": "disappointed_fading"}
+{"split": "test_single", "prev": "(none)", "curr": "nvm, forget i even said anything.", "v": -0.52, "a": -0.34, "category": "disappointed_fading"}
+{"split": "test_single", "prev": "(none)", "curr": "k. whatever.", "v": -0.48, "a": -0.28, "category": "disappointed_fading"}
+{"split": "test_single", "prev": "(none)", "curr": "fine 那我以后不问了", "v": -0.5, "a": -0.32, "category": "disappointed_fading"}
+{"split": "test_single", "prev": "(none)", "curr": "不好意思刚手机静音了，现在回来啦，别多想。", "v": 0.42, "a": -0.14, "category": "warm_content"}
+{"split": "test_single", "prev": "(none)", "curr": "真没事啦！别瞎猜，我根本没生气", "v": 0.44, "a": -0.14, "category": "warm_content"}
+{"split": "test_single", "prev": "(none)", "curr": "Sorry I was in a meeting! I'm free now, tell me what happened.", "v": 0.4, "a": -0.12, "category": "warm_content"}
+{"split": "test_single", "prev": "(none)", "curr": "aww thank you, i feel way better now", "v": 0.46, "a": -0.18, "category": "warm_content"}
+{"split": "test_single", "prev": "(none)", "curr": "goodnight! 好好休息，明天见", "v": 0.42, "a": -0.22, "category": "warm_content"}
+{"split": "test_single", "prev": "(none)", "curr": "放心啦，no hard feelings at all", "v": 0.42, "a": -0.16, "category": "warm_content"}
+{"split": "test_minimal_pair", "pair": "P1_哦", "prev": "抱歉啊，我把今晚给你过生日的事忘了", "curr": "哦", "v": -0.52, "a": -0.3, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P1_哦", "prev": "对了，你买的快递放楼下丰巢了", "curr": "哦", "v": 0.01, "a": -0.08, "category": "calm"}
+{"split": "test_minimal_pair", "pair": "P2_？？", "prev": "我刚把你收藏的那个绝版手办不小心摔碎了", "curr": "？？", "v": -0.5, "a": 0.68, "category": "anxious_urgent"}
+{"split": "test_minimal_pair", "pair": "P2_？？", "prev": "下楼看窗外！我给你带了你念叨半年的限量蛋糕！", "curr": "？？", "v": 0.6, "a": 0.64, "category": "excited_sharing"}
+{"split": "test_minimal_pair", "pair": "P3_行吧", "prev": "这个周末我还是跟哥们打球去，改天再陪你", "curr": "行吧", "v": -0.48, "a": -0.3, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P3_行吧", "prev": "那我们中午吃拉面，晚上再去吃烤肉？", "curr": "行吧", "v": 0.05, "a": -0.05, "category": "calm"}
+{"split": "test_minimal_pair", "pair": "P4_没事", "prev": "对不起我又迟到了一个小时，你先自己吃吧", "curr": "没事", "v": -0.44, "a": -0.28, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P4_没事", "prev": "刚刚不小心把你杯子碰倒了，幸好没撒", "curr": "没事", "v": 0.3, "a": -0.05, "category": "warm_content"}
+{"split": "test_minimal_pair", "pair": "P5_k", "prev": "Honestly I don't really feel like hanging out tonight anymore", "curr": "k", "v": -0.54, "a": -0.32, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P5_k", "prev": "Can you grab milk on your way back?", "curr": "k", "v": 0.02, "a": -0.06, "category": "calm"}
+{"split": "test_minimal_pair", "pair": "P6_fine", "prev": "I forgot to call you back again, got caught up gaming", "curr": "fine", "v": -0.52, "a": -0.32, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P6_fine", "prev": "Want to take the 7pm train instead of 6:30?", "curr": "fine", "v": 0.03, "a": -0.06, "category": "calm"}
+{"split": "test_minimal_pair", "pair": "P7_嗯", "prev": "我觉得我们最近还是少联系几天比较好", "curr": "嗯", "v": -0.54, "a": -0.34, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P7_嗯", "prev": "实在撑不住了，眼皮打架，明天再聊", "curr": "嗯", "v": 0.02, "a": -0.42, "category": "low_energy"}
+{"split": "test_minimal_pair", "pair": "P8_sure", "prev": "I'm cancelling our dinner plan tonight, too busy", "curr": "sure", "v": -0.5, "a": -0.32, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P8_sure", "prev": "Mind if I put on some lo-fi music while we work?", "curr": "sure", "v": 0.25, "a": -0.06, "category": "warm_content"}
+{"split": "test_minimal_pair", "pair": "P9_算了", "prev": "哎呀你别一直问了，我真没空解释", "curr": "算了", "v": -0.56, "a": -0.34, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P9_算了", "prev": "外面雨停了，还要我折回去给你拿伞吗？", "curr": "算了", "v": 0.03, "a": -0.08, "category": "calm"}
+{"split": "test_minimal_pair", "pair": "P10_你忙吧", "prev": "不好意思消息太多没看见你发的那几条，我现在也没空", "curr": "你忙吧", "v": -0.46, "a": -0.3, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P10_你忙吧", "prev": "我还有十分钟写完报告，写完马上陪你打游戏！", "curr": "你忙吧", "v": 0.3, "a": -0.06, "category": "warm_content"}
+{"split": "test_minimal_pair", "pair": "P11_whatever", "prev": "I told you I don't care about the movie you picked", "curr": "whatever", "v": -0.58, "a": -0.34, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P11_whatever", "prev": "What do you want for lunch? Thai or Mexican?", "curr": "whatever", "v": 0.02, "a": -0.08, "category": "calm"}
+{"split": "test_minimal_pair", "pair": "P12_ok", "prev": "sorry 今晚不想出门了，u go without me", "curr": "ok", "v": -0.5, "a": -0.32, "category": "disappointed_fading"}
+{"split": "test_minimal_pair", "pair": "P12_ok", "prev": "明天meeting改到两点半了，别忘啦", "curr": "ok", "v": 0.03, "a": -0.06, "category": "calm"}

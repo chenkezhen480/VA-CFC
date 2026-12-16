@@ -341,7 +341,7 @@ class PurePythonVACfCEngineV3:
 
 
 class PurePythonSemanticVAHead:
-    """Zero-dependency Pure Python runtime for SemanticVAHead v4.3 (MRL-128 -> (pulse_v, pulse_a)).
+    """Zero-dependency Pure Python runtime for SemanticVAHead (MRL-128 -> (pulse_v, pulse_a)).
 
     Accepts any L2-normalized 128-dim embedding vector from stock Qwen3-Embedding-0.6B
     (local GPU, Ollama, vLLM, llama.cpp, or HuggingFace TEI).
@@ -403,7 +403,7 @@ class PurePythonSemanticVAHead:
 
 
 class PurePythonSemanticVACfCPipeline:
-    """Zero-dependency end-to-end pipeline: 128-dim Qwen3 embedding -> SemanticVAHead v4.3 -> VA-CfC v3.1."""
+    """Zero-dependency pipeline from a Qwen3 embedding through SemanticVAHead to VA-CfC."""
 
     def __init__(
         self,
