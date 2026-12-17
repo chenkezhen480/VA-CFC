@@ -16,6 +16,7 @@ The reference runtime, evaluator and timing diagnostic use the Python standard l
 
 ## Data and provenance
 
+- **Data origin**: The trajectory corpora (`data/trajectories.jsonl`, `v4/data/trajectories_v4.jsonl`) and the bilingual semantic corpus (`data/09_contextual_bilingual_va_corpus_v4_4.jsonl`) are **annotated synthetic data derived from real chat logs**. Conversation rhythms, emotional transitions, quiet-period reflection patterns, and valence/arousal/urge annotations were distilled and labeled from real conversational records, then reconstructed into anonymized synthetic event trajectories and synthesized bilingual examples; no raw private chat logs or personally identifiable transcripts are included in this repository.
 - `data/trajectories.jsonl` contains 226 trajectories with recorded events, probe targets and split hints. There are 154 training, 33 validation and 39 test trajectories, with 118 test probes.
 - `data/factory.json` contains the supplied factory weights from the kit’s `weights/va_cfc_v3_2_weights.json`. The trajectories originate from `training/07_dual_axis_va_cfc_v3_2.jsonl`. The pure Python runtime in `reference/dsh_semantic_va_cfc_pure.py` is the supplied reference. Factory weights are evaluated as provided and are not retrained in this experiment.
 - Targets are ordered as valence, arousal, follow-up and recall. Event order is preserved, including when a probe and a subsequent sent event share a timestamp. Predictions use events available at the probe.
