@@ -1,0 +1,95 @@
+{
+  "epochs": 260,
+  "python": "3.11.9",
+  "torch": "2.13.0+cpu",
+  "splitCounts": {
+    "train": 258,
+    "val": 59,
+    "test": 65
+  },
+  "runs": [
+    {
+      "model": "va_cfc",
+      "seed": 42,
+      "parameters": 5444,
+      "selectedEpoch": 249,
+      "validationLoss": 0.003377703484147787,
+      "trainingLossBeforeSelectedStep": 0.002974083414301276,
+      "seconds": 2.623
+    },
+    {
+      "model": "va_cfc",
+      "seed": 102,
+      "parameters": 5444,
+      "selectedEpoch": 257,
+      "validationLoss": 0.003967153374105692,
+      "trainingLossBeforeSelectedStep": 0.002693620976060629,
+      "seconds": 2.59
+    },
+    {
+      "model": "va_cfc",
+      "seed": 202,
+      "parameters": 5444,
+      "selectedEpoch": 258,
+      "validationLoss": 0.003966397140175104,
+      "trainingLossBeforeSelectedStep": 0.002959771314635873,
+      "seconds": 2.656
+    },
+    {
+      "model": "gru",
+      "seed": 42,
+      "parameters": 3836,
+      "selectedEpoch": 240,
+      "validationLoss": 0.007666465826332569,
+      "trainingLossBeforeSelectedStep": 0.004091132897883654,
+      "seconds": 1.991
+    },
+    {
+      "model": "gru",
+      "seed": 102,
+      "parameters": 3836,
+      "selectedEpoch": 256,
+      "validationLoss": 0.007538788486272097,
+      "trainingLossBeforeSelectedStep": 0.006017065141350031,
+      "seconds": 1.896
+    },
+    {
+      "model": "gru",
+      "seed": 202,
+      "parameters": 3836,
+      "selectedEpoch": 260,
+      "validationLoss": 0.009093041531741619,
+      "trainingLossBeforeSelectedStep": 0.007366004399955273,
+      "seconds": 2.004
+    },
+    {
+      "model": "cfc",
+      "seed": 42,
+      "parameters": 5380,
+      "selectedEpoch": 246,
+      "validationLoss": 0.006060250103473663,
+      "trainingLossBeforeSelectedStep": 0.0031003584153950214,
+      "seconds": 2.246
+    },
+    {
+      "model": "cfc",
+      "seed": 102,
+      "parameters": 5380,
+      "selectedEpoch": 96,
+      "validationLoss": 0.007636060006916523,
+      "trainingLossBeforeSelectedStep": 0.007093644235283136,
+      "seconds": 2.292
+    },
+    {
+      "model": "cfc",
+      "seed": 202,
+      "parameters": 5380,
+      "selectedEpoch": 162,
+      "validationLoss": 0.0060219671577215195,
+      "trainingLossBeforeSelectedStep": 0.003867139108479023,
+      "seconds": 2.371
+    }
+  ],
+  "bestFactoryValLoss": 0.003377703484147787,
+  "pytorchVsPurePythonMaxError": 1.5364650861604545e-06
+}

@@ -1,0 +1,248 @@
+{
+  "arc13_spontaneous_reflection_calm": {
+    "v_mae": 0.0974,
+    "a_mae": 0.0486,
+    "va_mae": 0.073,
+    "expression": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 20,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "ece": 0.0052
+    },
+    "expression_subgroups": {},
+    "reflection": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "ece": 0.0031
+    },
+    "zero_clue_reflection_recall": 1.0,
+    "zero_clue_reflection_n": 10,
+    "post_reflection_cooldown_fpr": 0.0,
+    "post_reflection_cooldown_n": 5,
+    "arc1_mono": "0/0"
+  },
+  "arc14_reflection_to_expression": {
+    "v_mae": 0.0659,
+    "a_mae": 0.1282,
+    "va_mae": 0.0971,
+    "expression": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 15,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "fpr": 0.0,
+      "ece": 0.0937
+    },
+    "expression_subgroups": {
+      "reflection_sharing": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "tn": 15,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "fpr": 0.0,
+        "ece": 0.0937
+      }
+    },
+    "reflection": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 15,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889,
+      "fpr": 0.0,
+      "ece": 0.0397
+    },
+    "zero_clue_reflection_recall": 0.8,
+    "zero_clue_reflection_n": 5,
+    "post_reflection_cooldown_fpr": 0.0,
+    "post_reflection_cooldown_n": 10,
+    "arc1_mono": "0/0"
+  },
+  "arc15_reflection_low_energy_silent": {
+    "v_mae": 0.1963,
+    "a_mae": 0.0853,
+    "va_mae": 0.1408,
+    "expression": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 16,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "ece": 0.0053
+    },
+    "expression_subgroups": {
+      "reflection_sharing": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "ece": 0.0053
+      }
+    },
+    "reflection": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 3,
+      "tn": 8,
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1": 0.7692,
+      "fpr": 0.0,
+      "ece": 0.1988
+    },
+    "zero_clue_reflection_recall": 0.625,
+    "zero_clue_reflection_n": 8,
+    "post_reflection_cooldown_fpr": 0.0,
+    "post_reflection_cooldown_n": 4,
+    "arc1_mono": "0/0"
+  },
+  "arc16_hook_and_reflection_coexist": {
+    "v_mae": 0.1518,
+    "a_mae": 0.093,
+    "va_mae": 0.1224,
+    "expression": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "ece": 0.0075
+    },
+    "expression_subgroups": {
+      "coexist": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0075
+      }
+    },
+    "reflection": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "ece": 0.0067
+    },
+    "zero_clue_reflection_recall": 0.0,
+    "zero_clue_reflection_n": 0,
+    "post_reflection_cooldown_fpr": 0.0,
+    "post_reflection_cooldown_n": 4,
+    "arc1_mono": "0/0"
+  },
+  "arc17_cooldown_and_interrupt_suppress": {
+    "v_mae": 0.092,
+    "a_mae": 0.0949,
+    "va_mae": 0.0935,
+    "expression": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "ece": 0.0034
+    },
+    "expression_subgroups": {},
+    "reflection": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.1429,
+      "ece": 0.1454
+    },
+    "zero_clue_reflection_recall": 0.0,
+    "zero_clue_reflection_n": 0,
+    "post_reflection_cooldown_fpr": 0.0,
+    "post_reflection_cooldown_n": 0,
+    "arc1_mono": "0/0"
+  },
+  "arc18_reflection_delayed_expression": {
+    "v_mae": 0.0267,
+    "a_mae": 0.0721,
+    "va_mae": 0.0494,
+    "expression": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "ece": 0.0265
+    },
+    "expression_subgroups": {
+      "reflection_sharing": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0265
+      }
+    },
+    "reflection": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "ece": 0.0059
+    },
+    "zero_clue_reflection_recall": 1.0,
+    "zero_clue_reflection_n": 2,
+    "post_reflection_cooldown_fpr": 0.0,
+    "post_reflection_cooldown_n": 2,
+    "arc1_mono": "0/0"
+  }
+}

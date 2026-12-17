@@ -1,0 +1,963 @@
+{
+  "aggregate": {
+    "va_cfc": {
+      "va_mae_mean": 0.0264,
+      "expr_f1_mean": 1.0,
+      "refl_f1_mean": 0.9971,
+      "zero_clue_refl_recall_mean": 0.9931,
+      "cooldown_fpr_mean": 0.0
+    },
+    "gru": {
+      "va_mae_mean": 0.0428,
+      "expr_f1_mean": 1.0,
+      "refl_f1_mean": 0.9766,
+      "zero_clue_refl_recall_mean": 0.9514,
+      "cooldown_fpr_mean": 0.0
+    },
+    "cfc": {
+      "va_mae_mean": 0.0363,
+      "expr_f1_mean": 1.0,
+      "refl_f1_mean": 0.9913,
+      "zero_clue_refl_recall_mean": 0.9792,
+      "cooldown_fpr_mean": 0.0
+    }
+  },
+  "runs": {
+    "cfc:102": {
+      "v_mae": 0.0419,
+      "a_mae": 0.0378,
+      "va_mae": 0.0398,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0133
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0468
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0148
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0069
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0108
+        }
+      },
+      "reflection": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 0,
+        "tn": 130,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0116
+      },
+      "zero_clue_reflection_recall": 1.0,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "cfc:202": {
+      "v_mae": 0.0338,
+      "a_mae": 0.0408,
+      "va_mae": 0.0373,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0093
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0405
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.008
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0039
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0043
+        }
+      },
+      "reflection": {
+        "tp": 56,
+        "fp": 0,
+        "fn": 2,
+        "tn": 130,
+        "precision": 1.0,
+        "recall": 0.9655,
+        "f1": 0.9825,
+        "fpr": 0.0,
+        "ece": 0.0113
+      },
+      "zero_clue_reflection_recall": 0.9583,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "cfc:42": {
+      "v_mae": 0.0301,
+      "a_mae": 0.0337,
+      "va_mae": 0.0319,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0082
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0387
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0037
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0033
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0062
+        }
+      },
+      "reflection": {
+        "tp": 57,
+        "fp": 0,
+        "fn": 1,
+        "tn": 130,
+        "precision": 1.0,
+        "recall": 0.9828,
+        "f1": 0.9913,
+        "fpr": 0.0,
+        "ece": 0.0114
+      },
+      "zero_clue_reflection_recall": 0.9792,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "factory_v4:na": {
+      "v_mae": 0.025,
+      "a_mae": 0.0238,
+      "va_mae": 0.0244,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0082
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0381
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0036
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0038
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0038
+        }
+      },
+      "reflection": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 0,
+        "tn": 130,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0064
+      },
+      "zero_clue_reflection_recall": 1.0,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "gru:102": {
+      "v_mae": 0.0375,
+      "a_mae": 0.0406,
+      "va_mae": 0.039,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0085
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0386
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0063
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0028
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0074
+        }
+      },
+      "reflection": {
+        "tp": 55,
+        "fp": 0,
+        "fn": 3,
+        "tn": 130,
+        "precision": 1.0,
+        "recall": 0.9483,
+        "f1": 0.9735,
+        "fpr": 0.0,
+        "ece": 0.0139
+      },
+      "zero_clue_reflection_recall": 0.9375,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "gru:202": {
+      "v_mae": 0.0401,
+      "a_mae": 0.0397,
+      "va_mae": 0.0399,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0095
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.038
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0133
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0039
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0046
+        }
+      },
+      "reflection": {
+        "tp": 56,
+        "fp": 1,
+        "fn": 2,
+        "tn": 129,
+        "precision": 0.9825,
+        "recall": 0.9655,
+        "f1": 0.9739,
+        "fpr": 0.0077,
+        "ece": 0.018
+      },
+      "zero_clue_reflection_recall": 0.9583,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "gru:42": {
+      "v_mae": 0.0483,
+      "a_mae": 0.0507,
+      "va_mae": 0.0495,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0077
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0377
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0035
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0026
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0042
+        }
+      },
+      "reflection": {
+        "tp": 56,
+        "fp": 0,
+        "fn": 2,
+        "tn": 130,
+        "precision": 1.0,
+        "recall": 0.9655,
+        "f1": 0.9825,
+        "fpr": 0.0,
+        "ece": 0.0138
+      },
+      "zero_clue_reflection_recall": 0.9583,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "transitional_v3_2_motivation:na": {
+      "v_mae": 0.0567,
+      "a_mae": 0.0631,
+      "va_mae": 0.0599,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0104
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.006
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0045
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0234
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0275
+        }
+      },
+      "reflection": {
+        "tp": 58,
+        "fp": 2,
+        "fn": 0,
+        "tn": 128,
+        "precision": 0.9667,
+        "recall": 1.0,
+        "f1": 0.9831,
+        "fpr": 0.0154,
+        "ece": 0.1239
+      },
+      "zero_clue_reflection_recall": 1.0,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0303,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "3/4"
+    },
+    "va_cfc:102": {
+      "v_mae": 0.029,
+      "a_mae": 0.0269,
+      "va_mae": 0.028,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0077
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0379
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0042
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0026
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0037
+        }
+      },
+      "reflection": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 0,
+        "tn": 130,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0067
+      },
+      "zero_clue_reflection_recall": 1.0,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "va_cfc:202": {
+      "v_mae": 0.0276,
+      "a_mae": 0.0262,
+      "va_mae": 0.0269,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0077
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0368
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0039
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0035
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0039
+        }
+      },
+      "reflection": {
+        "tp": 57,
+        "fp": 0,
+        "fn": 1,
+        "tn": 130,
+        "precision": 1.0,
+        "recall": 0.9828,
+        "f1": 0.9913,
+        "fpr": 0.0,
+        "ece": 0.0097
+      },
+      "zero_clue_reflection_recall": 0.9792,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "va_cfc:42": {
+      "v_mae": 0.0251,
+      "a_mae": 0.0238,
+      "va_mae": 0.0244,
+      "expression": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "tn": 167,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0082
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0381
+        },
+        "clue_sharing": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0036
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "tn": 37,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0038
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0038
+        }
+      },
+      "reflection": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 0,
+        "tn": 130,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "ece": 0.0064
+      },
+      "zero_clue_reflection_recall": 1.0,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.0,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "4/4"
+    },
+    "zero_h:na": {
+      "v_mae": 0.1932,
+      "a_mae": 0.185,
+      "va_mae": 0.1891,
+      "expression": {
+        "tp": 32,
+        "fp": 7,
+        "fn": 2,
+        "tn": 160,
+        "precision": 0.8205,
+        "recall": 0.9412,
+        "f1": 0.8767,
+        "fpr": 0.0419,
+        "ece": 0.0428
+      },
+      "expression_subgroups": {
+        "followup_only": {
+          "tp": 12,
+          "fp": 6,
+          "fn": 0,
+          "tn": 10,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "fpr": 0.375,
+          "ece": 0.2151
+        },
+        "clue_sharing": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 2,
+          "tn": 14,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "fpr": 0.0,
+          "ece": 0.0614
+        },
+        "reflection_sharing": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0,
+          "tn": 36,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333,
+          "fpr": 0.027,
+          "ece": 0.0577
+        },
+        "coexist": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "ece": 0.0097
+        }
+      },
+      "reflection": {
+        "tp": 55,
+        "fp": 16,
+        "fn": 3,
+        "tn": 114,
+        "precision": 0.7746,
+        "recall": 0.9483,
+        "f1": 0.8527,
+        "fpr": 0.1231,
+        "ece": 0.0746
+      },
+      "zero_clue_reflection_recall": 1.0,
+      "zero_clue_reflection_n": 48,
+      "post_reflection_cooldown_fpr": 0.1212,
+      "post_reflection_cooldown_n": 33,
+      "arc1_mono": "0/4"
+    }
+  }
+}
