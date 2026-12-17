@@ -6,7 +6,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{Kezhen Chen}
-\rhead{Preprint v1}
+\rhead{Preprint v2}
 \cfoot{\thepage}
 \setlength{\headheight}{14pt}
 \setlength{\parskip}{4pt}
@@ -18,16 +18,16 @@
 
 \maketitle
 \begin{abstract}
-When should a conversational agent follow up on an unanswered message or bring up a remembered event? We study this scheduling problem using VA-CfC, a recurrent model that uses elapsed time to predict valence, arousal and two action scores. We compare it with standard CfC, a time-aware GRU, a fixed scheduler and exponentially decaying features on 226 synthetic trajectories. On the regular split, all three recurrent models reach F1 = 1.00 on both binary tasks before runtime constraints at 118 labeled probes. Standard CfC has the lowest mean absolute error for affect (0.0206). When each scenario family is excluded from training and validation in turn, the GRU has the lowest affect error (0.1327). A fixed rule matches the recurrent models on follow-up F1 after common runtime constraints (0.455) and exceeds them on memory recall F1 (0.800). The results show how template overlap and controller rules shape apparent performance. They provide no evidence of a consistent advantage for the modified cell or of effectiveness in live conversations.
+When should a conversational agent follow up on an unanswered message, initiate quiet internal reflection, or share a remembered thought? We study this continuous-time scheduling problem using VA-CfC, a recurrent model that uses elapsed time to predict valence, arousal and two action urges. First, on the v1 benchmark of 226 synthetic trajectories (12 scenario families, 118 test probes), we compare VA-CfC with standard CfC, a time-aware GRU, a fixed scheduler and exponentially decaying features. On that regular split, all three recurrent models reach F1 = 1.00 on follow-up and recall before guards, with standard CfC achieving the lowest affect MAE (0.0206); under leave-one-scenario-out (LOSO) exclusion, the GRU achieves the lowest affect error (0.1327) and simple rules match or exceed recurrent models on guarded F1 (0.455 follow-up, 0.800 recall). Second, in v2 we introduce VA-CfC v4, a 12-dimensional pure-factual formulation that unifies follow-up and sharing into a single expression urge and adds a native zero-clue reflection urge, evaluated on an expanded 18-scenario corpus (382 trajectories, 201 test probes). On the v4 regular split across three seeds, VA-CfC achieves lower affect MAE (0.0264 $\pm$ 0.0015) and higher zero-clue reflection recall (0.993) than matched standard CfC (0.0363, 0.979) and GRU+time (0.0428, 0.951), with 0.000 post-reflection cooldown false-positive rate and 4/4 monotonic decay checks, while outperforming a transitional logistic readout (0.0599 MAE, 0.030 cooldown FPR) and a zero-state ablation (0.1891 MAE, 0.121 cooldown FPR). Under LOSO exclusion of the six new reflection families, errors still rise on omitted low-energy (0.1408 MAE, 0.769 reflection F1) and interrupt-suppression (0.143 reflection FPR) templates. All experiments use synthetic replays and provide no evidence of effectiveness in live human conversations.
 \end{abstract}
-\textbf{Keywords}\quad proactive agents, continuous-time networks, affective state, event replay
+\textbf{Keywords}\quad proactive agents, continuous-time networks, affective state, autonomous reflection, event replay
 
 \section{Introduction}
 A conversational agent that initiates a follow-up faces a timing problem. An immediate response may be premature, a later response may be unwelcome, and a saved clue may become relevant again. A scheduler can use elapsed time, event history and explicit constraints such as clue validity. The challenge is to distinguish these sources of information and measure what a recurrent state contributes.
 
 We study a model that represents conversational context through a 24-dimensional hidden state. The model exposes two affect coordinates and two action scores. These coordinates are computational targets defined by the replay corpus. They should not be interpreted as measurements of a person's emotions.
 
-Our questions are whether the state can reproduce the corpus targets, whether a modified time update improves on standard recurrent alternatives, and whether the result survives changes in scenario structure. The main contribution is an auditable comparison of implementations and evaluation protocols. We also examine the distinction between scores at isolated probes and behavior when actions feed back into the event stream.
+Our questions are whether the state can reproduce the corpus targets, whether a modified time update improves on standard recurrent alternatives, and whether the result survives changes in scenario structure. The main contribution is an auditable comparison of implementations and evaluation protocols across two corpus revisions: the original 12-scenario follow-up/recall benchmark (v1) and an expanded 18-scenario formulation (VA-CfC v4, introduced in Preprint v2) that unifies external outreach into an expression urge and adds native zero-clue autonomous reflection. We also examine the distinction between scores at isolated probes and behavior when actions feed back into the event stream.
 
 \subsection{Scope}
 The evaluation uses synthetic events and fixed replay targets. It excludes live conversations, language-model appraisal and online personalization.
@@ -92,14 +92,21 @@ For each probe, affect error is the mean of absolute valence and arousal errors.
 For the paired analysis, we first average probe errors within each trajectory, then across seeds. We draw 5,000 bootstrap samples of 39 paired trajectory differences with replacement (seed 20261215). We report the 2.5th and 97.5th percentiles. This analysis weights trajectories equally and conditions on the fitted models and observed templates.
 
 \subsection{Reproduction}
-The following commands reproduce the regular split, scenario exclusions, shared guards and timing diagnostics from the research repository. The evaluation checks prediction keys and ranges.
+The following commands reproduce the v1 regular split, scenario exclusions, shared guards and timing diagnostics, as well as the v4 corpus generation, 3-seed training, evaluation and LOSO stress tests from the research repository (\url{https://github.com/chenkezhen480/VA-CFC}). The evaluation checks prediction keys and ranges.
 \begin{verbatim}
+# v1 / v3.2 baseline study (12 scenarios, 226 trajectories)
 python baselines.py
 python learned.py --epochs 200
 python evaluate.py --strict
 python generalization.py --workers 3
 python supplemental.py
 python audit_timing.py
+
+# v4 unified expression & reflection study (18 scenarios, 382 trajectories)
+python -m v4.dataset
+python -m v4.train --epochs 260
+python -m v4.evaluate --generalization
+python -m unittest discover -s v4/tests -v
 \end{verbatim}
 \section{Results}
 \subsection{Regular split}
@@ -179,19 +186,91 @@ Using the supplied factory weights, we injected a single hook with pulses $(-0.2
 Twelve of thirteen start times produced a first trigger after 390 to 8,520 seconds. The 08:00 run produced none. In the 15:00 run, the first trigger came after 395 seconds. Leaving the unanswered flag active on acknowledgement produced four triggers in three hours. Clearing it produced one. The rule directly determines whether another follow-up remains eligible.
 In separate runs without sends, we counted eligible instants. The maximum was 10,411 of 10,801 probes, including both endpoints. For a single 15:00 hook with no subsequent events, the score fell below threshold at six hours (0.0725) and exceeded it again at 24 hours (0.8336), 48 hours (0.8366) and 72 hours (0.8368). Elapsed time and local time of day varied together. There are no human timing labels for these diagnostics.
 
+\section{VA-CfC v4: Unified expression and autonomous reflection}
+The v1 formulation separates follow-up and memory recall into two action heads and requires an externally seeded clue before recall can trigger. In host deployment, this leaves two gaps: (i) autonomous internal reflection during quiet intervals has no native urge signal when no clue is active, previously requiring a handcrafted logistic readout over the hidden state; and (ii) follow-up and thought sharing both represent outward communication and can produce competing triggers unless unified. Preprint v2 introduces VA-CfC v4 while leaving all v1 data, weights and results unchanged.
+
+\subsection{12-dimensional pure-factual state and dual heads}
+VA-CfC v4 replaces the 10-dimensional v1 input with a 12-dimensional factual vector $x\in\mathbb{R}^{12}$ containing no explicit elapsed-time or handcrafted decay features:
+\begin{itemize}
+\item \textbf{Event-only impulses (zero on probes):} valence and arousal pulses $(p_v,p_a)$ and four binary event indicators (\texttt{is\_hook}, \texttt{is\_reply\_or\_close}, \texttt{is\_expression\_sent}, \texttt{is\_reflected}).
+\item \textbf{Live factual context (present on events and probes):} \texttt{waiting\_reply} (an unanswered hook without partner-busy status), \texttt{has\_unexpressed\_thought} (a readable unexpressed reflection thought or valid undelivered clue), \texttt{context\_valence} and \texttt{context\_urgency} (both zero when \texttt{has\_unexpressed\_thought} is zero).
+\item \textbf{Local time of day:} $\sin$ and $\cos$ encodings of local clock minutes.
+\end{itemize}
+Elapsed time $\Delta$ enters exclusively through the continuous-time cell's rate gate $r\Delta$. The modified cell keeps width 24 and backbone width 32 (with \texttt{time\_b} bias initialized to $-0.4$). When no prior event exists ($h=\mathrm{null}$), runtime probes return a neutral calm baseline $(0,0,0,0)$ rather than evaluating the untrained bias at $h=0$.
+
+The affect head is unchanged. The urge head receives $[h';\hat v;\hat a;x_{6:10}]\in\mathbb{R}^{30}$ and outputs
+\[
+ (\hat u_{\mathrm{expr}}, \hat u_{\mathrm{refl}})=\sigma(F_{\mathrm{urge}}([h';\hat v;\hat a;x_{6:10}])).
+\]
+At runtime, $\hat u_{\mathrm{expr}}$ unifies follow-up and clue/thought sharing, routed to the eligible outward action by factual state without duplicate wakes, while $\hat u_{\mathrm{refl}}$ triggers read-only internal reflection even when \texttt{has\_unexpressed\_thought} is zero. Parameter counts are 5,444 for VA-CfC v4, 5,380 for standard CfC and 3,836 for GRU+time.
+
+\subsection{Expanded 18-scenario corpus and training}
+We extend the 12 v1 scenario families (\texttt{arc1}--\texttt{arc12}) with six reflection and coexistence families (\texttt{arc13}--\texttt{arc18}): calm spontaneous reflection after quiet intervals (\texttt{arc13}), reflection producing a shareable thought that later triggers expression (\texttt{arc14}), low-energy silent reflection followed by gradual recovery and a later reflection (\texttt{arc15}), simultaneous unanswered hook and unexpressed thought (\texttt{arc16}), post-reflection cooldown and partner-arrival interruption suppression (\texttt{arc17}), and reflection with delayed expression (\texttt{arc18}).
+
+The resulting corpus in \texttt{v4/data/trajectories\_v4.jsonl} contains 382 trajectories and 1,174 probes: 258 training (793 probes), 59 validation (180 probes) and 65 test trajectories (201 probes). The test split contains 34 expression positives (12 follow-up-only, 10 clue-sharing, 7 reflection-sharing, 4 coexist and 1 baseline), 58 reflection positives (48 with zero active clue) and 33 post-reflection cooldown negative probes.
+
+All three recurrent architectures are trained with seeds 42, 102 and 202 for 260 epochs using the same AdamW/cosine setup (lr 0.008 to 0.0004, weight decay 0.001, gradient clip 1.5, single CPU thread). The objective combines smooth L1 affect loss (weight 1.5), masked binary cross-entropy on $(\hat u_{\mathrm{expr}},\hat u_{\mathrm{refl}})$, follow-up monotonic margin ranking on adjacent probes (weight 5.0), and a 3-point reflection ranking term (weight 0.8, margin 0.35) requiring trigger urge to exceed both early-quiet and post-reflection cooldown probes. Across all 201 test probes under the exported factory checkpoint (seed 42), the maximum absolute discrepancy between PyTorch and the zero-dependency pure-Python/TypeScript runtimes is $1.54\times 10^{-6}$.
+
+\subsection{v4 regular-split results and ablations}
+\begin{table}[htbp]
+\centering
+\caption{VA-CfC v4 regular split (65 test trajectories, 201 probes, threshold 0.45). Learned rows report mean $\pm$ population standard deviation over three seeds. Zero-clue recall covers 48 zero-clue reflection positives; cooldown FPR covers 33 post-reflection cooldown negatives; \texttt{arc1} mono counts strictly monotonic follow-up decay trajectories (out of 4).}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & VA MAE & Expr F1 & Refl F1 & 0-Clue Rec & Cool FPR & Mono\\
+\midrule
+VA-CfC v4 (3 seeds) & 0.0264 $\pm$ 0.0015 & 1.000 & 0.997 $\pm$ 0.004 & 0.993 & 0.000 & 4/4\\
+Factory v4 (seed 42) & 0.0244 & 1.000 & 1.000 & 1.000 & 0.000 & 4/4\\
+Standard CfC (v4) & 0.0363 $\pm$ 0.0033 & 1.000 & 0.991 $\pm$ 0.007 & 0.979 & 0.000 & 4/4\\
+GRU + time (v4) & 0.0428 $\pm$ 0.0048 & 1.000 & 0.977 $\pm$ 0.004 & 0.951 & 0.000 & 4/4\\
+Transitional v3.2+log. & 0.0599 & 1.000 & 0.983 & 1.000 & 0.030 & 3/4\\
+Zero state (\texttt{zero\_h}) & 0.1891 & 0.877 & 0.853 & 1.000 & 0.121 & 0/4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the expanded 18-scenario task, VA-CfC v4 reverses the v1 affect-error ordering: it achieves the lowest affect MAE (0.0264) and highest zero-clue reflection recall (0.993) among the three recurrent families, while maintaining 1.000 expression F1 across all four subgroups (\texttt{followup\_only}, \texttt{clue\_sharing}, \texttt{reflection\_sharing} and \texttt{coexist}), 0.000 cooldown FPR and 4/4 monotonic decay on every seed. Using the same paired trajectory-weighted bootstrap (65 trajectories, 5,000 resamples, seed 20261215), VA-CfC v4 minus standard CfC is $-0.01010$ ($-0.00991$ probe-weighted), with 95\% interval $[-0.01259, -0.00746]$; against GRU+time it is $-0.01684$ ($-0.01638$ probe-weighted), with 95\% interval $[-0.02115, -0.01279]$.
+
+Compared against the transitional v3.2 model paired with a handcrafted logistic reflection readout, native v4 more than halves VA MAE (0.0264 vs. 0.0599), eliminates the cooldown false positive (0/33 vs. 1/33) and restores full monotonicity (4/4 vs. 3/4). Zeroing the hidden state (\texttt{zero\_h}) degrades VA MAE to 0.1891, increases cooldown FPR to 0.121 (4/33) and breaks all four monotonicity checks (0/4), confirming that post-reflection cooldown and elapsed-time decay rely on recurrent state rather than static probe indicators.
+
+\subsection{v4 held-out reflection scenario stress test}
+To test whether reflection behavior generalizes beyond seen templates, we exclude each of the six new scenario families (\texttt{arc13}--\texttt{arc18}) from both training and validation in turn, retrain VA-CfC v4 (seed 42) on the remaining 17 families, and evaluate only the omitted family's test probes.
+
+\begin{table}[htbp]
+\centering
+\caption{VA-CfC v4 leave-one-scenario-out evaluation on the six reflection families (\texttt{arc13}--\texttt{arc18}). Dashes indicate zero positive labels in the omitted family; for \texttt{arc17} (all-negative probes), reflection false-positive rate is 1/7 (0.143).}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Omitted family & VA MAE & Expr F1 & Refl F1 & 0-Clue Rec & Cool FPR\\
+\midrule
+\texttt{arc13} (calm reflection) & 0.0730 & --- & 1.000 & 1.000 (10/10) & 0.000 (0/5)\\
+\texttt{arc14} (refl $\to$ expr) & 0.0971 & 0.750 & 0.889 & 0.800 (4/5) & 0.000 (0/10)\\
+\texttt{arc15} (low-energy silent) & 0.1408 & --- & 0.769 & 0.625 (5/8) & 0.000 (0/4)\\
+\texttt{arc16} (hook + refl coexist) & 0.1224 & 1.000 & --- & --- & 0.000 (0/4)\\
+\texttt{arc17} (cooldown / interrupt) & 0.0935 & --- & --- & --- & ---\\
+\texttt{arc18} (delayed expr) & 0.0494 & 1.000 & 1.000 & 1.000 (2/2) & 0.000 (0/2)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Unseen calm reflection (\texttt{arc13}), hook--reflection coexistence (\texttt{arc16}) and delayed expression (\texttt{arc18}) transfer cleanly with 0.000 cooldown FPR across all folds. However, omitting low-energy silent reflection (\texttt{arc15}) raises VA MAE to 0.1408 and drops zero-clue recall to 0.625 (5/8), omitting \texttt{arc14} reduces expression recall to 0.600 (3/5), and omitting \texttt{arc17} yields one false-positive reflection under partner interruption (1/7). As in v1, strong regular-split scores do not guarantee uniform transfer across structurally distinct quiet-recovery patterns.
+
 \section{Discussion and conclusion}
 \subsection{Limitations and next steps}
-The synthetic targets reflect the generator's assumptions. Only five test trajectories contain positive follow-up labels. The three seeds capture limited training variability. Model sizes differ, and each architecture uses the same optimization schedule without separate hyperparameter searches.
+The synthetic targets reflect the generator's assumptions. In the v1 split, only five test trajectories contain positive follow-up labels. The three seeds capture limited training variability. Model sizes differ, and each architecture uses the same optimization schedule without separate hyperparameter searches.
 
 The factory checkpoint serves as an implementation reference. Its evaluation cannot provide independent validation of the synthetic labels. Zeroing its state changes the distribution of hidden inputs. A model trained from scratch without memory could behave differently.
 
-Further evaluation should inspect failure cases and test policies under explicit feedback rules. Human evaluation would require consent, a defensible annotation protocol and measures of interruption cost. A language-model appraisal component could map text to event features, but its calibration and errors would need separate evaluation. Periodic training on collected interactions would also require a data governance plan and a held-out evaluation set.
+Further evaluation should inspect failure cases and test policies under explicit feedback rules. Human evaluation would require consent, a defensible annotation protocol and measures of interruption cost. A language-model appraisal component could map text to event features, but its calibration and errors would need separate evaluation. Periodic training on collected interactions would also require a data governance plan and a held-out evaluation set. In addition, the two-dimensional valence--arousal representation cannot numerically distinguish high-dominance negative high-arousal states (such as irritation or anger) from low-dominance ones (such as anxiety or fear); extending both the semantic head and continuous-time cell to a three-dimensional valence--arousal--dominance (VAD) space remains future work.
 
 \subsection{Conclusion}
-On this synthetic corpus, the regular split makes several distinct policies look equally accurate. Removing whole scenario families exposes errors that the pooled regular scores conceal. The modified cell has no consistent advantage over standard CfC, the time-aware GRU or simple rules. Evaluating a scheduler for actual conversations will also require evidence about user preferences and the consequences of sending a message.
+On the v1 synthetic corpus, the regular split makes several distinct policies look equally accurate, and removing whole scenario families exposes errors that pooled scores conceal without showing a consistent advantage for the modified cell. On the expanded 18-scenario v4 corpus with unified expression and native zero-clue reflection, the modified continuous-time cell achieves lower affect error and higher zero-clue reflection recall than matched standard CfC, GRU+time and the transitional logistic baseline, while keeping cooldown false positives at zero. Nevertheless, scenario-exclusion stress tests still reveal degradation on omitted low-energy and interrupt templates, and evaluating any proactive scheduler for live conversations will require human evidence regarding interruption cost and conversational preferences.
 
 \section*{Disclosure}
-OpenAI Codex assisted with study design, implementation, data analysis and manuscript preparation. The reported experiments used synthetic trajectories and did not include human evaluation.
+OpenAI Codex assisted with the v1 study design, baseline implementation, data analysis and initial manuscript preparation. Google Antigravity assisted with the VA-CfC v4 architecture, retraining, evaluation and v2 manuscript revision. All reported experiments used synthetic trajectories and did not include human evaluation.
 \begin{thebibliography}{9}
 \bibitem{hasani} R. Hasani et al. Closed-form Continuous-time Neural Models. 2021. \url{https://arxiv.org/abs/2106.13898}.
 \bibitem{cho} K. Cho et al. Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation. 2014. \url{https://arxiv.org/abs/1406.1078}.

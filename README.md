@@ -109,9 +109,35 @@ The GRU achieved the lowest affect error. The two simple baselines had the highe
 
 At 15:00 local time, the first follow-up fires after 395 seconds. Over the three-hour simulation the original acknowledgement convention produces four fires, while explicitly setting `expectsReply=false` produces one. The first latency is unchanged. Across the 13 hourly starts, first latency varies with time of day and the 08:00 start has no fire within three hours. Independent no-sent probes still yield eligible follow-ups at 6 hours in 7 of 13 starts and at 24, 48 and 72 hours in 6 of 13 starts each. These are diagnostic observations under the specified simulation.
 
+## VA-CfC v4 (unified expression and autonomous reflection)
+
+The `v4/` directory extends the benchmark without modifying the archived v1/v3.2 files (`data/trajectories.jsonl`, `data/factory.json`, `results/`):
+
+- **12-dimensional pure-factual state** (`v4/state.py`): removes handcrafted decay/elapsed-time inputs, unifies follow-up and thought/clue sharing into `expression_urge`, and adds a native zero-clue `reflection_urge`.
+- **18-scenario corpus** (`v4/data/trajectories_v4.jsonl`): 382 trajectories and 1,174 probes (258 train / 59 val / 65 test, 201 test probes) adding `arc13`–`arc18` reflection and coexistence families.
+- **Exported weights** (`v4/data/va_cfc_v4.json`, release tag `v4.0.0`): 5,444 parameters, PyTorch vs. pure-Python max discrepancy $1.54 \times 10^{-6}$.
+
+| Model (v4 regular split, 201 test probes) | VA MAE | Expr F1 | Refl F1 | Zero-clue Recall | Cooldown FPR | `arc1` Mono |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| VA-CfC v4 (3 seeds) | 0.0264 ± 0.0015 | 1.000 | 0.997 ± 0.004 | 0.993 | 0.000 | 4/4 |
+| Factory v4 (seed 42) | 0.0244 | 1.000 | 1.000 | 1.000 | 0.000 | 4/4 |
+| Standard CfC (v4, 3 seeds) | 0.0363 ± 0.0033 | 1.000 | 0.991 ± 0.007 | 0.979 | 0.000 | 4/4 |
+| GRU + time (v4, 3 seeds) | 0.0428 ± 0.0048 | 1.000 | 0.977 ± 0.004 | 0.951 | 0.000 | 4/4 |
+| Transitional v3.2 + logistic | 0.0599 | 1.000 | 0.983 | 1.000 | 0.030 | 3/4 |
+| Zero state (`zero_h`) | 0.1891 | 0.877 | 0.853 | 1.000 | 0.121 | 0/4 |
+
+Reproduce v4 from the repository root:
+
+~~~powershell
+python -m v4.dataset
+python -m v4.train --epochs 260
+python -m v4.evaluate --generalization
+python -m unittest discover -s v4/tests -v
+~~~
+
 ## Paper
 
-The [v1 manuscript](output/pdf/va-cfc.pdf) is accompanied by the [LaTeX source](paper/va-cfc.tex) and [standalone source archive](output/arxiv/va-cfc-v1-source.zip). With Tectonic installed, reproduce it from the repository root.
+The [v2 manuscript](output/pdf/va-cfc.pdf) (preserving all v1 tables and adding Section 6 on VA-CfC v4) is accompanied by the [LaTeX source](paper/va-cfc.tex), the [v2 standalone source archive](output/arxiv/va-cfc-v2-source.zip), and the original [v1 source archive](output/arxiv/va-cfc-v1-source.zip). With Tectonic installed, reproduce it from the repository root.
 
 ~~~powershell
 tectonic -o output/pdf paper/va-cfc.tex
