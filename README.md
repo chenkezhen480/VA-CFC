@@ -6,6 +6,8 @@ This repository evaluates continuous valence and arousal (VA) and follow-up and 
 
 The [v4.1 release notes and reproduction guide](v4_1/README.md) describe the [updated temporal and semantic weights](v4_1/weights/), public training inputs and [side-by-side results](v4_1/metrics.json). This release separates neutral conversation from quiet intervals and unanswered messages. It improves long-dialogue stability and inner-monologue scoring in synthetic tests, with a regression on short contextual pairs. The original v4 checkpoints and manuscript results below remain unchanged.
 
+[Research proposal for v4.2](docs/specs/2026-12-19-va-cfc-v4-2-learned-waiting.md) explores whether the temporal model can learn when to expect a reply without a binary decision from the language model. It includes a reproducible v4.1 sensitivity test. No v4.2 weights have been released.
+
 ## Environment
 
 Use Python 3.11 on CPU. The recorded training environment used Python 3.11.9, PyTorch 2.13.0+cpu, NumPy 2.3.5 and ncps 1.0.1. From the repository root, create and activate a virtual environment and install the pinned dependencies.
