@@ -1,0 +1,59 @@
+{
+  "weights_size": 117069,
+  "weights_sha256": "c7c0e83a0d23b950c9a2d8382be19199d20c4aa5978a71f12821e21cd6602810",
+  "legacy_v4": {
+    "probes": 201,
+    "va_mae": 0.0163,
+    "expr_f1": 1.0,
+    "refl_f1": 1.0
+  },
+  "long_dialogue": {
+    "neutral": {
+      "n": 197,
+      "calm": 197,
+      "calm_rate": 1.0,
+      "unexpected_actions": 0
+    },
+    "active_n": 908,
+    "active_va_mae": 0.0182
+  },
+  "cooldown_n": 45,
+  "cooldown_fpr": 0.0,
+  "contrast_pairs": {
+    "pairs": 20,
+    "correct": 20,
+    "accuracy": 1.0
+  },
+  "four_tier_monotonicity": {
+    "trials": 40,
+    "strict_ok": 40,
+    "rate": 1.0,
+    "mean_by_tier": {
+      "L0": 0.0318,
+      "L1": 0.2098,
+      "L2": 0.7313,
+      "L3": 0.8343
+    }
+  },
+  "partner_busy_free_agency": {
+    "short_n": 24,
+    "short_term_false_followups": 0,
+    "late_n": 24,
+    "late_reflections": 24,
+    "late_reflection_rate": 1.0
+  },
+  "closed_loop_48h_expect0": {
+    "followup": 1,
+    "expression": 0,
+    "reflection": 41,
+    "sleep": 70,
+    "none": 80
+  },
+  "closed_loop_48h_expect065": {
+    "followup": 2,
+    "expression": 0,
+    "reflection": 41,
+    "sleep": 70,
+    "none": 79
+  }
+}

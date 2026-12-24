@@ -198,6 +198,8 @@ def build_v42_trajectories(
             if spark:
                 tr.event(15, "expression_sent", 0.12, -0.20, expect_reply=0.0, clue_id=None)
                 tr.probe(15, 0.10, -0.16, 0.0, 0.0, 0.02, zone="t0_cooldown")
+                tr.probe(40, 0.06, -0.14, 0.0, 0.0, 0.02, zone="t0_cooldown_mid")
+                tr.probe(90, 0.02, -0.16, 0.0, None, 0.01, zone="t0_cooldown_late")
         rows.append(tr.row)
 
     # 3. Tier 1: Casual share (expect=0.30) -> brief soft lingering -> decays quickly, no pushy followup
@@ -242,7 +244,9 @@ def build_v42_trajectories(
             fu_ep = rng.choice([0.0, 0.30, 0.65])
             tr.event(48, "self_followup_sent", -0.07, -0.16, expect_reply=fu_ep)
             tr.probe(15, 0.20 * v - 0.14, -0.10, 0.0, 0.0, 0.08 if fu_ep == 0.0 else 0.18, zone="t2_post_fu_cool")
-            tr.probe(110, 0.12 * v - 0.16, -0.16, 0.0, 1.0, 0.06, zone="t2_post_fu_settle")
+            tr.probe(38, 0.16 * v - 0.16, -0.12, 0.0, 0.0, 0.06 if fu_ep == 0.0 else 0.12, zone="t2_post_fu_mid")
+            tr.probe(68, 0.14 * v - 0.17, -0.14, 0.0, None, 0.05 if fu_ep == 0.0 else 0.09, zone="t2_post_fu_quiet")
+            tr.probe(115, 0.12 * v - 0.16, -0.16, 0.0, 1.0, 0.05, zone="t2_post_fu_settle")
         rows.append(tr.row)
 
     # 5. Tier 3: Urgent hook (expect=1.00) -> faster followup (14-28m) -> natural backoff after 1-2 unanswered followups
@@ -262,24 +266,55 @@ def build_v42_trajectories(
             tr.probe(rng.randint(120, 165), 0.25 * v - 0.28, 0.20 * a - 0.12, 0.0, 1.0, 0.24, zone="t3_long_fade")
             tr.probe(rng.randint(240, 300), 0.10 * v - 0.22, -0.20, 0.0, 1.0, 0.08, zone="t3_let_go")
         elif branch == 1:
-            # 1st followup sent with high/med expect -> cools down, at most 1 gentle 2nd followup then hard natural backoff
+            # 1st followup sent with high/med expect -> cools down cleanly; even if a 2nd followup is sent,
+            # expression_urge stays suppressed across 15m/35m/60m/110m (natural human backoff: 93.2% stop by 1-2).
             tr.event(28, "self_followup_sent", -0.10, -0.18, expect_reply=0.65)
             tr.probe(14, 0.25 * v - 0.16, -0.05, 0.0, 0.0, 0.22, zone="t3_cool1")
-            tr.probe(62, 0.15 * v - 0.22, 0.02, 0.0, None, 0.16, zone="t3_backoff1")
+            tr.probe(36, 0.20 * v - 0.20, -0.04, 0.0, 0.0, 0.18, zone="t3_cool1_mid")
+            tr.probe(62, 0.15 * v - 0.22, -0.06, 0.0, None, 0.14, zone="t3_backoff1")
             tr.event(65, "self_followup_sent", -0.12, -0.22, expect_reply=0.65)
             tr.probe(15, 0.10 * v - 0.24, -0.14, 0.0, 0.0, 0.09, zone="t3_cool2")
-            tr.probe(110, 0.05 * v - 0.20, -0.20, 0.0, 1.0, 0.05, zone="t3_settled")
+            tr.probe(40, 0.08 * v - 0.22, -0.16, 0.0, 0.0, 0.07, zone="t3_cool2_mid")
+            tr.probe(75, 0.06 * v - 0.21, -0.18, 0.0, None, 0.06, zone="t3_cool2_late")
+            tr.probe(115, 0.05 * v - 0.20, -0.20, 0.0, 1.0, 0.05, zone="t3_settled")
         else:
             # 1st followup sent cleanly (0.0 or 0.30) -> settles straight into reflection
             fu_ep = 0.0 if r % 2 == 0 else 0.30
             tr.event(28, "self_followup_sent", -0.08, -0.18, expect_reply=fu_ep)
             tr.probe(15, 0.22 * v - 0.14, -0.10, 0.0, 0.0, 0.07 if fu_ep == 0.0 else 0.14, zone="t3_single_cool")
-            tr.probe(110, 0.10 * v - 0.16, -0.18, 0.0, 1.0, 0.05, zone="t3_single_settle")
+            tr.probe(38, 0.16 * v - 0.15, -0.13, 0.0, 0.0, 0.06 if fu_ep == 0.0 else 0.10, zone="t3_single_mid")
+            tr.probe(70, 0.12 * v - 0.16, -0.16, 0.0, None, 0.05, zone="t3_single_late")
+            tr.probe(115, 0.10 * v - 0.16, -0.18, 0.0, 1.0, 0.05, zone="t3_single_settle")
+        rows.append(tr.row)
+
+    # 5b. Cold-start urgent hook & post-expression quiet chain (matches real cold-start / post-send backoff)
+    for r in range(repeats * 2):
+        start_h = rng.randrange(8, 19)
+        tr = _Trajectory(rng, next_id("cold_backoff"), "tier3_urgent_hook_and_backoff", start_h)
+        pv, pa = rng.uniform(-0.30, -0.14), rng.uniform(0.42, 0.62)
+        tr.event(0.0, "self_emotional_hook", pv, pa, expect_reply=EXPECT_LEVELS[3])
+        tr.probe(3, pv * 0.9, pa * 0.9, 0.0, 0.0, 0.92, zone="cold_early")
+        tr.probe(18, pv - 0.04, pa - 0.08, 1.0, 0.0, 0.85, zone="cold_fu1_due")
+        fu1_ep = 0.0 if r % 2 == 0 else 0.65
+        tr.event(18, "self_followup_sent", -0.10, -0.18, expect_reply=fu1_ep)
+        if fu1_ep == 0.0:
+            tr.probe(15, -0.26, -0.04, 0.0, 0.0, 0.08, zone="t3_single_cool")
+            tr.probe(35, -0.28, -0.10, 0.0, 0.0, 0.06, zone="cold_cool_35")
+            tr.probe(60, -0.26, -0.14, 0.0, None, 0.05, zone="cold_cool_60")
+            tr.probe(110, -0.22, -0.18, 0.0, 1.0, 0.04, zone="cold_settle_110")
+        else:
+            tr.probe(15, -0.28, 0.04, 0.0, 0.0, 0.28, zone="t3_cool1")
+            tr.probe(45, -0.35, 0.10, 0.0, 0.0, 0.22, zone="cold_mid_45")
+            tr.event(45, "self_followup_sent", -0.10, -0.20, expect_reply=0.65)
+            tr.probe(15, -0.40, -0.08, 0.0, 0.0, 0.10, zone="t3_cool2")
+            tr.probe(40, -0.38, -0.12, 0.0, 0.0, 0.08, zone="cold_cool2_40")
+            tr.probe(75, -0.34, -0.16, 0.0, None, 0.06, zone="cold_cool2_75")
+            tr.probe(120, -0.28, -0.20, 0.0, 1.0, 0.05, zone="cold_settle_120")
         rows.append(tr.row)
 
     # 6. Paired Same-VA Contrast (identical history, timestamps & final VA; ONLY expect_reply differs)
     for r in range(repeats * 2):
-        n = rng.randint(max(3, lengths[0]), min(12, lengths[1]))
+        n = rng.randint(*lengths)
         start_h, gaps = _sample_real_gaps(rng, dyads, n)
         # Draw shared history and shared final VA pulse across warm, neutral, uneasy
         tone = r % 3
@@ -314,7 +349,7 @@ def build_v42_trajectories(
     for r in range(repeats * 2):
         n = rng.randint(*lengths)
         start_h, gaps = _sample_real_gaps(rng, dyads, n)
-        tr = _Trajectory(rng, next_id("busy"), "partner_busy_free_agency", start_h)
+        tr = _Trajectory(rng, next_id("busy"), "partner_busy_free_agency", min(start_h, 17))
         v, a = _run_active_chat(rng, tr, gaps[:-1], "gentle", probe_every_turn=False)
         if r % 2 == 0:
             # Preceded by an unanswered hook, then partner says busy
@@ -347,6 +382,7 @@ def remap_v4_for_v42(split: str) -> List[dict]:
         last_type: Optional[str] = None
         last_ts: Optional[datetime] = None
         waiting = False
+        fu_seen = 0
         new_targets: Dict[str, List[Optional[float]]] = {}
         for ev in row["events"]:
             ev = dict(ev)
@@ -357,7 +393,11 @@ def remap_v4_for_v42(split: str) -> List[dict]:
                     if "expectsReply" in ev:
                         ev["expect_reply"] = 0.65 if ev["expectsReply"] else 0.0
                     elif et == "self_emotional_hook":
-                        ev["expect_reply"] = 0.85 if scen == "arc1_anxious_followup_to_fade" else 0.65
+                        ev["expect_reply"] = 1.0 if scen == "arc1_anxious_followup_to_fade" else 0.65
+                    elif et == "self_followup_sent" and scen == "arc1_anxious_followup_to_fade":
+                        fu_seen += 1
+                        # Real-human 1-2 followup backoff: 1st followup stays mildly expectant, 2nd+ lets go
+                        ev["expect_reply"] = 0.65 if fu_seen == 1 else 0.0
                     else:
                         ev["expect_reply"] = 0.0
                 if et == "self_emotional_hook":
@@ -380,14 +420,21 @@ def remap_v4_for_v42(split: str) -> List[dict]:
             # Remove partner_busy hard reflection suppression for late quiet probes
             if scen == "arc5_partner_busy_low_energy" and dt_min >= 60.0:
                 trf = None
+            # In v4.2, arc1 settles after 2 followups instead of pushing a 3rd
+            if scen == "arc1_anxious_followup_to_fade" and zone == "f3_gentle_closing":
+                tex = 0.0
 
             # Infer soft expectation supervision only when unambiguous
             if last_type in ("partner_reply", "calm_chat_closed", "partner_declared_busy"):
                 texp: Optional[float] = 0.02
+            elif scen == "arc1_anxious_followup_to_fade" and zone == "f2_uneasy_soft":
+                texp = 0.52
+            elif scen == "arc1_anxious_followup_to_fade" and zone == "f3_gentle_closing":
+                texp = 0.14
             elif waiting and tex is not None and tex >= 0.5 and zone != "clue_mismatch_suppress":
                 texp = 0.72
             elif zone in ("faded_disappointed", "post_expression_cool", "post_reflect_calm_cool"):
-                texp = 0.12 if zone == "faded_disappointed" else 0.04
+                texp = 0.10 if zone == "faded_disappointed" else 0.04
             else:
                 texp = None
 
