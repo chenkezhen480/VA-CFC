@@ -172,6 +172,48 @@ class V42AdapterTests(unittest.TestCase):
         self.assertLess(after["v"], base_out["v"], "3 sensitive samples must outweigh 1 inverted outlier")
         self.assertLess(after["expect"], base_out["expect"])
 
+    def test_review_fix4_build_probe_feature_respects_active_clue_expiry(self) -> None:
+        eng = PurePythonVACfCEngineV42(WEIGHTS_PATH)
+        eng.on_event({
+            "ts": "2026-12-24T12:00:00+08:00",
+            "type": "memory_fragment_spark",
+            "clue_id": "clue-1",
+            "expires_ts": "2026-12-24T13:00:00+08:00",
+            "clue_valence": -0.5,
+            "clue_urgency": 0.8,
+        })
+        anchor = eng.dump_state()
+        # Before expiry (12:30): clue is active -> feat[7] == 1.0
+        f_valid, _, _ = build_probe_feature("2026-12-24T12:30:00+08:00", anchor)
+        self.assertEqual(f_valid[7], 1.0)
+        # After expiry (13:30): clue expired -> feat[7..9] == 0.0 (matching state.py)
+        f_expired, _, _ = build_probe_feature("2026-12-24T13:30:00+08:00", anchor)
+        self.assertEqual(f_expired[7:10], [0.0, 0.0, 0.0])
+        # Whitespace-only clue_id -> feat[7..9] == 0.0
+        ws_anchor = {**anchor, "activeClueId": "   ", "activeClueExpiresTs": None}
+        f_ws, _, _ = build_probe_feature("2026-12-24T12:30:00+08:00", ws_anchor)
+        self.assertEqual(f_ws[7:10], [0.0, 0.0, 0.0])
+
+    def test_review_fix6_fit_adapter_enforces_joint_and_lived_objective_gate(self) -> None:
+        eng = PurePythonVACfCEngineV42(WEIGHTS_PATH)
+        eng.on_event({"ts": "2026-12-24T12:00:00+08:00", "type": "partner_reply", "pulse_v": 0.12, "pulse_a": 0.18, "expect_reply": 0.65})
+        anchor = eng.dump_state()
+        feat, h_prev, dt_hours = build_probe_feature("2026-12-24T12:45:00+08:00", anchor)
+        base_out = step_forward_cached(self.base_json["weights"], feat, h_prev, dt_hours)
+        anchors = [{"feat": feat, "h_prev": h_prev, "dt_hours": dt_hours, "target": base_out}]
+        # Lived target identical to base_out at delta=0 -> already at exact optimum, must reject (None)
+        lived_exact = [{"feat": feat, "h_prev": h_prev, "dt_hours": dt_hours, "weight": 1.0, "target": base_out}]
+        delta, status = fit_adapter_step_v42(self.base_json, [0.0] * ADAPTER_DIM, lived_exact, anchors)
+        self.assertIsNone(delta, f"Expected None when already at optimum, got status={status}")
+        # Start at non-zero delta[0]=0.08 already matching lived target -> anchor+L2 degrades lived loss -> must reject
+        start_delta = [0.0] * ADAPTER_DIM
+        start_delta[0] = 0.08
+        start_w = apply_adapter_v42(self.base_json, start_delta)["weights"]
+        start_out = step_forward_cached(start_w, feat, h_prev, dt_hours)
+        lived_at_start = [{"feat": feat, "h_prev": h_prev, "dt_hours": dt_hours, "weight": 1.0, "target": {"v": start_out["v"]}}]
+        delta2, status2 = fit_adapter_step_v42(self.base_json, start_delta, lived_at_start, anchors)
+        self.assertIsNone(delta2, f"Expected None when lived loss degrades, got status={status2}")
+
 
 if __name__ == "__main__":
     unittest.main()

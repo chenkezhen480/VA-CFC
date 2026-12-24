@@ -148,8 +148,15 @@ def build_probe_feature(now_ts: str, anchor: Dict[str, Any]) -> Tuple[List[float
     dt_hours = max(0.0, (cur_ms - _parse_local_hm(str(last_ts))[2]) / 3600000.0) if last_ts else 0.0
     thought = anchor.get("thought")
     delivered = set(anchor.get("deliveredClueIds") or [])
-    active_clue = anchor.get("activeClueId")
-    has_thought = bool(thought) or bool(active_clue and active_clue not in delivered)
+    raw_clue = anchor.get("activeClueId")
+    active_clue = raw_clue.strip() if isinstance(raw_clue, str) else ""
+    exp_ts = anchor.get("activeClueExpiresTs")
+    clue_alive = bool(
+        active_clue
+        and active_clue not in delivered
+        and (not exp_ts or cur_ms <= _parse_local_hm(str(exp_ts))[2])
+    )
+    has_thought = bool(thought) or clue_alive
     if thought:
         ctx_v = float(thought.get("valence", thought.get("pulseV", 0.0)))
         ctx_u = float(thought.get("urgency", 0.0))
@@ -348,6 +355,33 @@ def _clip(val: float, cap: float) -> float:
     return max(-cap, min(cap, val))
 
 
+def _safe_bce(p: float, y: float) -> float:
+    pc = max(1e-7, min(1.0 - 1e-7, p))
+    return -(y * math.log(pc) + (1.0 - y) * math.log(1.0 - pc))
+
+
+def _logit(p: float) -> float:
+    pc = max(1e-7, min(1.0 - 1e-7, p))
+    return math.log(pc / (1.0 - pc))
+
+
+def _huber_bce(p: float, y: float, cap: float) -> float:
+    pc = max(1e-7, min(1.0 - 1e-7, p))
+    diff = pc - y
+    if diff > cap and y + cap < 1.0 - 1e-7:
+        p_cap = y + cap
+        return _safe_bce(p_cap, y) + cap * (_logit(pc) - _logit(p_cap))
+    if diff < -cap and y - cap > 1e-7:
+        p_cap = y - cap
+        return _safe_bce(p_cap, y) + cap * (_logit(p_cap) - _logit(pc))
+    return _safe_bce(pc, y)
+
+
+def _huber_mse(diff: float, cap: float) -> float:
+    a = abs(diff)
+    return diff * diff if a <= cap else 2.0 * cap * a - cap * cap
+
+
 def fit_adapter_step_v42(
     base_weights_json: Dict[str, Any],
     delta_in: Optional[Sequence[float]],
@@ -365,6 +399,43 @@ def fit_adapter_step_v42(
         return None, "empty"
     start = validate_adapter_v42(delta_in) if delta_in is not None else [0.0] * ADAPTER_DIM
     delta = list(start)
+
+    def _eval_objectives(cand_delta: Sequence[float]) -> Tuple[float, float]:
+        w = apply_adapter_v42(base_weights_json, cand_delta)["weights"]
+        anchor_loss = 0.0
+        if anchor_samples:
+            for smp in anchor_samples:
+                fwd = step_forward_cached(w, smp["feat"], smp["h_prev"], smp["dt_hours"])
+                t = smp["target"]
+                anchor_loss += (
+                    (fwd["v"] - t["v"]) ** 2
+                    + (fwd["a"] - t["a"]) ** 2
+                    + _safe_bce(fwd["expect"], t["expect"])
+                    + _safe_bce(fwd["uExpr"], t["uExpr"])
+                    + _safe_bce(fwd["uRefl"], t["uRefl"])
+                )
+            anchor_loss /= len(anchor_samples)
+        lived_loss = 0.0
+        for smp in lived_samples:
+            fwd = step_forward_cached(w, smp["feat"], smp["h_prev"], smp["dt_hours"])
+            t = smp["target"]
+            wt = float(smp.get("weight", 1.0))
+            err = 0.0
+            if "v" in t:
+                err += _huber_mse(fwd["v"] - t["v"], 0.40)
+            if "a" in t:
+                err += _huber_mse(fwd["a"] - t["a"], 0.40)
+            if "expect" in t:
+                err += _huber_bce(fwd["expect"], t["expect"], 0.30)
+            if "uExpr" in t:
+                err += _huber_bce(fwd["uExpr"], t["uExpr"], 0.30)
+            if "uRefl" in t:
+                err += _huber_bce(fwd["uRefl"], t["uRefl"], 0.30)
+            lived_loss += err * wt
+        lived_loss /= len(lived_samples)
+        l2_loss = sum(x * x for x in cand_delta)
+        joint = anchor_weight * anchor_loss + lived_weight * lived_loss + l2_reg * l2_loss
+        return joint, lived_loss
 
     for _ in range(steps):
         w = apply_adapter_v42(base_weights_json, delta)["weights"]
@@ -405,8 +476,14 @@ def fit_adapter_step_v42(
             delta[i] = max(-cap, min(cap, nxt))
 
     rounded = [round(x, 6) for x in delta]
+    if not any(abs(a - b) > 1e-6 for a, b in zip(rounded, start)):
+        return None, "no_improvement"
     cand = apply_adapter_v42(base_weights_json, rounded)
     ok, reason = check_physiological_canaries_v42(cand)
     if not ok:
         return None, reason
+    joint_before, lived_before = _eval_objectives(start)
+    joint_after, lived_after = _eval_objectives(rounded)
+    if not (joint_after < joint_before and lived_after <= lived_before):
+        return None, "no_improvement"
     return rounded, "ok"
