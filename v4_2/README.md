@@ -30,6 +30,14 @@
 | 对方说忙后自由演化（短期零误追 / 久静自主思考） | **0/24 误追 · 24/24 (100%) 反思** | 0 误追 · ≥ 90% |
 | 48 小时无人回复闭环（每次追问仍填 `expect=0.65`） | **追问 2 次 · 幻觉分享 0 次 · 思考 41 次**（v4.1 为追问 23 + 分享 14） | 1–3 次内自然收手 |
 
+## 本地个性化适配器（`cfc-adapter-v2`，149 参数）
+
+在不改动冻结底座 `va_cfc_v4_2_weights.json`（5,669 参数）的前提下，[adapter.py](adapter.py) 定义了跨运行时共享的 149 维加性本地适配器（占底座 `2.63%`）：
+- **三组读出头末层（77 参数）**：`affect_head.3`（34）、`expect_head.3`（9）、`urge_head.3`（34），偏置硬包络 `±0.65`、权重硬包络 `±0.35`；
+- **CfC 连续时间动力学偏置（72 参数）**：`cell.time_a.bias`（24，包络 `±0.55`）、`cell.time_b.bias`（24，包络 `±0.55`）、`cell.ff2.bias`（24，包络 `±0.45`）。
+
+`PurePythonVACfCEngineV42.set_adapter(delta)` 支持零副作用热切换与还原（`delta=None`）。[test_adapter.py](test_adapter.py) 验证纯 Python 解析反向传播与 PyTorch `autograd` 在全部 149 维上的误差 `< 1e-6`，并验证 Huber 残差截断抗噪及生理底线护栏（睡眠/闹钟/防死寂/48h 防刷屏）。
+
 ## 本地复现
 
 ```powershell

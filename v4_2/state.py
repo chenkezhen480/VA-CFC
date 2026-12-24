@@ -20,10 +20,11 @@ Outputs:
 """
 from __future__ import annotations
 
+import copy
 import json
 import math
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Set, Tuple, Union
+from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple, Union
 
 from v4.state import (
     BACKBONE_UNITS,
@@ -361,9 +362,34 @@ class PurePythonVACfCEngineV42:
         self.hidden_dim = int(data["hidden_dim"])
         self.thr_expression = float(thr_expression if thr_expression is not None else data.get("thr_expression", DEFAULT_THRESHOLD))
         self.thr_reflection = float(thr_reflection if thr_reflection is not None else data.get("thr_reflection", DEFAULT_THRESHOLD))
-        self.w = data["weights"]
+        self._base_data = copy.deepcopy(data)
+        self.w = self._base_data["weights"]
         self.state = AffectStateV42(sleep_window or data.get("sleep_window_local") or SLEEP_WINDOW_DEFAULT)
         self.h: Optional[List[float]] = None
+
+    def set_adapter(self, delta: Optional[Sequence[float]] = None) -> None:
+        from v4_2.adapter import apply_adapter_v42
+        if delta is None:
+            self.w = self._base_data["weights"]
+        else:
+            self.w = apply_adapter_v42(self._base_data, delta)["weights"]
+
+    def dump_state(self) -> Dict[str, object]:
+        out: Dict[str, object] = {
+            "h": list(self.h) if self.h is not None else None,
+            "lastEventTs": self.state.last_event_ts,
+            "activeClueId": self.state.active_clue_id,
+            "activeClueExpiresTs": self.state.active_clue_expires_ts,
+            "activeClueValence": self.state.active_clue_valence,
+            "activeClueUrgency": self.state.active_clue_urgency,
+            "deliveredClueIds": sorted(self.state.delivered_clue_ids),
+            "alarmInProgress": self.state.alarm_in_progress,
+        }
+        if self.state.thought is not None:
+            out["thought"] = dict(self.state.thought)
+        if self.state.reflected_refs:
+            out["reflectedRefs"] = list(self.state.reflected_refs)
+        return out
 
     def _step_net(self, feat: List[float], hx: Optional[List[float]], dt_hours: float) -> Tuple[float, float, float, float, float, List[float]]:
         h_prev = hx if hx is not None else [0.0] * self.hidden_dim
