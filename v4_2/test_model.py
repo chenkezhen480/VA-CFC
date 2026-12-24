@@ -72,6 +72,14 @@ class V42ModelTests(unittest.TestCase):
             high_expr_low_exp = eng._select_action(0.1, 0.2, 0.8, 0.1, EXPECT_FOLLOWUP_THRESHOLD - 0.1, "2026-12-24T15:00:00+08:00")
             self.assertEqual(high_expr_low_exp["action"], "expression")
             self.assertIsNone(high_expr_low_exp["clue_id"])
+            # Stale reflection_ts must NOT leak when falling through to free expression
+            eng.on_event({"ts": "2026-12-24T14:30:00+08:00", "type": "reflected", "pulse_v": 0.3, "pulse_a": 0.2, "clue_id": "m1", "clue_urgency": 0.7})
+            free_after_expressed = eng._select_action(
+                0.1, 0.2, 0.8, 0.1, 0.1, "2026-12-24T15:00:00+08:00", expressed="2026-12-24T14:30:00+08:00"
+            )
+            self.assertEqual(free_after_expressed["action"], "expression")
+            self.assertIsNone(free_after_expressed["clue_id"])
+            self.assertNotIn("reflection_ts", free_after_expressed)
 
 
 if __name__ == "__main__":

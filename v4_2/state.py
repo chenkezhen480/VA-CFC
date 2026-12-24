@@ -447,8 +447,6 @@ class PurePythonVACfCEngineV42:
             "followup_urge": r4(u_expr),
             "recall_urge": r4(u_refl),
         }
-        if self.state.thought:
-            base["reflection_ts"] = self.state.thought["ts"]
         if in_sleep_window(int(meta["hour"]), int(meta["minute"]), self.state.sleep_window):
             return {**base, "action": "none", "blocked_by": "sleep_window", "clue_id": None}
         refl_due = bool(deferred or u_refl >= self.thr_reflection)
@@ -461,7 +459,7 @@ class PurePythonVACfCEngineV42:
         has_clue = bool(meta["has_clue"])
         if u_expr >= self.thr_expression and not deferred and not (considered and refl_due):
             if has_refl_thought and self.state.thought is not None:
-                return {**base, "action": "expression", "blocked_by": None, "clue_id": self.state.thought.get("ref")}
+                return {**base, "reflection_ts": self.state.thought["ts"], "action": "expression", "blocked_by": None, "clue_id": self.state.thought.get("ref")}
             if has_clue:
                 return {**base, "action": "recall", "blocked_by": None, "clue_id": self.state.active_clue_id}
             if reply_expect >= EXPECT_FOLLOWUP_THRESHOLD:
