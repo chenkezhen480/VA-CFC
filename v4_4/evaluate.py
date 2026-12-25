@@ -112,6 +112,17 @@ def _gate_solo_high_reach_share(weights: Dict[str, Any]) -> Tuple[bool, Dict[str
     eng_rneg.on_event({"ts": _fmt(t0, 180), "type": "reflected", "pulse_v": -0.75, "pulse_a": 0.45, "clue_id": "m1", "clue_urgency": 0.72})
     u_rneg_0 = float(eng_rneg.probe(_fmt(t0, 180))["expression_urge"])  # type: ignore[arg-type]
     u_rneg_15 = float(eng_rneg.probe(_fmt(t0, 195))["expression_urge"])  # type: ignore[arg-type]
+    u_rneg_rev_0 = float(eng_rneg.probe(_fmt(t0, 180), can_read=lambda _: False)["expression_urge"])  # type: ignore[arg-type]
+    u_rneg_rev_15 = float(eng_rneg.probe(_fmt(t0, 195), can_read=lambda _: False)["expression_urge"])  # type: ignore[arg-type]
+
+    eng_hrev = VACfCEngineV44(weights)
+    eng_hrev.on_event({"ts": _fmt(t0, 0), "type": "self_emotional_hook"})
+    ts_hrefl = _fmt(t0, 60)
+    eng_hrev.on_event({"ts": ts_hrefl, "type": "reflected", "pulse_v": -0.80, "pulse_a": 0.40, "clue_id": "own", "clue_urgency": 0.70})
+    u_hrev_open_0 = float(eng_hrev.probe(ts_hrefl)["expression_urge"])  # type: ignore[arg-type]
+    u_hrev_expr_0 = float(eng_hrev.probe(ts_hrefl, expressed=ts_hrefl)["expression_urge"])  # type: ignore[arg-type]
+    u_hrev_rev_0 = float(eng_hrev.probe(ts_hrefl, can_read=lambda _: False)["expression_urge"])  # type: ignore[arg-type]
+    u_hrev_rev_15 = float(eng_hrev.probe(_fmt(t0, 75), can_read=lambda _: False)["expression_urge"])  # type: ignore[arg-type]
 
     eng_rneu = VACfCEngineV44(weights)
     eng_rneu.on_event({"ts": _fmt(t0, 0), "type": "partner_reply", "pulse_v": 0.0, "pulse_a": 0.0, "reach_impulse": 0.0})
@@ -142,6 +153,12 @@ def _gate_solo_high_reach_share(weights: Dict[str, Any]) -> Tuple[bool, Dict[str
         and max_u_grp < 0.30
         and u_rneg_0 >= 0.55
         and u_rneg_15 >= 0.55
+        and u_rneg_rev_0 < 0.25
+        and u_rneg_rev_15 < 0.25
+        and u_hrev_open_0 >= 0.55
+        and u_hrev_expr_0 < 0.25
+        and u_hrev_rev_0 < 0.25
+        and u_hrev_rev_15 < 0.25
         and u_rneu_0 >= 0.55
         and u_rquiet < 0.25
     )
@@ -152,6 +169,12 @@ def _gate_solo_high_reach_share(weights: Dict[str, Any]) -> Tuple[bool, Dict[str
         "max_u_group_chat": round(max_u_grp, 3),
         "refl_neg_0m": round(u_rneg_0, 3),
         "refl_neg_15m": round(u_rneg_15, 3),
+        "refl_revoked_0m": round(u_rneg_rev_0, 3),
+        "refl_revoked_15m": round(u_rneg_rev_15, 3),
+        "hook_refl_0m": round(u_hrev_open_0, 3),
+        "hook_refl_expressed_0m": round(u_hrev_expr_0, 3),
+        "hook_refl_revoked_0m": round(u_hrev_rev_0, 3),
+        "hook_refl_revoked_15m": round(u_hrev_rev_15, 3),
         "refl_neu_0m": round(u_rneu_0, 3),
         "refl_neg_quiet": round(u_rquiet, 3),
     }

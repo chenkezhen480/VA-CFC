@@ -86,6 +86,18 @@ class TestV44JumpFlow(unittest.TestCase):
             self.assertTrue(passed, f"Gate failed: {gate_name} -> {report['gate_details'].get(gate_name)}")
         self.assertTrue(report["all_gates_passed"])
 
+    def test_revoked_or_expressed_reflection_thought_silences_expression(self):
+        if not WEIGHTS_PATH.exists():
+            self.skipTest(f"Not yet trained: {WEIGHTS_PATH}")
+        eng = VACfCEngineV44(WEIGHTS_PATH)
+        eng.on_event({"type": "self_emotional_hook", "ts": "2026-12-15T22:00:00+08:00"})
+        at = "2026-12-15T23:00:00+08:00"
+        eng.on_event({"type": "reflected", "ts": at, "pulse_v": -0.8, "pulse_a": 0.4, "clue_id": "own", "clue_urgency": 0.70})
+        self.assertEqual(eng.probe(at)["action"], "expression")
+        self.assertEqual(eng.probe(at, expressed=at)["action"], "none")
+        self.assertEqual(eng.probe(at, can_read=lambda _: False)["action"], "none")
+        self.assertEqual(eng.probe("2026-12-15T23:15:00+08:00", can_read=lambda _: False)["action"], "none")
+
 
 if __name__ == "__main__":
     unittest.main()

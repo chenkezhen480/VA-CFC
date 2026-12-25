@@ -88,12 +88,12 @@ def fit_single(
                 best_state = deepcopy(net.state_dict())
 
     net.load_state_dict(best_state)
-    payload = export_weights_v44(net, revision="4.4.0", selected_epoch=best_epoch)
+    payload = export_weights_v44(net, revision="4.4.1", selected_epoch=best_epoch)
     val_m = eval_split_metrics(net, val_batch)
     return payload, val_m
 
 
-def run_ablation(epochs: int = 380) -> Dict[str, Any]:
+def run_ablation(epochs: int = 380, winner_only: bool = False) -> Dict[str, Any]:
     torch.set_num_threads(4)
     t_start = time.time()
     train_trajs = build_v44_trajectories("train", seed=17)
@@ -108,8 +108,9 @@ def run_ablation(epochs: int = 380) -> Dict[str, Any]:
 
     all_runs: List[Dict[str, Any]] = []
     by_size: Dict[str, List[Tuple[Dict[str, Any], Dict[str, Any]]]] = {}
+    sizes = (CANDIDATE_SIZES[-1],) if winner_only else CANDIDATE_SIZES
 
-    for label, h, b, hd in CANDIDATE_SIZES:
+    for label, h, b, hd in sizes:
         size_runs: List[Tuple[Dict[str, Any], Dict[str, Any]]] = []
         for seed in SEEDS:
             t0 = time.time()
@@ -201,6 +202,7 @@ def run_ablation(epochs: int = 380) -> Dict[str, Any]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--ablation", action="store_true")
+    parser.add_argument("--winner-only", action="store_true")
     parser.add_argument("--epochs", type=int, default=380)
     args = parser.parse_args()
-    run_ablation(epochs=args.epochs)
+    run_ablation(epochs=args.epochs, winner_only=args.winner_only)

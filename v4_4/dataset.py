@@ -215,6 +215,36 @@ def build_v44_trajectories(split: str, seed: int = 17) -> List[dict]:
             tr.probe(rng.randint(15, 30), 0.72 * spv, 0.70 * spa, 1.0, 0.0, zone="ers_due")
             rows.append(tr.row)
 
+    # Focused coverage for reflection thought permission revocation / already-expressed gating
+    # Pairs readable (hasThought=1 -> uExpr=1) vs revoked/expressed (hasThought=0 -> uExpr=0)
+    # after both calm/partner silence AND 1h unanswered self_emotional_hook so urge_head strictly
+    # gates reflection expression on current thought readability rather than hidden-state memory.
+    for r in range(rep * 2):
+        start_h = rng.randrange(9, 20)
+        from_hook = (r % 2 == 0)
+        rv = rng.choice([-0.80, -0.75, -0.45, -0.22, 0.0, 0.22, 0.45, 0.65])
+        ra = rng.choice([-0.20, 0.0, 0.20, 0.40, 0.45])
+        cu = rng.uniform(0.55, 0.85)
+        gap_m = rng.randint(55, 75) if from_hook else rng.randint(120, 185)
+        for revoked in (False, True):
+            tr = _Trajectory(
+                rng,
+                next_id("edge_refl_revoked" if revoked else "edge_refl_readable"),
+                "busy_free_agency_and_reflection",
+                start_h,
+            )
+            if from_hook:
+                tr.event(0.0, "self_emotional_hook", rng.choice([-0.22, 0.0, 0.15]), rng.choice([0.15, 0.45, 0.55]), reach_impulse=REACH_LEVELS[2])
+            else:
+                tr.event(0.0, "partner_reply", rng.choice([-0.20, 0.0, 0.25]), rng.choice([-0.20, 0.0, 0.15]), reach_impulse=0.0)
+            refl_ts = tr.event(gap_m, "reflected", rv, ra, reach_impulse=0.0, clue_id="own", clue_valence=rv, clue_urgency=cu)
+            u_target = 0.0 if revoked else 1.0
+            for dm, scale_v, scale_a, z in ((0.0, 0.88, 0.86, "err_0m"), (15.0, 0.80, 0.78, "err_15m")):
+                stamp = tr.probe(dm, scale_v * rv, scale_a * ra, u_target, 0.0, zone=z)
+                if revoked:
+                    tr.row["events"][-1]["expressed"] = refl_ts  # type: ignore[index]
+            rows.append(tr.row)
+
     return rows
 
 
