@@ -64,6 +64,7 @@ class AffectStateV43:
         self.active_clue_urgency: float = 0.35
         self.delivered_clue_ids: Set[str] = set()
         self.alarm_in_progress: bool = False
+        self.unanswered_hook_active: bool = False
         self.thought: Optional[Dict[str, object]] = None
         self.reflected_refs: List[str] = []
 
@@ -142,6 +143,7 @@ class AffectStateV43:
 
     def partner_arrived(self) -> None:
         self.thought = None
+        self.unanswered_hook_active = False
 
     def apply_real_event(self, event: Dict[str, object]) -> Tuple[List[float], float]:
         ts_str = str(event["ts"])
@@ -187,12 +189,14 @@ class AffectStateV43:
         elif et == "expression_sent":
             is_proactive = 1.0
             self.thought = None
+            self.unanswered_hook_active = False
             cid = str(event.get("clue_id") or "").strip()
             if cid:
                 self.delivered_clue_ids.add(cid)
         elif et == "self_emotional_hook":
             is_partner = 1.0
             self.thought = None
+            self.unanswered_hook_active = True
             if event.get("pulse_v") is None:
                 pv = -0.22
             if event.get("pulse_a") is None:
@@ -204,6 +208,7 @@ class AffectStateV43:
         elif et == "partner_reply":
             is_partner = 1.0
             self.thought = None
+            self.unanswered_hook_active = reach >= 0.60
             if event.get("pulse_v") is None:
                 pv = 0.45
             if event.get("pulse_a") is None:
@@ -216,6 +221,7 @@ class AffectStateV43:
             is_partner = 1.0
             reach = 0.0
             self.thought = None
+            self.unanswered_hook_active = False
             if event.get("pulse_v") is None:
                 pv = 0.08
             if event.get("pulse_a") is None:
@@ -228,6 +234,7 @@ class AffectStateV43:
             is_partner = 1.0
             reach = 0.0
             self.thought = None
+            self.unanswered_hook_active = False
             if event.get("pulse_v") is None:
                 pv = -0.05
             if event.get("pulse_a") is None:
@@ -235,6 +242,7 @@ class AffectStateV43:
         elif et == "self_followup_sent":
             is_proactive = 1.0
             self.thought = None
+            self.unanswered_hook_active = False
             if event.get("pulse_v") is None:
                 pv = -0.10
             if event.get("pulse_a") is None:
@@ -418,6 +426,7 @@ class VACfCEngineV43:
             "activeClueUrgency": self.state.active_clue_urgency,
             "deliveredClueIds": sorted(self.state.delivered_clue_ids),
             "alarmInProgress": self.state.alarm_in_progress,
+            "unansweredHookActive": self.state.unanswered_hook_active,
             "thought": copy.deepcopy(self.state.thought),
             "reflectedRefs": list(self.state.reflected_refs),
         }
@@ -435,6 +444,7 @@ class VACfCEngineV43:
         self.state.active_clue_urgency = float(saved.get("activeClueUrgency", 0.35))  # type: ignore[arg-type]
         self.state.delivered_clue_ids = set(saved.get("deliveredClueIds", []))  # type: ignore[arg-type]
         self.state.alarm_in_progress = bool(saved.get("alarmInProgress", False))
+        self.state.unanswered_hook_active = bool(saved.get("unansweredHookActive", False))
         self.state.thought = copy.deepcopy(saved.get("thought"))  # type: ignore[arg-type]
         self.state.reflected_refs = list(saved.get("reflectedRefs", []))  # type: ignore[arg-type]
         self.partner_replied_since_event = False
@@ -563,6 +573,7 @@ class VACfCEngineV43:
             return out
         has_refl_thought = bool(meta["has_reflection_thought"])
         has_clue = bool(meta["has_clue"])
+        thought_blocked = bool(self.state.thought is not None and not has_refl_thought)
         if not self.partner_replied_since_event and u_expr >= self.thr_expression and not deferred and not (considered and refl_due):
             if has_refl_thought and self.state.thought is not None:
                 return {
@@ -574,7 +585,8 @@ class VACfCEngineV43:
                 }
             if has_clue:
                 return {**base, "action": "recall", "blocked_by": None, "clue_id": self.state.active_clue_id}
-            return {**base, "action": "expression", "blocked_by": None, "clue_id": None}
+            if not thought_blocked or self.state.unanswered_hook_active:
+                return {**base, "action": "expression", "blocked_by": None, "clue_id": None}
         if refl_due:
             return {
                 **base,
