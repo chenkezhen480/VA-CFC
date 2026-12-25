@@ -252,7 +252,7 @@ class AffectStateV43:
             reach = 0.0  # Never bleed group-chat prompts into private partner outreach
         elif et in ("time_phase_shift", "schedule_reminder", "memory_fragment_spark"):
             is_solo = 1.0
-            if et != "schedule_reminder":
+            if et != "schedule_reminder" or reach >= 0.60:
                 self.thought = None
             if event.get("pulse_v") is None:
                 pv = 0.08 if et == "time_phase_shift" else (0.12 if et == "schedule_reminder" else 0.28)

@@ -109,6 +109,18 @@ class TestV43Model(unittest.TestCase):
             self.assertNotIn("reply_expectation", p_py)
             self.assertIn(p_py["action"], ("none", "expression", "recall", "reflection"))
 
+    def test_solo_high_reach_alarm_clears_stale_revoked_reflection(self):
+        st = AffectStateV43()
+        st.apply_real_event({"ts": "2026-12-25T10:00:00+08:00", "type": "calm_chat_closed", "pulse_v": 0.1, "pulse_a": -0.05})
+        st.apply_real_event({"ts": "2026-12-25T12:00:00+08:00", "type": "reflected", "pulse_v": -0.35, "pulse_a": 0.20, "clue_id": "m1", "clue_urgency": 0.72})
+        self.assertIsNotNone(st.thought)
+        # Routine alarm (reach=0) preserves active reflection thought
+        st.apply_real_event({"ts": "2026-12-25T12:10:00+08:00", "type": "schedule_reminder", "pulse_v": 0.1, "pulse_a": 0.0, "reach_impulse": 0.0})
+        self.assertIsNotNone(st.thought)
+        # Solo high-reach alarm (reach>=0.60) becomes fresh motivation and clears stale reflection thought
+        st.apply_real_event({"ts": "2026-12-25T12:40:00+08:00", "type": "schedule_reminder", "pulse_v": 0.45, "pulse_a": 0.40, "reach_impulse": 0.65})
+        self.assertIsNone(st.thought)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -101,6 +101,8 @@ def _gate_alarm_during_wait(weights: Dict[str, Any]) -> Tuple[bool, Dict[str, An
     va_responsive = (v_3pos > 0.20) and (v_3neg < v_3pos - 0.15)
     passed = (
         1 <= fired_a <= 2
+        and first_a is not None
+        and 16 <= first_a <= 45
         and max_u_after_3 >= 0.45
         and max_u_b >= 0.45
         and max_u_c >= 0.45

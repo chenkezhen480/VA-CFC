@@ -219,7 +219,8 @@ def build_v43_trajectories(split: str, seed: int = 17) -> List[dict]:
             tr.probe(rng.randint(120, 175), 0.28 * v - 0.07, 0.20 * a - 0.15, 0.0, 1.0, zone="real_mild_refl")
         else:
             tr.probe(rng.randint(2, 5), 0.94 * v, 0.90 * a, 0.0, 0.0, zone="real_wait_early")
-            tr.probe(rng.randint(22, 42), 0.66 * v - 0.12, 0.58 * a + 0.08, 1.0, 0.0, zone="real_wait_due")
+            tr.probe(rng.randint(10, 14) if last_rc < 0.9 else rng.randint(8, 11), 0.84 * v - 0.04, 0.78 * a + 0.02, 0.0, 0.0, zone="real_wait_pre")
+            tr.probe(rng.randint(24, 44), 0.66 * v - 0.12, 0.58 * a + 0.08, 1.0, 0.0, zone="real_wait_due")
             tr.probe(rng.randint(130, 175), 0.28 * v - 0.18, 0.22 * a - 0.12, 0.0, 1.0, zone="real_wait_fade")
         rows.append(tr.row)
 
@@ -254,7 +255,9 @@ def build_v43_trajectories(split: str, seed: int = 17) -> List[dict]:
                 tr.probe(rng.randint(22, 38), 0.72 * v - 0.02, 0.60 * a - 0.06, 0.0, 0.0, zone="pair_lo_mid")
                 tr.probe(rng.randint(115, 155), 0.30 * v - 0.06, 0.22 * a - 0.16, 0.0, 1.0, zone="pair_lo_refl")
             else:
-                due_m = rng.randint(18, 36) if rc >= 0.9 else rng.randint(24, 44)
+                pre_m = rng.randint(8, 11) if rc >= 0.9 else rng.randint(11, 15)
+                tr.probe(pre_m, 0.82 * v - 0.04, 0.76 * a + 0.02, 0.0, 0.0, zone="pair_hi_pre")
+                due_m = rng.randint(20, 36) if rc >= 0.9 else rng.randint(24, 44)
                 tr.probe(due_m, 0.66 * v - 0.12, 0.60 * a + 0.08, 1.0, 0.0, zone="pair_hi_due")
                 tr.probe(rng.randint(135, 180), 0.26 * v - 0.20, 0.20 * a - 0.12, 0.0, 1.0, zone="pair_hi_fade")
             rows.append(tr.row)
@@ -366,7 +369,8 @@ def build_v43_trajectories(split: str, seed: int = 17) -> List[dict]:
         rc = REACH_LEVELS[3] if r % 2 == 0 else REACH_LEVELS[2]
         tr.event(0.0, "self_emotional_hook" if rc >= 0.9 else "partner_reply", pv, pa, reach_impulse=rc)
         tr.probe(3, 0.90 * pv, 0.88 * pa, 0.0, 0.0, zone="bo_early")
-        due_m = rng.randint(16, 26) if rc >= 0.9 else rng.randint(24, 38)
+        tr.probe(rng.randint(8, 11) if rc >= 0.9 else rng.randint(11, 14), 0.82 * pv - 0.04, 0.78 * pa + 0.02, 0.0, 0.0, zone="bo_pre")
+        due_m = rng.randint(18, 28) if rc >= 0.9 else rng.randint(24, 40)
         tr.probe(due_m, 0.70 * pv - 0.10, 0.68 * pa + 0.06, 1.0, 0.0, zone="bo_due1")
 
         branch = r % 3
