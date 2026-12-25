@@ -334,9 +334,9 @@ def build_v43_trajectories(split: str, seed: int = 17) -> List[dict]:
                 tr.probe(45, 0.04, -0.14, 0.0, 0.0, zone="solo_share_cool2")
                 tr.probe(115, 0.0, -0.16, 0.0, 1.0, zone="solo_share_refl")
             else:
-                # Routine solo alarms + group chats with reach=0 MUST stay quiet (no spurious outreach!)
-                apv = rng.choice([-0.22, 0.0, 0.22, 0.45])
-                apa = rng.choice([-0.32, -0.15, 0.0, 0.18])
+                # Routine solo alarms + exciting/upsetting group chats with reach=0 MUST stay quiet (same VA span as is_share!)
+                apv = rng.choice([-0.70, -0.45, -0.22, 0.0, 0.22, 0.45, 0.70])
+                apa = rng.choice([-0.32, -0.15, 0.0, 0.18, 0.40, 0.62])
                 tr.event(quiet_gap, "schedule_reminder" if r % 2 == 0 else "group_chat", apv, apa, reach_impulse=0.0)
                 tr.probe(15, 0.78 * apv, 0.72 * apa, 0.0, 0.0, zone="solo_quiet_15")
                 tr.probe(45, 0.55 * apv, 0.50 * apa - 0.05, 0.0, 0.0, zone="solo_quiet_45")
