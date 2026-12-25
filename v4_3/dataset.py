@@ -371,11 +371,20 @@ def build_v43_trajectories(split: str, seed: int = 17) -> List[dict]:
 
         branch = r % 3
         if branch == 0:
-            # Partner replies -> immediate reset
-            rv, ra = rng.uniform(0.25, 0.55), rng.uniform(-0.22, 0.18)
-            tr.event(due_m + 5, "partner_reply", rv, ra, reach_impulse=0.0)
+            # Partner replies after 25-55m wait -> immediate calm reset; half the time a NEW question follows 3-15m later!
+            re_gap = due_m + rng.randint(5, 25)
+            rv, ra = rng.uniform(0.15, 0.55), rng.uniform(-0.22, 0.18)
+            tr.event(re_gap, "partner_reply", rv, ra, reach_impulse=0.0)
             tr.probe(3, 0.82 * rv, 0.78 * ra, 0.0, 0.0, zone="bo_reconnected")
-            tr.probe(30, 0.65 * rv, 0.55 * ra - 0.05, 0.0, 0.0, zone="bo_reconnected_calm")
+            if (r // 3) % 2 == 0:
+                tr.probe(30, 0.65 * rv, 0.55 * ra - 0.05, 0.0, 0.0, zone="bo_reconnected_calm")
+            else:
+                new_gap = rng.randint(4, 15)
+                npv, npa = rng.uniform(-0.25, 0.35), rng.uniform(0.0, 0.45)
+                nrc = REACH_LEVELS[3] if r % 2 == 0 else REACH_LEVELS[2]
+                tr.event(new_gap, "self_emotional_hook" if nrc >= 0.9 else "partner_reply", npv, npa, reach_impulse=nrc)
+                tr.probe(2, 0.78 * npv + 0.22 * rv, 0.78 * npa + 0.22 * ra, 0.0, 0.0, zone="bo_rehook_early")
+                tr.probe(rng.randint(20, 35), 0.68 * npv - 0.08, 0.62 * npa + 0.05, 1.0, 0.0, zone="bo_rehook_due")
         elif branch == 1:
             # 1st proactive sent -> even with reach=0.0/0.30/0.65, cools down cleanly (79.5% human stop at 1)
             ep1 = rng.choice([0.0, 0.30, 0.65])
@@ -443,5 +452,6 @@ def build_v43_replay_pack(out_path: Path = REPLAY_V43_PATH) -> List[dict]:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf8", newline="\n") as fh:
         for row in selected:
-            fh.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
+            out_row = {"split_hint": "val", **row}
+            fh.write(json.dumps(out_row, ensure_ascii=False, separators=(",", ":")) + "\n")
     return selected

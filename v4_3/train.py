@@ -42,8 +42,10 @@ def _v43_loss(
     u_true = y[:, 2:4]
     e_mask = torch.isfinite(u_true[:, 0])
     r_mask = torch.isfinite(u_true[:, 1])
-    e_safe = torch.where(e_mask, u_true[:, 0], torch.zeros_like(u_true[:, 0]))
-    r_safe = torch.where(r_mask, u_true[:, 1], torch.zeros_like(u_true[:, 1]))
+    # Mild 0.025 label smoothing keeps urge logits calibrated around +/-3.7 instead of saturating to +/-10,
+    # preserving crisp gating while enabling smooth threshold tuning and distortion-free nightly local adaptation.
+    e_safe = torch.where(e_mask, u_true[:, 0] * 0.95 + 0.025, torch.zeros_like(u_true[:, 0]))
+    r_safe = torch.where(r_mask, u_true[:, 1] * 0.95 + 0.025, torch.zeros_like(u_true[:, 1]))
     expr_loss = (F.binary_cross_entropy(u_pred[:, 0], e_safe, reduction="none") * e_mask.float()).sum() / e_mask.float().sum().clamp_min(1.0)
     refl_loss = (F.binary_cross_entropy(u_pred[:, 1], r_safe, reduction="none") * r_mask.float()).sum() / r_mask.float().sum().clamp_min(1.0)
     return weight_va * va_loss + weight_expr * expr_loss + weight_refl * refl_loss

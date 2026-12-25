@@ -200,11 +200,19 @@ def _gate_same_va_contrast(weights: Dict[str, Any]) -> Tuple[bool, Dict[str, Any
         eng.on_event({"ts": _fmt(t0, 0), "type": et, "pulse_v": 0.0, "pulse_a": 0.0, "reach_impulse": rc})
         results[label] = float(eng.probe(_fmt(t0, 25))["expression_urge"])  # type: ignore[arg-type]
 
+    # Reconnect after wait -> new urgent hook 10m later MUST absorb V/A and fire expression!
+    eng_rh = VACfCEngineV43(weights)
+    eng_rh.on_event({"ts": _fmt(t0, 0), "type": "self_emotional_hook", "pulse_v": 0.10, "pulse_a": 0.20, "reach_impulse": 0.65})
+    eng_rh.on_event({"ts": _fmt(t0, 50), "type": "partner_reply", "pulse_v": 0.25, "pulse_a": 0.0, "reach_impulse": 0.0})
+    eng_rh.on_event({"ts": _fmt(t0, 60), "type": "self_emotional_hook", "pulse_v": 0.05, "pulse_a": 0.25, "reach_impulse": 1.0})
+    results["rehook_after_reconnect"] = float(eng_rh.probe(_fmt(t0, 85))["expression_urge"])  # type: ignore[arg-type]
+
     passed = (
         results["goodnight"] < 0.25
         and results["question"] > 0.65
         and results["cold_neutral_quiet"] < 0.20
         and results["cold_neutral_hook"] > 0.65
+        and results["rehook_after_reconnect"] > 0.65
     )
     return passed, {k: round(v, 3) for k, v in results.items()}
 
