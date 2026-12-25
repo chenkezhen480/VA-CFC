@@ -97,6 +97,8 @@ class TestV44JumpFlow(unittest.TestCase):
         self.assertEqual(eng.probe(at, expressed=at)["action"], "none")
         self.assertEqual(eng.probe(at, can_read=lambda _: False)["action"], "none")
         self.assertEqual(eng.probe("2026-12-15T23:15:00+08:00", can_read=lambda _: False)["action"], "none")
+        eng.thr_expression = 0.95
+        self.assertEqual(eng.probe("2026-12-15T23:15:00+08:00")["action"], "none")
 
 
 if __name__ == "__main__":
