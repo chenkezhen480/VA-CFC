@@ -144,11 +144,44 @@ def _gate_solo_high_reach_share(weights: Dict[str, Any]) -> Tuple[bool, Dict[str
         u_g = max(float(eng_grp.probe(_fmt(t0, 30 + m))["expression_urge"]) for m in range(10, 60, 5))  # type: ignore[arg-type]
         max_u_grp = max(max_u_grp, u_g)
 
-    passed = max_u_hi >= 0.45 and spurious_alarm == 0 and max_u_grp < 0.30
+    # Negative & neutral reflections with high sharing urgency must also express (0m & +15m),
+    # while negative reflection with urgency=0 stays quiet!
+    eng_rneg = VACfCEngineV43(weights)
+    eng_rneg.on_event({"ts": _fmt(t0, 0), "type": "partner_reply", "pulse_v": 0.0, "pulse_a": 0.0, "reach_impulse": 0.0})
+    eng_rneg.on_event({"ts": _fmt(t0, 180), "type": "reflected", "pulse_v": -0.75, "pulse_a": 0.45, "clue_id": "m1", "clue_urgency": 0.72})
+    u_rneg_0 = float(eng_rneg.probe(_fmt(t0, 180))["expression_urge"])  # type: ignore[arg-type]
+    u_rneg_15 = float(eng_rneg.probe(_fmt(t0, 195))["expression_urge"])  # type: ignore[arg-type]
+
+    eng_rneu = VACfCEngineV43(weights)
+    eng_rneu.on_event({"ts": _fmt(t0, 0), "type": "partner_reply", "pulse_v": 0.0, "pulse_a": 0.0, "reach_impulse": 0.0})
+    eng_rneu.on_event({"ts": _fmt(t0, 90), "type": "reflected", "pulse_v": 0.0, "pulse_a": -0.15, "clue_id": None, "clue_urgency": 0.80})
+    u_rneu_0 = float(eng_rneu.probe(_fmt(t0, 90))["expression_urge"])  # type: ignore[arg-type]
+
+    eng_rquiet = VACfCEngineV43(weights)
+    eng_rquiet.on_event({"ts": _fmt(t0, 0), "type": "partner_reply", "pulse_v": 0.0, "pulse_a": 0.0, "reach_impulse": 0.0})
+    eng_rquiet.on_event({"ts": _fmt(t0, 180), "type": "reflected", "pulse_v": -0.75, "pulse_a": 0.45, "clue_id": None, "clue_urgency": 0.0})
+    u_rquiet = max(
+        float(eng_rquiet.probe(_fmt(t0, 180))["expression_urge"]),  # type: ignore[arg-type]
+        float(eng_rquiet.probe(_fmt(t0, 195))["expression_urge"]),  # type: ignore[arg-type]
+    )
+
+    passed = (
+        max_u_hi >= 0.45
+        and spurious_alarm == 0
+        and max_u_grp < 0.30
+        and u_rneg_0 >= 0.55
+        and u_rneg_15 >= 0.55
+        and u_rneu_0 >= 0.55
+        and u_rquiet < 0.25
+    )
     return passed, {
         "max_u_solo_share": round(max_u_hi, 3),
         "spurious_routine_alarms": spurious_alarm,
         "max_u_group_chat": round(max_u_grp, 3),
+        "refl_neg_0m": round(u_rneg_0, 3),
+        "refl_neg_15m": round(u_rneg_15, 3),
+        "refl_neu_0m": round(u_rneu_0, 3),
+        "refl_neg_quiet": round(u_rquiet, 3),
     }
 
 
@@ -160,7 +193,19 @@ def _gate_same_va_contrast(weights: Dict[str, Any]) -> Tuple[bool, Dict[str, Any
         eng.on_event({"ts": _fmt(t0, 0), "type": "partner_reply", "pulse_v": 0.22, "pulse_a": 0.10, "reach_impulse": 0.0})
         eng.on_event({"ts": _fmt(t0, 5), "type": "partner_reply", "pulse_v": 0.35, "pulse_a": 0.15, "reach_impulse": rc})
         results[label] = float(eng.probe(_fmt(t0, 35))["expression_urge"])  # type: ignore[arg-type]
-    passed = results["goodnight"] < 0.25 and results["question"] > 0.65
+
+    # Cold-start neutral (0, 0) contrast: self_emotional_hook(0, 0, reach=1.0) vs partner_reply(0, 0, reach=0.0)
+    for label, et, rc in (("cold_neutral_quiet", "partner_reply", 0.0), ("cold_neutral_hook", "self_emotional_hook", 1.0)):
+        eng = VACfCEngineV43(weights)
+        eng.on_event({"ts": _fmt(t0, 0), "type": et, "pulse_v": 0.0, "pulse_a": 0.0, "reach_impulse": rc})
+        results[label] = float(eng.probe(_fmt(t0, 25))["expression_urge"])  # type: ignore[arg-type]
+
+    passed = (
+        results["goodnight"] < 0.25
+        and results["question"] > 0.65
+        and results["cold_neutral_quiet"] < 0.20
+        and results["cold_neutral_hook"] > 0.65
+    )
     return passed, {k: round(v, 3) for k, v in results.items()}
 
 

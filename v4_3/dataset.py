@@ -225,22 +225,29 @@ def build_v43_trajectories(split: str, seed: int = 17) -> List[dict]:
 
     # ------------------------------------------------------------------
     # Family 2: Paired same-VA contrast (identical history & final VA; reach=0 vs 0.65/1.0)
+    # Includes both multi-turn history AND cold-start neutral (0, 0) turns.
     # ------------------------------------------------------------------
-    for r in range(rep * 3):
+    for r in range(rep * 4):
         prefix = sample_prefix(4)
+        cold_start = (r % 4 == 3)
         start_h, gaps = _sample_real_gaps(rng, dyads, len(prefix) + 1)
         tone = r % 3
         if tone == 0:
             pv, pa = rng.uniform(0.22, 0.52), rng.uniform(0.05, 0.30)  # warm goodnight vs warm question
         elif tone == 1:
-            pv, pa = rng.uniform(-0.08, 0.08), rng.uniform(-0.08, 0.08)  # calm neutral
+            pv, pa = (0.0, 0.0) if (r // 3) % 2 == 0 else (rng.uniform(-0.08, 0.08), rng.uniform(-0.08, 0.08))  # calm neutral
         else:
             pv, pa = rng.uniform(-0.38, -0.15), rng.uniform(0.12, 0.42)  # uneasy / hurt
         hi_reach = REACH_LEVELS[2] if r % 2 == 0 else REACH_LEVELS[3]
         for label, rc in (("lo", REACH_LEVELS[0]), ("hi", hi_reach)):
             tr = _Trajectory(rng, next_id(f"pair_{label}"), "same_va_reach_contrast", start_h)
-            v, a = _run_chat_prefix(rng, tr, prefix, gaps[:-1], probe_mid=False)
-            tr.event(gaps[-1], "partner_reply", pv, pa, reach_impulse=rc)
+            if cold_start:
+                v, a = 0.0, 0.0
+                ev_type = "self_emotional_hook" if rc >= 0.9 else "partner_reply"
+                tr.event(0.0, ev_type, pv, pa, reach_impulse=rc)
+            else:
+                v, a = _run_chat_prefix(rng, tr, prefix, gaps[:-1], probe_mid=False)
+                tr.event(gaps[-1], "partner_reply", pv, pa, reach_impulse=rc)
             v, a = 0.72 * pv + 0.28 * v, 0.72 * pa + 0.28 * a
             tr.probe(3, 0.92 * v, 0.88 * a, 0.0, 0.0, zone=f"pair_{label}_early")
             if rc == 0.0:
@@ -351,8 +358,11 @@ def build_v43_trajectories(split: str, seed: int = 17) -> List[dict]:
     for r in range(rep * 4):
         start_h = rng.randrange(8, 19)
         tr = _Trajectory(rng, next_id("backoff"), "backoff_and_anti_spam", start_h)
-        pv = rng.uniform(-0.35, 0.35)
-        pa = rng.uniform(0.15, 0.58)
+        if r % 5 == 0:
+            pv, pa = 0.0, 0.0
+        else:
+            pv = rng.uniform(-0.35, 0.35)
+            pa = rng.uniform(-0.15, 0.58)
         rc = REACH_LEVELS[3] if r % 2 == 0 else REACH_LEVELS[2]
         tr.event(0.0, "self_emotional_hook" if rc >= 0.9 else "partner_reply", pv, pa, reach_impulse=rc)
         tr.probe(3, 0.90 * pv, 0.88 * pa, 0.0, 0.0, zone="bo_early")
@@ -388,8 +398,10 @@ def build_v43_trajectories(split: str, seed: int = 17) -> List[dict]:
 
     # ------------------------------------------------------------------
     # Family 6: Partner busy free agency + reflection spark / quiet thought + cooldown
+    # Both spark (cu >= 0.50) and quiet (cu <= 0.20) span ALL valence/arousal quadrants so
+    # sharing urgency (not valence sign) drives post-reflection expression, immediately & at +15m.
     # ------------------------------------------------------------------
-    for r in range(rep * 3):
+    for r in range(rep * 4):
         prefix = sample_prefix(3)
         start_h, gaps = _sample_real_gaps(rng, dyads, len(prefix) + 1)
         tr = _Trajectory(rng, next_id("busy_refl"), "busy_free_agency_and_reflection", min(start_h, 17))
@@ -403,11 +415,12 @@ def build_v43_trajectories(split: str, seed: int = 17) -> List[dict]:
             tr.probe(rng.randint(110, 165), 0.0, -0.16, 0.0, 1.0, zone="calm_refl_due")
 
         spark = (r // 2) % 2 == 0
-        rv = rng.uniform(0.32, 0.62) if spark else rng.uniform(-0.10, 0.12)
-        ra = rng.uniform(0.25, 0.52) if spark else rng.uniform(-0.24, -0.04)
-        cu = rng.uniform(0.60, 0.85) if spark else rng.uniform(0.0, 0.20)
+        rv = rng.choice([-0.75, -0.45, -0.22, 0.0, 0.22, 0.45, 0.65])
+        ra = rng.choice([-0.20, -0.10, 0.0, 0.20, 0.45])
+        cu = rng.uniform(0.55, 0.85) if spark else rng.uniform(0.0, 0.20)
         tr.event(170, "reflected", rv, ra, reach_impulse=0.0, clue_id=None, clue_valence=rv, clue_urgency=cu)
-        tr.probe(15, 0.82 * rv, 0.80 * ra, 1.0 if spark else 0.0, 0.0, zone="refl_after_thought")
+        tr.probe(0.0, 0.88 * rv, 0.86 * ra, 1.0 if spark else 0.0, 0.0, zone="refl_immediate")
+        tr.probe(15, 0.80 * rv, 0.78 * ra, 1.0 if spark else 0.0, 0.0, zone="refl_after_thought")
         if spark:
             tr.event(16, "expression_sent", 0.10, -0.18, reach_impulse=0.0, clue_id=None)
             tr.probe(15, 0.08, -0.16, 0.0, 0.0, zone="refl_expr_cool1")
