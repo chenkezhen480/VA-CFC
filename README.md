@@ -1,6 +1,12 @@
 # VA-CfC affect and urge evaluation
 
-This repository evaluates continuous valence and arousal (VA) and follow-up and recall urges on the supplied synthetic trajectory corpus. The primary experiment uses the provided split hints and evaluates predictions at recorded probes. A separate leave-one-scenario-out experiment measures sensitivity to unseen scenario families.
+> **Preprint v3 (Zenodo)**: [10.5281/zenodo.25703313](https://doi.org/10.5281/zenodo.25703313) · [PDF](output/pdf/va-cfc.pdf) · [LaTeX source](paper/va-cfc.tex)
+
+This repository evaluates continuous valence and arousal (VA) and proactive expression / reflection urges across three auditable synthetic and dynamics-prior replay revisions (`v1`, `v4`, and `v4.3`–`v4.4.2` Jump-Flow).
+
+## Jump-Flow VA-CfC v4.4.2 (Preprint v3)
+
+`v4_4/` implements **Jump-Flow VA-CfC** (20,068 parameters, 48-dim hidden state, 276-param local adapter `cfc-adapter-v3 = 3H + 4D + 4`), separating continuous-time inter-event flow (`raw_dt`, zero event inputs) from unit-step liquid event jumps (`dt = 1.0`, event inputs) with `[0.04, 0.90]` urge calibration. Exported weights live in [v4_4/weights/va_cfc_v4_4_weights.json](v4_4/weights/va_cfc_v4_4_weights.json) and [v4_4/data/replay_v4_4.jsonl](v4_4/data/replay_v4_4.jsonl); Preprint v3 benchmarks reproduce via `python -m v4_4.paper_benchmarks`, `python -m v4_4.paper_supplements`, `python -m v4_4.paper_tuning`, and `python -m unittest v4_4.test_v44 -v`.
 
 ## Conversation weights v4.1.0
 
