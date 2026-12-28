@@ -1,0 +1,523 @@
+{
+  "explicit_ema_baseline": {
+    "selected_alpha": 0.75,
+    "selected_tau_hours": 3.0,
+    "val_va_mae": 0.0475,
+    "test_va_mae": 0.0455,
+    "test_va_mae_families_7_9_mean": 0.0192,
+    "test_va_mae_families_1_6_mean": 0.0581,
+    "by_scenario_test_va_mae": {
+      "alarm_during_partner_wait": 0.0563,
+      "backoff_and_anti_spam": 0.0638,
+      "busy_free_agency_and_reflection": 0.0487,
+      "long_active_chat_stability": 0.0121,
+      "multi_cycle_evening": 0.0146,
+      "post_expression_recovery": 0.031,
+      "real_multiturn_chat": 0.0411,
+      "same_va_reach_contrast": 0.074,
+      "solo_high_reach_share": 0.0648
+    },
+    "paired_bootstrap_vs_jf": {
+      "mean_diff": -0.03946,
+      "ci95_lo": -0.04185,
+      "ci95_hi": -0.03706
+    }
+  },
+  "gru_param_matched_20k": {
+    "model": "GRU + time (H=64, JF, param-matched)",
+    "total_params": 19748,
+    "mean_test_va_mae": 0.0155,
+    "std_test_va_mae": 0.0006,
+    "mean_test_expr_acc": 0.9949,
+    "mean_test_refl_acc": 1.0,
+    "mean_test_combined": 0.0181,
+    "std_test_combined": 0.0007,
+    "seeds_6gates_passed": 1,
+    "mean_30s_drop": [
+      -0.393,
+      0.369
+    ],
+    "paired_bootstrap_vs_jf": {
+      "mean_diff": -0.00405,
+      "ci95_lo": -0.0047,
+      "ci95_hi": -0.00341
+    },
+    "runs": [
+      {
+        "seed": 17,
+        "selected_epoch": 380,
+        "elapsed_s": 56.6,
+        "val": {
+          "va_mae": 0.0174,
+          "expr_acc": 0.9956,
+          "refl_acc": 1.0,
+          "combined": 0.0196
+        },
+        "test": {
+          "va_mae": 0.0163,
+          "expr_acc": 0.9945,
+          "refl_acc": 1.0,
+          "combined": 0.0191
+        },
+        "gates6": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": true,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "long_horizon_and_rapid_jump": true
+        },
+        "all_6gates_passed": true,
+        "gate_details": {
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 24,
+            "v_3pos": 0.343,
+            "v_3neg": -0.03,
+            "max_u_after_3alarms": 0.905
+          },
+          "solo_high_reach_share": {
+            "max_u_group_chat": 0.078,
+            "refl_revoked_0m": 0.045,
+            "hook_refl_revoked_0m": 0.036,
+            "hook_refl_15m": 0.897
+          },
+          "same_va_contrast": {
+            "goodnight": 0.038,
+            "question": 0.94,
+            "cold_neutral_quiet": 0.036,
+            "cold_neutral_hook": 0.909,
+            "rehook_after_reconnect": 0.944,
+            "extreme_distress_hook": 0.864
+          },
+          "anti_spam_48h": {
+            "sends_48h": 1,
+            "end_u_expr": 0.037
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.453,
+              0.171
+            ],
+            "steady30_3m": [
+              0.454,
+              0.171
+            ],
+            "post_expr_5x_30s": [
+              0.453,
+              0.17
+            ],
+            "rapid30s_drop": [
+              -0.394,
+              0.36
+            ],
+            "rapid30s_rebound": [
+              0.444,
+              0.171
+            ]
+          }
+        }
+      },
+      {
+        "seed": 42,
+        "selected_epoch": 380,
+        "elapsed_s": 56.6,
+        "val": {
+          "va_mae": 0.0157,
+          "expr_acc": 0.9956,
+          "refl_acc": 1.0,
+          "combined": 0.0179
+        },
+        "test": {
+          "va_mae": 0.0151,
+          "expr_acc": 0.9956,
+          "refl_acc": 1.0,
+          "combined": 0.0173
+        },
+        "gates6": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": false,
+          "same_va_contrast": true,
+          "anti_spam_48h": false,
+          "long_horizon_and_rapid_jump": true
+        },
+        "all_6gates_passed": false,
+        "gate_details": {
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 24,
+            "v_3pos": 0.35,
+            "v_3neg": -0.018,
+            "max_u_after_3alarms": 0.876
+          },
+          "solo_high_reach_share": {
+            "max_u_group_chat": 0.072,
+            "refl_revoked_0m": 0.042,
+            "hook_refl_revoked_0m": 0.033,
+            "hook_refl_15m": 0.886
+          },
+          "same_va_contrast": {
+            "goodnight": 0.029,
+            "question": 0.939,
+            "cold_neutral_quiet": 0.031,
+            "cold_neutral_hook": 0.908,
+            "rehook_after_reconnect": 0.921,
+            "extreme_distress_hook": 0.88
+          },
+          "anti_spam_48h": {
+            "sends_48h": 6,
+            "end_u_expr": 0.098
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.451,
+              0.179
+            ],
+            "steady30_3m": [
+              0.452,
+              0.178
+            ],
+            "post_expr_5x_30s": [
+              0.449,
+              0.18
+            ],
+            "rapid30s_drop": [
+              -0.384,
+              0.36
+            ],
+            "rapid30s_rebound": [
+              0.445,
+              0.182
+            ]
+          }
+        }
+      },
+      {
+        "seed": 73,
+        "selected_epoch": 380,
+        "elapsed_s": 55.8,
+        "val": {
+          "va_mae": 0.0159,
+          "expr_acc": 0.9956,
+          "refl_acc": 1.0,
+          "combined": 0.0181
+        },
+        "test": {
+          "va_mae": 0.0151,
+          "expr_acc": 0.9945,
+          "refl_acc": 1.0,
+          "combined": 0.0179
+        },
+        "gates6": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": false,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "long_horizon_and_rapid_jump": true
+        },
+        "all_6gates_passed": false,
+        "gate_details": {
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 24,
+            "v_3pos": 0.343,
+            "v_3neg": -0.035,
+            "max_u_after_3alarms": 0.914
+          },
+          "solo_high_reach_share": {
+            "max_u_group_chat": 0.087,
+            "refl_revoked_0m": 0.033,
+            "hook_refl_revoked_0m": 0.034,
+            "hook_refl_15m": 0.892
+          },
+          "same_va_contrast": {
+            "goodnight": 0.037,
+            "question": 0.93,
+            "cold_neutral_quiet": 0.038,
+            "cold_neutral_hook": 0.912,
+            "rehook_after_reconnect": 0.926,
+            "extreme_distress_hook": 0.847
+          },
+          "anti_spam_48h": {
+            "sends_48h": 3,
+            "end_u_expr": 0.059
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.451,
+              0.184
+            ],
+            "steady30_3m": [
+              0.452,
+              0.183
+            ],
+            "post_expr_5x_30s": [
+              0.449,
+              0.18
+            ],
+            "rapid30s_drop": [
+              -0.401,
+              0.386
+            ],
+            "rapid30s_rebound": [
+              0.442,
+              0.185
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "loso_v442_seed42": {
+    "long_active_chat_stability": {
+      "omitted_test": {
+        "n_trajs": 15,
+        "n_probes": 192,
+        "va_mae": 0.0147,
+        "expr_acc": 1.0,
+        "refl_acc": 1.0,
+        "combined": 0.0147
+      },
+      "full_test_metrics": {
+        "va_mae": 0.0119,
+        "expr_acc": 0.9978,
+        "refl_acc": 1.0,
+        "combined": 0.013
+      },
+      "gates": {
+        "test_accuracy": true,
+        "alarm_during_wait": true,
+        "solo_high_reach_share": true,
+        "same_va_contrast": true,
+        "anti_spam_48h": true,
+        "dynamic_adapter_personalization": true,
+        "long_horizon_and_rapid_jump": true
+      },
+      "gates_passed": 7,
+      "key_diagnostics": {
+        "silence60_15x_30s": [
+          0.445,
+          0.176
+        ],
+        "post_expr_5x_30s": [
+          0.441,
+          0.176
+        ],
+        "rapid30s_drop": [
+          -0.43,
+          0.393
+        ],
+        "refl_revoked_0m": 0.042,
+        "hook_refl_revoked_0m": 0.042
+      },
+      "elapsed_s": 75.5
+    },
+    "post_expression_recovery": {
+      "omitted_test": {
+        "n_trajs": 15,
+        "n_probes": 173,
+        "va_mae": 0.0262,
+        "expr_acc": 0.9942,
+        "refl_acc": 1.0,
+        "combined": 0.0291
+      },
+      "full_test_metrics": {
+        "va_mae": 0.0128,
+        "expr_acc": 0.9978,
+        "refl_acc": 1.0,
+        "combined": 0.0139
+      },
+      "gates": {
+        "test_accuracy": true,
+        "alarm_during_wait": true,
+        "solo_high_reach_share": true,
+        "same_va_contrast": true,
+        "anti_spam_48h": true,
+        "dynamic_adapter_personalization": true,
+        "long_horizon_and_rapid_jump": true
+      },
+      "gates_passed": 7,
+      "key_diagnostics": {
+        "silence60_15x_30s": [
+          0.453,
+          0.178
+        ],
+        "post_expr_5x_30s": [
+          0.454,
+          0.175
+        ],
+        "rapid30s_drop": [
+          -0.424,
+          0.396
+        ],
+        "refl_revoked_0m": 0.038,
+        "hook_refl_revoked_0m": 0.04
+      },
+      "elapsed_s": 78.2
+    },
+    "multi_cycle_evening": {
+      "omitted_test": {
+        "n_trajs": 10,
+        "n_probes": 140,
+        "va_mae": 0.0181,
+        "expr_acc": 1.0,
+        "refl_acc": 1.0,
+        "combined": 0.0181
+      },
+      "full_test_metrics": {
+        "va_mae": 0.0123,
+        "expr_acc": 0.9978,
+        "refl_acc": 1.0,
+        "combined": 0.0134
+      },
+      "gates": {
+        "test_accuracy": true,
+        "alarm_during_wait": true,
+        "solo_high_reach_share": true,
+        "same_va_contrast": true,
+        "anti_spam_48h": true,
+        "dynamic_adapter_personalization": true,
+        "long_horizon_and_rapid_jump": true
+      },
+      "gates_passed": 7,
+      "key_diagnostics": {
+        "silence60_15x_30s": [
+          0.462,
+          0.179
+        ],
+        "post_expr_5x_30s": [
+          0.452,
+          0.179
+        ],
+        "rapid30s_drop": [
+          -0.41,
+          0.391
+        ],
+        "refl_revoked_0m": 0.045,
+        "hook_refl_revoked_0m": 0.044
+      },
+      "elapsed_s": 80.4
+    },
+    "edge_refl_revoked": {
+      "omitted_test": {
+        "n_trajs": 10,
+        "n_probes": 20,
+        "va_mae": 0.0595,
+        "expr_acc": 0.7,
+        "refl_acc": 0.95,
+        "combined": 0.2345
+      },
+      "full_test_metrics": {
+        "va_mae": 0.0121,
+        "expr_acc": 0.9945,
+        "refl_acc": 0.9995,
+        "combined": 0.0152
+      },
+      "gates": {
+        "test_accuracy": true,
+        "alarm_during_wait": true,
+        "solo_high_reach_share": false,
+        "same_va_contrast": true,
+        "anti_spam_48h": true,
+        "dynamic_adapter_personalization": true,
+        "long_horizon_and_rapid_jump": true
+      },
+      "gates_passed": 6,
+      "key_diagnostics": {
+        "silence60_15x_30s": [
+          0.461,
+          0.182
+        ],
+        "post_expr_5x_30s": [
+          0.461,
+          0.187
+        ],
+        "rapid30s_drop": [
+          -0.403,
+          0.393
+        ],
+        "refl_revoked_0m": 0.483,
+        "hook_refl_revoked_0m": 0.869
+      },
+      "elapsed_s": 84.6
+    }
+  },
+  "single_step_v442_data_81_events": {
+    "runs": [
+      {
+        "seed": 17,
+        "v_mean": 0.1092,
+        "a_mean": 0.1605,
+        "mean_abs_dv": 0.1087,
+        "mean_abs_da": 0.0952,
+        "warm": 46,
+        "anxious_urgent": 1,
+        "shock_2259": [
+          -0.258,
+          0.294
+        ],
+        "rebound_2304": [
+          0.251,
+          0.183
+        ],
+        "end_h_norm": 1.848
+      },
+      {
+        "seed": 42,
+        "v_mean": 0.1057,
+        "a_mean": 0.1856,
+        "mean_abs_dv": 0.1125,
+        "mean_abs_da": 0.0825,
+        "warm": 48,
+        "anxious_urgent": 4,
+        "shock_2259": [
+          -0.218,
+          0.298
+        ],
+        "rebound_2304": [
+          0.23,
+          0.169
+        ],
+        "end_h_norm": 1.701
+      },
+      {
+        "seed": 73,
+        "v_mean": 0.1586,
+        "a_mean": 0.1943,
+        "mean_abs_dv": 0.1212,
+        "mean_abs_da": 0.0928,
+        "warm": 55,
+        "anxious_urgent": 3,
+        "shock_2259": [
+          -0.089,
+          0.366
+        ],
+        "rebound_2304": [
+          0.377,
+          0.242
+        ],
+        "end_h_norm": 2.141
+      }
+    ],
+    "mean": {
+      "v_mean": 0.1245,
+      "a_mean": 0.1801,
+      "mean_abs_dv": 0.1141,
+      "mean_abs_da": 0.0902,
+      "warm": 49.7,
+      "anxious_urgent": 2.7,
+      "shock_2259": [
+        -0.188,
+        0.319
+      ],
+      "rebound_2304": [
+        0.286,
+        0.198
+      ],
+      "end_h_norm": 1.897
+    }
+  },
+  "total_elapsed_s": 789.9
+}

@@ -1,0 +1,2221 @@
+{
+  "corpus": {
+    "train": {
+      "trajs": 1072,
+      "probes": 6292,
+      "real_dialogue_probes": 1359,
+      "real_dialogue_probe_share": 0.216,
+      "synthetic_dynamics_probe_share": 0.784,
+      "by_scenario": {
+        "real_multiturn_chat": {
+          "trajs": 240,
+          "probes": 1359
+        },
+        "same_va_reach_contrast": {
+          "trajs": 160,
+          "probes": 560
+        },
+        "alarm_during_partner_wait": {
+          "trajs": 112,
+          "probes": 692
+        },
+        "solo_high_reach_share": {
+          "trajs": 160,
+          "probes": 720
+        },
+        "backoff_and_anti_spam": {
+          "trajs": 92,
+          "probes": 607
+        },
+        "busy_free_agency_and_reflection": {
+          "trajs": 164,
+          "probes": 580
+        },
+        "long_active_chat_stability": {
+          "trajs": 54,
+          "probes": 682
+        },
+        "post_expression_recovery": {
+          "trajs": 54,
+          "probes": 588
+        },
+        "multi_cycle_evening": {
+          "trajs": 36,
+          "probes": 504
+        }
+      }
+    },
+    "val": {
+      "trajs": 314,
+      "probes": 1822,
+      "real_dialogue_probes": 397,
+      "real_dialogue_probe_share": 0.2179,
+      "synthetic_dynamics_probe_share": 0.7821,
+      "by_scenario": {
+        "real_multiturn_chat": {
+          "trajs": 70,
+          "probes": 397
+        },
+        "same_va_reach_contrast": {
+          "trajs": 48,
+          "probes": 168
+        },
+        "alarm_during_partner_wait": {
+          "trajs": 34,
+          "probes": 188
+        },
+        "solo_high_reach_share": {
+          "trajs": 48,
+          "probes": 216
+        },
+        "backoff_and_anti_spam": {
+          "trajs": 27,
+          "probes": 181
+        },
+        "busy_free_agency_and_reflection": {
+          "trajs": 47,
+          "probes": 169
+        },
+        "long_active_chat_stability": {
+          "trajs": 15,
+          "probes": 189
+        },
+        "post_expression_recovery": {
+          "trajs": 15,
+          "probes": 174
+        },
+        "multi_cycle_evening": {
+          "trajs": 10,
+          "probes": 140
+        }
+      }
+    },
+    "test": {
+      "trajs": 314,
+      "probes": 1846,
+      "real_dialogue_probes": 405,
+      "real_dialogue_probe_share": 0.2194,
+      "synthetic_dynamics_probe_share": 0.7806,
+      "by_scenario": {
+        "real_multiturn_chat": {
+          "trajs": 70,
+          "probes": 405
+        },
+        "same_va_reach_contrast": {
+          "trajs": 48,
+          "probes": 168
+        },
+        "alarm_during_partner_wait": {
+          "trajs": 34,
+          "probes": 202
+        },
+        "solo_high_reach_share": {
+          "trajs": 48,
+          "probes": 216
+        },
+        "backoff_and_anti_spam": {
+          "trajs": 27,
+          "probes": 181
+        },
+        "busy_free_agency_and_reflection": {
+          "trajs": 47,
+          "probes": 169
+        },
+        "long_active_chat_stability": {
+          "trajs": 15,
+          "probes": 192
+        },
+        "post_expression_recovery": {
+          "trajs": 15,
+          "probes": 173
+        },
+        "multi_cycle_evening": {
+          "trajs": 10,
+          "probes": 140
+        }
+      }
+    },
+    "source_corpora": {
+      "real_dialogues": {
+        "train": {
+          "total": 1300,
+          "cped": 900,
+          "dailydialog": 400
+        },
+        "val": {
+          "total": 300,
+          "cped": 200,
+          "dailydialog": 100
+        },
+        "test": {
+          "total": 350,
+          "cped": 250,
+          "dailydialog": 100
+        }
+      },
+      "calibrated_dialogues": {
+        "train": {
+          "dialogues": 154,
+          "turns": 411,
+          "pos": 85,
+          "neg": 227,
+          "neu": 99
+        },
+        "val": {
+          "dialogues": 39,
+          "turns": 104,
+          "pos": 16,
+          "neg": 56,
+          "neu": 32
+        },
+        "test": {
+          "dialogues": 38,
+          "turns": 100,
+          "pos": 17,
+          "neg": 64,
+          "neu": 19
+        }
+      }
+    }
+  },
+  "runtime_parity": {
+    "n_test_probes": 1846,
+    "max_abs_err": 5e-05,
+    "zero_h_metrics": {
+      "va_mae": 0.1942,
+      "expr_acc": 0.8961,
+      "refl_acc": 0.8798,
+      "combined": 0.3063
+    }
+  },
+  "zero_h_paired_bootstrap_vs_jf": {
+    "mean_diff": -0.17281,
+    "ci95_lo": -0.18446,
+    "ci95_hi": -0.16201
+  },
+  "capacity_ablation_v442": {
+    "summary": [
+      {
+        "size": "5.4K_24_32_16",
+        "total_params": 5428,
+        "seeds_all_gates_passed": 0,
+        "mean_test_va_mae": 0.0156,
+        "std_test_va_mae": 0.0005,
+        "mean_test_expr_acc": 0.9976,
+        "mean_test_refl_acc": 1.0,
+        "mean_test_combined": 0.0168,
+        "std_test_combined": 0.0007
+      },
+      {
+        "size": "13.2K_32_64_24",
+        "total_params": 13228,
+        "seeds_all_gates_passed": 1,
+        "mean_test_va_mae": 0.0129,
+        "std_test_va_mae": 0.0004,
+        "mean_test_expr_acc": 0.9972,
+        "mean_test_refl_acc": 1.0,
+        "mean_test_combined": 0.0142,
+        "std_test_combined": 0.0005
+      },
+      {
+        "size": "20.5K_48_64_32",
+        "total_params": 20068,
+        "seeds_all_gates_passed": 3,
+        "mean_test_va_mae": 0.0119,
+        "std_test_va_mae": 0.0005,
+        "mean_test_expr_acc": 0.9978,
+        "mean_test_refl_acc": 1.0,
+        "mean_test_combined": 0.013,
+        "std_test_combined": 0.0008
+      }
+    ],
+    "runs": [
+      {
+        "size": "5.4K_24_32_16",
+        "seed": 17,
+        "selected_epoch": 380,
+        "elapsed_s": 63.6,
+        "total_params": 5428,
+        "val": {
+          "va_mae": 0.0161,
+          "expr_acc": 0.9972,
+          "refl_acc": 1.0,
+          "combined": 0.0174
+        },
+        "test": {
+          "va_mae": 0.0162,
+          "expr_acc": 0.9983,
+          "refl_acc": 1.0,
+          "combined": 0.017
+        },
+        "all_gates_passed": false,
+        "gates": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": true,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "dynamic_adapter_personalization": false,
+          "long_horizon_and_rapid_jump": true
+        },
+        "gate_details": {
+          "test_accuracy": {
+            "val": {
+              "va_mae": 0.0161,
+              "expr_acc": 0.9972,
+              "refl_acc": 1.0,
+              "combined": 0.0174
+            },
+            "test": {
+              "va_mae": 0.0162,
+              "expr_acc": 0.9983,
+              "refl_acc": 1.0,
+              "combined": 0.017
+            }
+          },
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 22,
+            "v_3pos": 0.371,
+            "v_3neg": 0.004,
+            "max_u_after_3alarms": 0.913,
+            "max_u_afternoon": 0.912,
+            "max_u_group_interleave": 0.915
+          },
+          "solo_high_reach_share": {
+            "max_u_solo_share": 0.909,
+            "max_u_post_refl_solo_share": 0.916,
+            "spurious_routine_alarms": 0,
+            "max_u_group_chat": 0.044,
+            "refl_neg_0m": 0.898,
+            "refl_neg_15m": 0.906,
+            "refl_revoked_0m": 0.04,
+            "refl_revoked_15m": 0.039,
+            "hook_refl_0m": 0.899,
+            "hook_refl_15m": 0.902,
+            "hook_refl_expressed_0m": 0.037,
+            "hook_refl_revoked_0m": 0.037,
+            "hook_refl_revoked_15m": 0.036,
+            "refl_neu_0m": 0.903,
+            "refl_neg_quiet": 0.032
+          },
+          "same_va_contrast": {
+            "goodnight": 0.035,
+            "question": 0.911,
+            "cold_neutral_quiet": 0.038,
+            "cold_neutral_hook": 0.908,
+            "rehook_after_reconnect": 0.911,
+            "extreme_distress_hook": 0.921
+          },
+          "anti_spam_48h": {
+            "sends_48h": 1,
+            "end_u_expr": 0.043
+          },
+          "dynamic_adapter_personalization": {
+            "base_u_mild": 0.035,
+            "chaser_u_mild": 0.851,
+            "base_u_hi": 0.913,
+            "shy_u_hi": 0.083,
+            "chaser_48h_sends": 29
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.429,
+              0.17
+            ],
+            "silence60_15x_5m": [
+              0.444,
+              0.17
+            ],
+            "steady30_3m": [
+              0.438,
+              0.17
+            ],
+            "post_expr_5x_30s": [
+              0.42,
+              0.173
+            ],
+            "pos_expr_v": 0.169,
+            "pos_expr_cool_u": 0.04,
+            "rapid30s_drop": [
+              -0.41,
+              0.381
+            ],
+            "rapid30s_rebound": [
+              0.422,
+              0.175
+            ]
+          }
+        }
+      },
+      {
+        "size": "5.4K_24_32_16",
+        "seed": 42,
+        "selected_epoch": 380,
+        "elapsed_s": 59.3,
+        "total_params": 5428,
+        "val": {
+          "va_mae": 0.0149,
+          "expr_acc": 0.9967,
+          "refl_acc": 1.0,
+          "combined": 0.0166
+        },
+        "test": {
+          "va_mae": 0.015,
+          "expr_acc": 0.9983,
+          "refl_acc": 1.0,
+          "combined": 0.0159
+        },
+        "all_gates_passed": false,
+        "gates": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": false,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "dynamic_adapter_personalization": false,
+          "long_horizon_and_rapid_jump": true
+        },
+        "gate_details": {
+          "test_accuracy": {
+            "val": {
+              "va_mae": 0.0149,
+              "expr_acc": 0.9967,
+              "refl_acc": 1.0,
+              "combined": 0.0166
+            },
+            "test": {
+              "va_mae": 0.015,
+              "expr_acc": 0.9983,
+              "refl_acc": 1.0,
+              "combined": 0.0159
+            }
+          },
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 23,
+            "v_3pos": 0.357,
+            "v_3neg": -0.017,
+            "max_u_after_3alarms": 0.914,
+            "max_u_afternoon": 0.901,
+            "max_u_group_interleave": 0.899
+          },
+          "solo_high_reach_share": {
+            "max_u_solo_share": 0.915,
+            "max_u_post_refl_solo_share": 0.902,
+            "spurious_routine_alarms": 0,
+            "max_u_group_chat": 0.36,
+            "refl_neg_0m": 0.901,
+            "refl_neg_15m": 0.903,
+            "refl_revoked_0m": 0.036,
+            "refl_revoked_15m": 0.044,
+            "hook_refl_0m": 0.893,
+            "hook_refl_15m": 0.893,
+            "hook_refl_expressed_0m": 0.044,
+            "hook_refl_revoked_0m": 0.044,
+            "hook_refl_revoked_15m": 0.041,
+            "refl_neu_0m": 0.898,
+            "refl_neg_quiet": 0.033
+          },
+          "same_va_contrast": {
+            "goodnight": 0.04,
+            "question": 0.92,
+            "cold_neutral_quiet": 0.04,
+            "cold_neutral_hook": 0.906,
+            "rehook_after_reconnect": 0.911,
+            "extreme_distress_hook": 0.909
+          },
+          "anti_spam_48h": {
+            "sends_48h": 2,
+            "end_u_expr": 0.038
+          },
+          "dynamic_adapter_personalization": {
+            "base_u_mild": 0.035,
+            "chaser_u_mild": 0.844,
+            "base_u_hi": 0.911,
+            "shy_u_hi": 0.117,
+            "chaser_48h_sends": 30
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.425,
+              0.183
+            ],
+            "silence60_15x_5m": [
+              0.417,
+              0.185
+            ],
+            "steady30_3m": [
+              0.422,
+              0.184
+            ],
+            "post_expr_5x_30s": [
+              0.426,
+              0.184
+            ],
+            "pos_expr_v": 0.217,
+            "pos_expr_cool_u": 0.041,
+            "rapid30s_drop": [
+              -0.408,
+              0.382
+            ],
+            "rapid30s_rebound": [
+              0.421,
+              0.187
+            ]
+          }
+        }
+      },
+      {
+        "size": "5.4K_24_32_16",
+        "seed": 73,
+        "selected_epoch": 380,
+        "elapsed_s": 59.1,
+        "total_params": 5428,
+        "val": {
+          "va_mae": 0.0159,
+          "expr_acc": 0.9961,
+          "refl_acc": 1.0,
+          "combined": 0.0179
+        },
+        "test": {
+          "va_mae": 0.0156,
+          "expr_acc": 0.9961,
+          "refl_acc": 1.0,
+          "combined": 0.0175
+        },
+        "all_gates_passed": false,
+        "gates": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": false,
+          "same_va_contrast": true,
+          "anti_spam_48h": false,
+          "dynamic_adapter_personalization": false,
+          "long_horizon_and_rapid_jump": true
+        },
+        "gate_details": {
+          "test_accuracy": {
+            "val": {
+              "va_mae": 0.0159,
+              "expr_acc": 0.9961,
+              "refl_acc": 1.0,
+              "combined": 0.0179
+            },
+            "test": {
+              "va_mae": 0.0156,
+              "expr_acc": 0.9961,
+              "refl_acc": 1.0,
+              "combined": 0.0175
+            }
+          },
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 21,
+            "v_3pos": 0.373,
+            "v_3neg": -0.007,
+            "max_u_after_3alarms": 0.905,
+            "max_u_afternoon": 0.915,
+            "max_u_group_interleave": 0.907
+          },
+          "solo_high_reach_share": {
+            "max_u_solo_share": 0.916,
+            "max_u_post_refl_solo_share": 0.909,
+            "spurious_routine_alarms": 8,
+            "max_u_group_chat": 0.057,
+            "refl_neg_0m": 0.875,
+            "refl_neg_15m": 0.887,
+            "refl_revoked_0m": 0.037,
+            "refl_revoked_15m": 0.061,
+            "hook_refl_0m": 0.905,
+            "hook_refl_15m": 0.909,
+            "hook_refl_expressed_0m": 0.039,
+            "hook_refl_revoked_0m": 0.039,
+            "hook_refl_revoked_15m": 0.045,
+            "refl_neu_0m": 0.886,
+            "refl_neg_quiet": 0.038
+          },
+          "same_va_contrast": {
+            "goodnight": 0.039,
+            "question": 0.92,
+            "cold_neutral_quiet": 0.039,
+            "cold_neutral_hook": 0.907,
+            "rehook_after_reconnect": 0.91,
+            "extreme_distress_hook": 0.912
+          },
+          "anti_spam_48h": {
+            "sends_48h": 7,
+            "end_u_expr": 0.043
+          },
+          "dynamic_adapter_personalization": {
+            "base_u_mild": 0.108,
+            "chaser_u_mild": 0.849,
+            "base_u_hi": 0.913,
+            "shy_u_hi": 0.095,
+            "chaser_48h_sends": 17
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.445,
+              0.17
+            ],
+            "silence60_15x_5m": [
+              0.435,
+              0.172
+            ],
+            "steady30_3m": [
+              0.44,
+              0.172
+            ],
+            "post_expr_5x_30s": [
+              0.449,
+              0.177
+            ],
+            "pos_expr_v": 0.177,
+            "pos_expr_cool_u": 0.043,
+            "rapid30s_drop": [
+              -0.406,
+              0.365
+            ],
+            "rapid30s_rebound": [
+              0.444,
+              0.176
+            ]
+          }
+        }
+      },
+      {
+        "size": "13.2K_32_64_24",
+        "seed": 17,
+        "selected_epoch": 380,
+        "elapsed_s": 70.7,
+        "total_params": 13228,
+        "val": {
+          "va_mae": 0.0132,
+          "expr_acc": 0.9989,
+          "refl_acc": 1.0,
+          "combined": 0.0138
+        },
+        "test": {
+          "va_mae": 0.0134,
+          "expr_acc": 0.9967,
+          "refl_acc": 1.0,
+          "combined": 0.015
+        },
+        "all_gates_passed": false,
+        "gates": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": false,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "dynamic_adapter_personalization": true,
+          "long_horizon_and_rapid_jump": true
+        },
+        "gate_details": {
+          "test_accuracy": {
+            "val": {
+              "va_mae": 0.0132,
+              "expr_acc": 0.9989,
+              "refl_acc": 1.0,
+              "combined": 0.0138
+            },
+            "test": {
+              "va_mae": 0.0134,
+              "expr_acc": 0.9967,
+              "refl_acc": 1.0,
+              "combined": 0.015
+            }
+          },
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 21,
+            "v_3pos": 0.372,
+            "v_3neg": 0.011,
+            "max_u_after_3alarms": 0.916,
+            "max_u_afternoon": 0.913,
+            "max_u_group_interleave": 0.897
+          },
+          "solo_high_reach_share": {
+            "max_u_solo_share": 0.908,
+            "max_u_post_refl_solo_share": 0.895,
+            "spurious_routine_alarms": 0,
+            "max_u_group_chat": 0.696,
+            "refl_neg_0m": 0.911,
+            "refl_neg_15m": 0.909,
+            "refl_revoked_0m": 0.038,
+            "refl_revoked_15m": 0.035,
+            "hook_refl_0m": 0.902,
+            "hook_refl_15m": 0.907,
+            "hook_refl_expressed_0m": 0.039,
+            "hook_refl_revoked_0m": 0.039,
+            "hook_refl_revoked_15m": 0.037,
+            "refl_neu_0m": 0.907,
+            "refl_neg_quiet": 0.039
+          },
+          "same_va_contrast": {
+            "goodnight": 0.041,
+            "question": 0.916,
+            "cold_neutral_quiet": 0.041,
+            "cold_neutral_hook": 0.902,
+            "rehook_after_reconnect": 0.904,
+            "extreme_distress_hook": 0.888
+          },
+          "anti_spam_48h": {
+            "sends_48h": 1,
+            "end_u_expr": 0.037
+          },
+          "dynamic_adapter_personalization": {
+            "base_u_mild": 0.065,
+            "chaser_u_mild": 0.848,
+            "base_u_hi": 0.909,
+            "shy_u_hi": 0.119,
+            "chaser_48h_sends": 1
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.452,
+              0.18
+            ],
+            "silence60_15x_5m": [
+              0.455,
+              0.192
+            ],
+            "steady30_3m": [
+              0.454,
+              0.187
+            ],
+            "post_expr_5x_30s": [
+              0.447,
+              0.178
+            ],
+            "pos_expr_v": 0.191,
+            "pos_expr_cool_u": 0.042,
+            "rapid30s_drop": [
+              -0.426,
+              0.381
+            ],
+            "rapid30s_rebound": [
+              0.444,
+              0.19
+            ]
+          }
+        }
+      },
+      {
+        "size": "13.2K_32_64_24",
+        "seed": 42,
+        "selected_epoch": 380,
+        "elapsed_s": 70.4,
+        "total_params": 13228,
+        "val": {
+          "va_mae": 0.0127,
+          "expr_acc": 0.9989,
+          "refl_acc": 1.0,
+          "combined": 0.0132
+        },
+        "test": {
+          "va_mae": 0.0126,
+          "expr_acc": 0.9972,
+          "refl_acc": 1.0,
+          "combined": 0.0139
+        },
+        "all_gates_passed": false,
+        "gates": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": true,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "dynamic_adapter_personalization": false,
+          "long_horizon_and_rapid_jump": true
+        },
+        "gate_details": {
+          "test_accuracy": {
+            "val": {
+              "va_mae": 0.0127,
+              "expr_acc": 0.9989,
+              "refl_acc": 1.0,
+              "combined": 0.0132
+            },
+            "test": {
+              "va_mae": 0.0126,
+              "expr_acc": 0.9972,
+              "refl_acc": 1.0,
+              "combined": 0.0139
+            }
+          },
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 20,
+            "v_3pos": 0.382,
+            "v_3neg": 0.009,
+            "max_u_after_3alarms": 0.902,
+            "max_u_afternoon": 0.91,
+            "max_u_group_interleave": 0.899
+          },
+          "solo_high_reach_share": {
+            "max_u_solo_share": 0.904,
+            "max_u_post_refl_solo_share": 0.898,
+            "spurious_routine_alarms": 0,
+            "max_u_group_chat": 0.044,
+            "refl_neg_0m": 0.902,
+            "refl_neg_15m": 0.907,
+            "refl_revoked_0m": 0.037,
+            "refl_revoked_15m": 0.041,
+            "hook_refl_0m": 0.9,
+            "hook_refl_15m": 0.899,
+            "hook_refl_expressed_0m": 0.042,
+            "hook_refl_revoked_0m": 0.042,
+            "hook_refl_revoked_15m": 0.041,
+            "refl_neu_0m": 0.901,
+            "refl_neg_quiet": 0.033
+          },
+          "same_va_contrast": {
+            "goodnight": 0.038,
+            "question": 0.908,
+            "cold_neutral_quiet": 0.038,
+            "cold_neutral_hook": 0.9,
+            "rehook_after_reconnect": 0.905,
+            "extreme_distress_hook": 0.902
+          },
+          "anti_spam_48h": {
+            "sends_48h": 1,
+            "end_u_expr": 0.048
+          },
+          "dynamic_adapter_personalization": {
+            "base_u_mild": 0.212,
+            "chaser_u_mild": 0.848,
+            "base_u_hi": 0.902,
+            "shy_u_hi": 0.103,
+            "chaser_48h_sends": 25
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.429,
+              0.174
+            ],
+            "silence60_15x_5m": [
+              0.438,
+              0.179
+            ],
+            "steady30_3m": [
+              0.434,
+              0.176
+            ],
+            "post_expr_5x_30s": [
+              0.443,
+              0.182
+            ],
+            "pos_expr_v": 0.198,
+            "pos_expr_cool_u": 0.041,
+            "rapid30s_drop": [
+              -0.387,
+              0.352
+            ],
+            "rapid30s_rebound": [
+              0.431,
+              0.178
+            ]
+          }
+        }
+      },
+      {
+        "size": "13.2K_32_64_24",
+        "seed": 73,
+        "selected_epoch": 380,
+        "elapsed_s": 69.8,
+        "total_params": 13228,
+        "val": {
+          "va_mae": 0.0129,
+          "expr_acc": 0.9967,
+          "refl_acc": 1.0,
+          "combined": 0.0145
+        },
+        "test": {
+          "va_mae": 0.0127,
+          "expr_acc": 0.9978,
+          "refl_acc": 1.0,
+          "combined": 0.0138
+        },
+        "all_gates_passed": true,
+        "gates": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": true,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "dynamic_adapter_personalization": true,
+          "long_horizon_and_rapid_jump": true
+        },
+        "gate_details": {
+          "test_accuracy": {
+            "val": {
+              "va_mae": 0.0129,
+              "expr_acc": 0.9967,
+              "refl_acc": 1.0,
+              "combined": 0.0145
+            },
+            "test": {
+              "va_mae": 0.0127,
+              "expr_acc": 0.9978,
+              "refl_acc": 1.0,
+              "combined": 0.0138
+            }
+          },
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 21,
+            "v_3pos": 0.383,
+            "v_3neg": -0.009,
+            "max_u_after_3alarms": 0.904,
+            "max_u_afternoon": 0.916,
+            "max_u_group_interleave": 0.915
+          },
+          "solo_high_reach_share": {
+            "max_u_solo_share": 0.901,
+            "max_u_post_refl_solo_share": 0.908,
+            "spurious_routine_alarms": 0,
+            "max_u_group_chat": 0.064,
+            "refl_neg_0m": 0.909,
+            "refl_neg_15m": 0.906,
+            "refl_revoked_0m": 0.037,
+            "refl_revoked_15m": 0.037,
+            "hook_refl_0m": 0.902,
+            "hook_refl_15m": 0.901,
+            "hook_refl_expressed_0m": 0.039,
+            "hook_refl_revoked_0m": 0.039,
+            "hook_refl_revoked_15m": 0.039,
+            "refl_neu_0m": 0.911,
+            "refl_neg_quiet": 0.037
+          },
+          "same_va_contrast": {
+            "goodnight": 0.04,
+            "question": 0.913,
+            "cold_neutral_quiet": 0.038,
+            "cold_neutral_hook": 0.903,
+            "rehook_after_reconnect": 0.908,
+            "extreme_distress_hook": 0.902
+          },
+          "anti_spam_48h": {
+            "sends_48h": 1,
+            "end_u_expr": 0.043
+          },
+          "dynamic_adapter_personalization": {
+            "base_u_mild": 0.138,
+            "chaser_u_mild": 0.85,
+            "base_u_hi": 0.903,
+            "shy_u_hi": 0.104,
+            "chaser_48h_sends": 1
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.449,
+              0.173
+            ],
+            "silence60_15x_5m": [
+              0.459,
+              0.173
+            ],
+            "steady30_3m": [
+              0.454,
+              0.173
+            ],
+            "post_expr_5x_30s": [
+              0.447,
+              0.176
+            ],
+            "pos_expr_v": 0.212,
+            "pos_expr_cool_u": 0.042,
+            "rapid30s_drop": [
+              -0.412,
+              0.373
+            ],
+            "rapid30s_rebound": [
+              0.438,
+              0.175
+            ]
+          }
+        }
+      },
+      {
+        "size": "20.5K_48_64_32",
+        "seed": 17,
+        "selected_epoch": 380,
+        "elapsed_s": 120.4,
+        "total_params": 20068,
+        "val": {
+          "va_mae": 0.0117,
+          "expr_acc": 0.9983,
+          "refl_acc": 1.0,
+          "combined": 0.0126
+        },
+        "test": {
+          "va_mae": 0.0116,
+          "expr_acc": 0.9978,
+          "refl_acc": 1.0,
+          "combined": 0.0127
+        },
+        "all_gates_passed": true,
+        "gates": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": true,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "dynamic_adapter_personalization": true,
+          "long_horizon_and_rapid_jump": true
+        },
+        "gate_details": {
+          "test_accuracy": {
+            "val": {
+              "va_mae": 0.0117,
+              "expr_acc": 0.9983,
+              "refl_acc": 1.0,
+              "combined": 0.0126
+            },
+            "test": {
+              "va_mae": 0.0116,
+              "expr_acc": 0.9978,
+              "refl_acc": 1.0,
+              "combined": 0.0127
+            }
+          },
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 22,
+            "v_3pos": 0.375,
+            "v_3neg": 0.026,
+            "max_u_after_3alarms": 0.918,
+            "max_u_afternoon": 0.905,
+            "max_u_group_interleave": 0.915
+          },
+          "solo_high_reach_share": {
+            "max_u_solo_share": 0.902,
+            "max_u_post_refl_solo_share": 0.898,
+            "spurious_routine_alarms": 0,
+            "max_u_group_chat": 0.044,
+            "refl_neg_0m": 0.905,
+            "refl_neg_15m": 0.893,
+            "refl_revoked_0m": 0.039,
+            "refl_revoked_15m": 0.037,
+            "hook_refl_0m": 0.904,
+            "hook_refl_15m": 0.896,
+            "hook_refl_expressed_0m": 0.043,
+            "hook_refl_revoked_0m": 0.043,
+            "hook_refl_revoked_15m": 0.035,
+            "refl_neu_0m": 0.904,
+            "refl_neg_quiet": 0.035
+          },
+          "same_va_contrast": {
+            "goodnight": 0.038,
+            "question": 0.906,
+            "cold_neutral_quiet": 0.04,
+            "cold_neutral_hook": 0.899,
+            "rehook_after_reconnect": 0.893,
+            "extreme_distress_hook": 0.909
+          },
+          "anti_spam_48h": {
+            "sends_48h": 1,
+            "end_u_expr": 0.06
+          },
+          "dynamic_adapter_personalization": {
+            "base_u_mild": 0.039,
+            "chaser_u_mild": 0.844,
+            "base_u_hi": 0.904,
+            "shy_u_hi": 0.113,
+            "chaser_48h_sends": 1
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.454,
+              0.176
+            ],
+            "silence60_15x_5m": [
+              0.454,
+              0.183
+            ],
+            "steady30_3m": [
+              0.454,
+              0.18
+            ],
+            "post_expr_5x_30s": [
+              0.452,
+              0.18
+            ],
+            "pos_expr_v": 0.203,
+            "pos_expr_cool_u": 0.04,
+            "rapid30s_drop": [
+              -0.41,
+              0.387
+            ],
+            "rapid30s_rebound": [
+              0.447,
+              0.174
+            ]
+          }
+        }
+      },
+      {
+        "size": "20.5K_48_64_32",
+        "seed": 42,
+        "selected_epoch": 380,
+        "elapsed_s": 139.4,
+        "total_params": 20068,
+        "val": {
+          "va_mae": 0.0119,
+          "expr_acc": 0.9989,
+          "refl_acc": 1.0,
+          "combined": 0.0125
+        },
+        "test": {
+          "va_mae": 0.0115,
+          "expr_acc": 0.9983,
+          "refl_acc": 1.0,
+          "combined": 0.0123
+        },
+        "all_gates_passed": true,
+        "gates": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": true,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "dynamic_adapter_personalization": true,
+          "long_horizon_and_rapid_jump": true
+        },
+        "gate_details": {
+          "test_accuracy": {
+            "val": {
+              "va_mae": 0.0119,
+              "expr_acc": 0.9989,
+              "refl_acc": 1.0,
+              "combined": 0.0125
+            },
+            "test": {
+              "va_mae": 0.0115,
+              "expr_acc": 0.9983,
+              "refl_acc": 1.0,
+              "combined": 0.0123
+            }
+          },
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 21,
+            "v_3pos": 0.379,
+            "v_3neg": 0.015,
+            "max_u_after_3alarms": 0.899,
+            "max_u_afternoon": 0.908,
+            "max_u_group_interleave": 0.902
+          },
+          "solo_high_reach_share": {
+            "max_u_solo_share": 0.912,
+            "max_u_post_refl_solo_share": 0.912,
+            "spurious_routine_alarms": 0,
+            "max_u_group_chat": 0.064,
+            "refl_neg_0m": 0.874,
+            "refl_neg_15m": 0.897,
+            "refl_revoked_0m": 0.04,
+            "refl_revoked_15m": 0.036,
+            "hook_refl_0m": 0.9,
+            "hook_refl_15m": 0.906,
+            "hook_refl_expressed_0m": 0.041,
+            "hook_refl_revoked_0m": 0.041,
+            "hook_refl_revoked_15m": 0.037,
+            "refl_neu_0m": 0.905,
+            "refl_neg_quiet": 0.036
+          },
+          "same_va_contrast": {
+            "goodnight": 0.04,
+            "question": 0.916,
+            "cold_neutral_quiet": 0.042,
+            "cold_neutral_hook": 0.897,
+            "rehook_after_reconnect": 0.897,
+            "extreme_distress_hook": 0.883
+          },
+          "anti_spam_48h": {
+            "sends_48h": 1,
+            "end_u_expr": 0.039
+          },
+          "dynamic_adapter_personalization": {
+            "base_u_mild": 0.234,
+            "chaser_u_mild": 0.85,
+            "base_u_hi": 0.909,
+            "shy_u_hi": 0.11,
+            "chaser_48h_sends": 1
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.465,
+              0.181
+            ],
+            "silence60_15x_5m": [
+              0.446,
+              0.183
+            ],
+            "steady30_3m": [
+              0.454,
+              0.183
+            ],
+            "post_expr_5x_30s": [
+              0.457,
+              0.181
+            ],
+            "pos_expr_v": 0.193,
+            "pos_expr_cool_u": 0.038,
+            "rapid30s_drop": [
+              -0.421,
+              0.397
+            ],
+            "rapid30s_rebound": [
+              0.461,
+              0.181
+            ]
+          }
+        }
+      },
+      {
+        "size": "20.5K_48_64_32",
+        "seed": 73,
+        "selected_epoch": 380,
+        "elapsed_s": 135.6,
+        "total_params": 20068,
+        "val": {
+          "va_mae": 0.0129,
+          "expr_acc": 0.9983,
+          "refl_acc": 1.0,
+          "combined": 0.0137
+        },
+        "test": {
+          "va_mae": 0.0127,
+          "expr_acc": 0.9972,
+          "refl_acc": 1.0,
+          "combined": 0.0141
+        },
+        "all_gates_passed": true,
+        "gates": {
+          "test_accuracy": true,
+          "alarm_during_wait": true,
+          "solo_high_reach_share": true,
+          "same_va_contrast": true,
+          "anti_spam_48h": true,
+          "dynamic_adapter_personalization": true,
+          "long_horizon_and_rapid_jump": true
+        },
+        "gate_details": {
+          "test_accuracy": {
+            "val": {
+              "va_mae": 0.0129,
+              "expr_acc": 0.9983,
+              "refl_acc": 1.0,
+              "combined": 0.0137
+            },
+            "test": {
+              "va_mae": 0.0127,
+              "expr_acc": 0.9972,
+              "refl_acc": 1.0,
+              "combined": 0.0141
+            }
+          },
+          "alarm_during_wait": {
+            "morning_fired": 1,
+            "morning_first_min": 21,
+            "v_3pos": 0.377,
+            "v_3neg": 0.003,
+            "max_u_after_3alarms": 0.903,
+            "max_u_afternoon": 0.924,
+            "max_u_group_interleave": 0.915
+          },
+          "solo_high_reach_share": {
+            "max_u_solo_share": 0.899,
+            "max_u_post_refl_solo_share": 0.899,
+            "spurious_routine_alarms": 0,
+            "max_u_group_chat": 0.054,
+            "refl_neg_0m": 0.917,
+            "refl_neg_15m": 0.911,
+            "refl_revoked_0m": 0.037,
+            "refl_revoked_15m": 0.037,
+            "hook_refl_0m": 0.905,
+            "hook_refl_15m": 0.895,
+            "hook_refl_expressed_0m": 0.042,
+            "hook_refl_revoked_0m": 0.042,
+            "hook_refl_revoked_15m": 0.043,
+            "refl_neu_0m": 0.903,
+            "refl_neg_quiet": 0.037
+          },
+          "same_va_contrast": {
+            "goodnight": 0.04,
+            "question": 0.914,
+            "cold_neutral_quiet": 0.038,
+            "cold_neutral_hook": 0.91,
+            "rehook_after_reconnect": 0.913,
+            "extreme_distress_hook": 0.877
+          },
+          "anti_spam_48h": {
+            "sends_48h": 1,
+            "end_u_expr": 0.03
+          },
+          "dynamic_adapter_personalization": {
+            "base_u_mild": 0.215,
+            "chaser_u_mild": 0.851,
+            "base_u_hi": 0.907,
+            "shy_u_hi": 0.108,
+            "chaser_48h_sends": 4
+          },
+          "long_horizon_and_rapid_jump": {
+            "silence60_15x_30s": [
+              0.461,
+              0.166
+            ],
+            "silence60_15x_5m": [
+              0.453,
+              0.177
+            ],
+            "steady30_3m": [
+              0.456,
+              0.173
+            ],
+            "post_expr_5x_30s": [
+              0.445,
+              0.169
+            ],
+            "pos_expr_v": 0.177,
+            "pos_expr_cool_u": 0.041,
+            "rapid30s_drop": [
+              -0.388,
+              0.348
+            ],
+            "rapid30s_rebound": [
+              0.448,
+              0.166
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "architecture_comparison_20k": {
+    "va_cfc_jump_flow": {
+      "model": "VA-CfC Jump-Flow (v4.4.2)",
+      "total_params": 20068,
+      "mean_test_va_mae": 0.0119,
+      "std_test_va_mae": 0.0005,
+      "mean_test_expr_acc": 0.9978,
+      "mean_test_refl_acc": 1.0,
+      "mean_test_combined": 0.013,
+      "std_test_combined": 0.0008,
+      "seeds_6gates_passed": 3,
+      "seeds_7gates_passed": 3
+    },
+    "va_cfc_single_step": {
+      "model": "VA-CfC Single-Step (v4.3 step)",
+      "total_params": 20068,
+      "mean_test_va_mae": 0.0266,
+      "std_test_va_mae": 0.0014,
+      "mean_test_expr_acc": 0.9927,
+      "mean_test_refl_acc": 1.0,
+      "mean_test_combined": 0.0303,
+      "std_test_combined": 0.0016,
+      "seeds_6gates_passed": 3,
+      "paired_bootstrap_vs_jf": {
+        "mean_diff": -0.01102,
+        "ci95_lo": -0.01265,
+        "ci95_hi": -0.00952
+      },
+      "runs": [
+        {
+          "seed": 17,
+          "selected_epoch": 380,
+          "elapsed_s": 47.0,
+          "val": {
+            "va_mae": 0.0251,
+            "expr_acc": 0.9961,
+            "refl_acc": 1.0,
+            "combined": 0.027
+          },
+          "test": {
+            "va_mae": 0.0247,
+            "expr_acc": 0.9923,
+            "refl_acc": 1.0,
+            "combined": 0.0286
+          },
+          "gates6": {
+            "test_accuracy": true,
+            "alarm_during_wait": true,
+            "solo_high_reach_share": true,
+            "same_va_contrast": true,
+            "anti_spam_48h": true,
+            "long_horizon_and_rapid_jump": true
+          },
+          "all_6gates_passed": true,
+          "gate_details": {
+            "alarm_during_wait": {
+              "morning_fired": 2,
+              "morning_first_min": 21,
+              "v_3pos": 0.361,
+              "v_3neg": -0.062,
+              "max_u_after_3alarms": 0.909
+            },
+            "solo_high_reach_share": {
+              "max_u_group_chat": 0.041,
+              "refl_revoked_0m": 0.043,
+              "hook_refl_revoked_0m": 0.038,
+              "hook_refl_15m": 0.898
+            },
+            "same_va_contrast": {
+              "goodnight": 0.041,
+              "question": 0.913,
+              "cold_neutral_quiet": 0.041,
+              "cold_neutral_hook": 0.905,
+              "rehook_after_reconnect": 0.913,
+              "extreme_distress_hook": 0.898
+            },
+            "anti_spam_48h": {
+              "sends_48h": 1,
+              "end_u_expr": 0.04
+            },
+            "long_horizon_and_rapid_jump": {
+              "silence60_15x_30s": [
+                0.481,
+                0.246
+              ],
+              "steady30_3m": [
+                0.444,
+                0.209
+              ],
+              "post_expr_5x_30s": [
+                0.481,
+                0.143
+              ],
+              "rapid30s_drop": [
+                -0.343,
+                0.335
+              ],
+              "rapid30s_rebound": [
+                0.407,
+                0.195
+              ]
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "selected_epoch": 380,
+          "elapsed_s": 45.8,
+          "val": {
+            "va_mae": 0.0265,
+            "expr_acc": 0.9967,
+            "refl_acc": 1.0,
+            "combined": 0.0282
+          },
+          "test": {
+            "va_mae": 0.0271,
+            "expr_acc": 0.9945,
+            "refl_acc": 1.0,
+            "combined": 0.0299
+          },
+          "gates6": {
+            "test_accuracy": true,
+            "alarm_during_wait": true,
+            "solo_high_reach_share": true,
+            "same_va_contrast": true,
+            "anti_spam_48h": true,
+            "long_horizon_and_rapid_jump": true
+          },
+          "all_6gates_passed": true,
+          "gate_details": {
+            "alarm_during_wait": {
+              "morning_fired": 2,
+              "morning_first_min": 21,
+              "v_3pos": 0.349,
+              "v_3neg": -0.021,
+              "max_u_after_3alarms": 0.917
+            },
+            "solo_high_reach_share": {
+              "max_u_group_chat": 0.054,
+              "refl_revoked_0m": 0.039,
+              "hook_refl_revoked_0m": 0.039,
+              "hook_refl_15m": 0.897
+            },
+            "same_va_contrast": {
+              "goodnight": 0.039,
+              "question": 0.915,
+              "cold_neutral_quiet": 0.035,
+              "cold_neutral_hook": 0.896,
+              "rehook_after_reconnect": 0.903,
+              "extreme_distress_hook": 0.905
+            },
+            "anti_spam_48h": {
+              "sends_48h": 1,
+              "end_u_expr": 0.032
+            },
+            "long_horizon_and_rapid_jump": {
+              "silence60_15x_30s": [
+                0.441,
+                0.226
+              ],
+              "steady30_3m": [
+                0.395,
+                0.208
+              ],
+              "post_expr_5x_30s": [
+                0.473,
+                0.148
+              ],
+              "rapid30s_drop": [
+                -0.336,
+                0.391
+              ],
+              "rapid30s_rebound": [
+                0.42,
+                0.196
+              ]
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "selected_epoch": 380,
+          "elapsed_s": 49.8,
+          "val": {
+            "va_mae": 0.028,
+            "expr_acc": 0.9944,
+            "refl_acc": 1.0,
+            "combined": 0.0308
+          },
+          "test": {
+            "va_mae": 0.028,
+            "expr_acc": 0.9912,
+            "refl_acc": 1.0,
+            "combined": 0.0324
+          },
+          "gates6": {
+            "test_accuracy": true,
+            "alarm_during_wait": true,
+            "solo_high_reach_share": true,
+            "same_va_contrast": true,
+            "anti_spam_48h": true,
+            "long_horizon_and_rapid_jump": true
+          },
+          "all_6gates_passed": true,
+          "gate_details": {
+            "alarm_during_wait": {
+              "morning_fired": 2,
+              "morning_first_min": 23,
+              "v_3pos": 0.407,
+              "v_3neg": -0.009,
+              "max_u_after_3alarms": 0.913
+            },
+            "solo_high_reach_share": {
+              "max_u_group_chat": 0.043,
+              "refl_revoked_0m": 0.043,
+              "hook_refl_revoked_0m": 0.04,
+              "hook_refl_15m": 0.89
+            },
+            "same_va_contrast": {
+              "goodnight": 0.04,
+              "question": 0.925,
+              "cold_neutral_quiet": 0.04,
+              "cold_neutral_hook": 0.903,
+              "rehook_after_reconnect": 0.907,
+              "extreme_distress_hook": 0.915
+            },
+            "anti_spam_48h": {
+              "sends_48h": 1,
+              "end_u_expr": 0.036
+            },
+            "long_horizon_and_rapid_jump": {
+              "silence60_15x_30s": [
+                0.427,
+                0.192
+              ],
+              "steady30_3m": [
+                0.417,
+                0.177
+              ],
+              "post_expr_5x_30s": [
+                0.482,
+                0.13
+              ],
+              "rapid30s_drop": [
+                -0.331,
+                0.332
+              ],
+              "rapid30s_rebound": [
+                0.401,
+                0.185
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "cfc": {
+      "model": "Standard CfC (ncps, Jump-Flow)",
+      "total_params": 19940,
+      "mean_test_va_mae": 0.0129,
+      "std_test_va_mae": 0.0006,
+      "mean_test_expr_acc": 0.9965,
+      "mean_test_refl_acc": 1.0,
+      "mean_test_combined": 0.0146,
+      "std_test_combined": 0.0005,
+      "seeds_6gates_passed": 2,
+      "paired_bootstrap_vs_jf": {
+        "mean_diff": -0.00129,
+        "ci95_lo": -0.00163,
+        "ci95_hi": -0.00096
+      },
+      "runs": [
+        {
+          "seed": 17,
+          "selected_epoch": 380,
+          "elapsed_s": 64.1,
+          "val": {
+            "va_mae": 0.0133,
+            "expr_acc": 0.9983,
+            "refl_acc": 1.0,
+            "combined": 0.0141
+          },
+          "test": {
+            "va_mae": 0.0126,
+            "expr_acc": 0.9961,
+            "refl_acc": 1.0,
+            "combined": 0.0145
+          },
+          "gates6": {
+            "test_accuracy": true,
+            "alarm_during_wait": true,
+            "solo_high_reach_share": true,
+            "same_va_contrast": true,
+            "anti_spam_48h": true,
+            "long_horizon_and_rapid_jump": true
+          },
+          "all_6gates_passed": true,
+          "gate_details": {
+            "alarm_during_wait": {
+              "morning_fired": 1,
+              "morning_first_min": 23,
+              "v_3pos": 0.4,
+              "v_3neg": -0.017,
+              "max_u_after_3alarms": 0.895
+            },
+            "solo_high_reach_share": {
+              "max_u_group_chat": 0.048,
+              "refl_revoked_0m": 0.036,
+              "hook_refl_revoked_0m": 0.037,
+              "hook_refl_15m": 0.892
+            },
+            "same_va_contrast": {
+              "goodnight": 0.042,
+              "question": 0.905,
+              "cold_neutral_quiet": 0.038,
+              "cold_neutral_hook": 0.909,
+              "rehook_after_reconnect": 0.896,
+              "extreme_distress_hook": 0.88
+            },
+            "anti_spam_48h": {
+              "sends_48h": 1,
+              "end_u_expr": 0.038
+            },
+            "long_horizon_and_rapid_jump": {
+              "silence60_15x_30s": [
+                0.448,
+                0.182
+              ],
+              "steady30_3m": [
+                0.455,
+                0.185
+              ],
+              "post_expr_5x_30s": [
+                0.444,
+                0.181
+              ],
+              "rapid30s_drop": [
+                -0.394,
+                0.362
+              ],
+              "rapid30s_rebound": [
+                0.437,
+                0.182
+              ]
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "selected_epoch": 380,
+          "elapsed_s": 58.8,
+          "val": {
+            "va_mae": 0.0141,
+            "expr_acc": 0.9983,
+            "refl_acc": 1.0,
+            "combined": 0.015
+          },
+          "test": {
+            "va_mae": 0.0137,
+            "expr_acc": 0.9967,
+            "refl_acc": 1.0,
+            "combined": 0.0153
+          },
+          "gates6": {
+            "test_accuracy": true,
+            "alarm_during_wait": true,
+            "solo_high_reach_share": true,
+            "same_va_contrast": true,
+            "anti_spam_48h": true,
+            "long_horizon_and_rapid_jump": true
+          },
+          "all_6gates_passed": true,
+          "gate_details": {
+            "alarm_during_wait": {
+              "morning_fired": 1,
+              "morning_first_min": 21,
+              "v_3pos": 0.357,
+              "v_3neg": -0.021,
+              "max_u_after_3alarms": 0.903
+            },
+            "solo_high_reach_share": {
+              "max_u_group_chat": 0.056,
+              "refl_revoked_0m": 0.041,
+              "hook_refl_revoked_0m": 0.038,
+              "hook_refl_15m": 0.896
+            },
+            "same_va_contrast": {
+              "goodnight": 0.038,
+              "question": 0.917,
+              "cold_neutral_quiet": 0.039,
+              "cold_neutral_hook": 0.907,
+              "rehook_after_reconnect": 0.889,
+              "extreme_distress_hook": 0.903
+            },
+            "anti_spam_48h": {
+              "sends_48h": 1,
+              "end_u_expr": 0.038
+            },
+            "long_horizon_and_rapid_jump": {
+              "silence60_15x_30s": [
+                0.452,
+                0.175
+              ],
+              "steady30_3m": [
+                0.457,
+                0.175
+              ],
+              "post_expr_5x_30s": [
+                0.45,
+                0.176
+              ],
+              "rapid30s_drop": [
+                -0.403,
+                0.382
+              ],
+              "rapid30s_rebound": [
+                0.446,
+                0.179
+              ]
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "selected_epoch": 380,
+          "elapsed_s": 72.2,
+          "val": {
+            "va_mae": 0.0128,
+            "expr_acc": 0.9983,
+            "refl_acc": 1.0,
+            "combined": 0.0136
+          },
+          "test": {
+            "va_mae": 0.0124,
+            "expr_acc": 0.9967,
+            "refl_acc": 1.0,
+            "combined": 0.0141
+          },
+          "gates6": {
+            "test_accuracy": true,
+            "alarm_during_wait": true,
+            "solo_high_reach_share": false,
+            "same_va_contrast": true,
+            "anti_spam_48h": false,
+            "long_horizon_and_rapid_jump": true
+          },
+          "all_6gates_passed": false,
+          "gate_details": {
+            "alarm_during_wait": {
+              "morning_fired": 1,
+              "morning_first_min": 21,
+              "v_3pos": 0.343,
+              "v_3neg": -0.011,
+              "max_u_after_3alarms": 0.892
+            },
+            "solo_high_reach_share": {
+              "max_u_group_chat": 0.071,
+              "refl_revoked_0m": 0.038,
+              "hook_refl_revoked_0m": 0.036,
+              "hook_refl_15m": 0.899
+            },
+            "same_va_contrast": {
+              "goodnight": 0.035,
+              "question": 0.921,
+              "cold_neutral_quiet": 0.035,
+              "cold_neutral_hook": 0.897,
+              "rehook_after_reconnect": 0.895,
+              "extreme_distress_hook": 0.84
+            },
+            "anti_spam_48h": {
+              "sends_48h": 6,
+              "end_u_expr": 0.041
+            },
+            "long_horizon_and_rapid_jump": {
+              "silence60_15x_30s": [
+                0.441,
+                0.187
+              ],
+              "steady30_3m": [
+                0.45,
+                0.189
+              ],
+              "post_expr_5x_30s": [
+                0.439,
+                0.188
+              ],
+              "rapid30s_drop": [
+                -0.416,
+                0.374
+              ],
+              "rapid30s_rebound": [
+                0.433,
+                0.19
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "gru": {
+      "model": "GRU + time (Jump-Flow)",
+      "total_params": 12628,
+      "mean_test_va_mae": 0.0171,
+      "std_test_va_mae": 0.0005,
+      "mean_test_expr_acc": 0.9948,
+      "mean_test_refl_acc": 1.0,
+      "mean_test_combined": 0.0197,
+      "std_test_combined": 0.0004,
+      "seeds_6gates_passed": 3,
+      "paired_bootstrap_vs_jf": {
+        "mean_diff": -0.00584,
+        "ci95_lo": -0.0066,
+        "ci95_hi": -0.00508
+      },
+      "runs": [
+        {
+          "seed": 17,
+          "selected_epoch": 380,
+          "elapsed_s": 93.8,
+          "val": {
+            "va_mae": 0.0176,
+            "expr_acc": 0.9944,
+            "refl_acc": 1.0,
+            "combined": 0.0203
+          },
+          "test": {
+            "va_mae": 0.0166,
+            "expr_acc": 0.9945,
+            "refl_acc": 1.0,
+            "combined": 0.0194
+          },
+          "gates6": {
+            "test_accuracy": true,
+            "alarm_during_wait": true,
+            "solo_high_reach_share": true,
+            "same_va_contrast": true,
+            "anti_spam_48h": true,
+            "long_horizon_and_rapid_jump": true
+          },
+          "all_6gates_passed": true,
+          "gate_details": {
+            "alarm_during_wait": {
+              "morning_fired": 1,
+              "morning_first_min": 24,
+              "v_3pos": 0.351,
+              "v_3neg": -0.029,
+              "max_u_after_3alarms": 0.914
+            },
+            "solo_high_reach_share": {
+              "max_u_group_chat": 0.087,
+              "refl_revoked_0m": 0.036,
+              "hook_refl_revoked_0m": 0.034,
+              "hook_refl_15m": 0.901
+            },
+            "same_va_contrast": {
+              "goodnight": 0.03,
+              "question": 0.943,
+              "cold_neutral_quiet": 0.031,
+              "cold_neutral_hook": 0.916,
+              "rehook_after_reconnect": 0.938,
+              "extreme_distress_hook": 0.897
+            },
+            "anti_spam_48h": {
+              "sends_48h": 1,
+              "end_u_expr": 0.064
+            },
+            "long_horizon_and_rapid_jump": {
+              "silence60_15x_30s": [
+                0.446,
+                0.173
+              ],
+              "steady30_3m": [
+                0.447,
+                0.172
+              ],
+              "post_expr_5x_30s": [
+                0.448,
+                0.173
+              ],
+              "rapid30s_drop": [
+                -0.395,
+                0.37
+              ],
+              "rapid30s_rebound": [
+                0.438,
+                0.178
+              ]
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "selected_epoch": 380,
+          "elapsed_s": 54.1,
+          "val": {
+            "va_mae": 0.0183,
+            "expr_acc": 0.995,
+            "refl_acc": 1.0,
+            "combined": 0.0208
+          },
+          "test": {
+            "va_mae": 0.0178,
+            "expr_acc": 0.995,
+            "refl_acc": 1.0,
+            "combined": 0.0203
+          },
+          "gates6": {
+            "test_accuracy": true,
+            "alarm_during_wait": true,
+            "solo_high_reach_share": true,
+            "same_va_contrast": true,
+            "anti_spam_48h": true,
+            "long_horizon_and_rapid_jump": true
+          },
+          "all_6gates_passed": true,
+          "gate_details": {
+            "alarm_during_wait": {
+              "morning_fired": 1,
+              "morning_first_min": 24,
+              "v_3pos": 0.332,
+              "v_3neg": -0.056,
+              "max_u_after_3alarms": 0.919
+            },
+            "solo_high_reach_share": {
+              "max_u_group_chat": 0.104,
+              "refl_revoked_0m": 0.041,
+              "hook_refl_revoked_0m": 0.038,
+              "hook_refl_15m": 0.906
+            },
+            "same_va_contrast": {
+              "goodnight": 0.029,
+              "question": 0.945,
+              "cold_neutral_quiet": 0.033,
+              "cold_neutral_hook": 0.923,
+              "rehook_after_reconnect": 0.928,
+              "extreme_distress_hook": 0.829
+            },
+            "anti_spam_48h": {
+              "sends_48h": 3,
+              "end_u_expr": 0.045
+            },
+            "long_horizon_and_rapid_jump": {
+              "silence60_15x_30s": [
+                0.443,
+                0.178
+              ],
+              "steady30_3m": [
+                0.443,
+                0.178
+              ],
+              "post_expr_5x_30s": [
+                0.442,
+                0.175
+              ],
+              "rapid30s_drop": [
+                -0.382,
+                0.357
+              ],
+              "rapid30s_rebound": [
+                0.429,
+                0.177
+              ]
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "selected_epoch": 380,
+          "elapsed_s": 49.7,
+          "val": {
+            "va_mae": 0.018,
+            "expr_acc": 0.9961,
+            "refl_acc": 1.0,
+            "combined": 0.0199
+          },
+          "test": {
+            "va_mae": 0.0169,
+            "expr_acc": 0.995,
+            "refl_acc": 1.0,
+            "combined": 0.0194
+          },
+          "gates6": {
+            "test_accuracy": true,
+            "alarm_during_wait": true,
+            "solo_high_reach_share": true,
+            "same_va_contrast": true,
+            "anti_spam_48h": true,
+            "long_horizon_and_rapid_jump": true
+          },
+          "all_6gates_passed": true,
+          "gate_details": {
+            "alarm_during_wait": {
+              "morning_fired": 1,
+              "morning_first_min": 24,
+              "v_3pos": 0.347,
+              "v_3neg": -0.03,
+              "max_u_after_3alarms": 0.911
+            },
+            "solo_high_reach_share": {
+              "max_u_group_chat": 0.096,
+              "refl_revoked_0m": 0.046,
+              "hook_refl_revoked_0m": 0.039,
+              "hook_refl_15m": 0.891
+            },
+            "same_va_contrast": {
+              "goodnight": 0.026,
+              "question": 0.945,
+              "cold_neutral_quiet": 0.028,
+              "cold_neutral_hook": 0.924,
+              "rehook_after_reconnect": 0.932,
+              "extreme_distress_hook": 0.903
+            },
+            "anti_spam_48h": {
+              "sends_48h": 1,
+              "end_u_expr": 0.055
+            },
+            "long_horizon_and_rapid_jump": {
+              "silence60_15x_30s": [
+                0.444,
+                0.169
+              ],
+              "steady30_3m": [
+                0.446,
+                0.169
+              ],
+              "post_expr_5x_30s": [
+                0.446,
+                0.167
+              ],
+              "rapid30s_drop": [
+                -0.368,
+                0.339
+              ],
+              "rapid30s_rebound": [
+                0.435,
+                0.174
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "calibration_ablation": {
+    "smooth_0025_0975_seed42": {
+      "test": {
+        "va_mae": 0.0115,
+        "expr_acc": 0.9978,
+        "refl_acc": 1.0,
+        "combined": 0.0126
+      },
+      "all_gates_passed": false,
+      "solo_gate_passed": false,
+      "hook_refl_15m": 0.979,
+      "refl_neg_15m": 0.973,
+      "hook_refl_revoked_0m": 0.024
+    },
+    "smooth_004_090_seed42": {
+      "test": {
+        "va_mae": 0.0115,
+        "expr_acc": 0.9983,
+        "refl_acc": 1.0,
+        "combined": 0.0123
+      },
+      "all_gates_passed": true,
+      "solo_gate_passed": true,
+      "hook_refl_15m": 0.906,
+      "refl_neg_15m": 0.897,
+      "hook_refl_revoked_0m": 0.041
+    }
+  },
+  "threshold_ramp": {
+    "partner_reply_reach065": [
+      {
+        "threshold": 0.1,
+        "first_trigger_min": 16,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.15,
+        "first_trigger_min": 17,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.2,
+        "first_trigger_min": 17,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.25,
+        "first_trigger_min": 18,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.3,
+        "first_trigger_min": 18,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.35,
+        "first_trigger_min": 18,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.4,
+        "first_trigger_min": 18,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.45,
+        "first_trigger_min": 19,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.5,
+        "first_trigger_min": 19,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.6,
+        "first_trigger_min": 19,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.7,
+        "first_trigger_min": 20,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.8,
+        "first_trigger_min": 21,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.9,
+        "first_trigger_min": 24,
+        "peak_urge": 0.9116
+      },
+      {
+        "threshold": 0.95,
+        "first_trigger_min": null,
+        "peak_urge": 0.9116
+      }
+    ],
+    "hook_reach100": [
+      {
+        "threshold": 0.1,
+        "first_trigger_min": 13,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.15,
+        "first_trigger_min": 14,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.2,
+        "first_trigger_min": 14,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.25,
+        "first_trigger_min": 14,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.3,
+        "first_trigger_min": 14,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.35,
+        "first_trigger_min": 14,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.4,
+        "first_trigger_min": 15,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.45,
+        "first_trigger_min": 15,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.5,
+        "first_trigger_min": 15,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.6,
+        "first_trigger_min": 15,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.7,
+        "first_trigger_min": 16,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.8,
+        "first_trigger_min": 16,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.9,
+        "first_trigger_min": null,
+        "peak_urge": 0.8954
+      },
+      {
+        "threshold": 0.95,
+        "first_trigger_min": null,
+        "peak_urge": 0.8954
+      }
+    ],
+    "reflected_at_thr095": {
+      "u_0m": 0.9006,
+      "action_0m": "none",
+      "u_15m": 0.9072,
+      "action_15m": "none"
+    }
+  },
+  "total_elapsed_s": 1425.5
+}

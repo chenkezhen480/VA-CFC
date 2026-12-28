@@ -6,7 +6,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{Kezhen Chen}
-\rhead{Preprint v2}
+\rhead{Preprint v3}
 \cfoot{\thepage}
 \setlength{\headheight}{14pt}
 \setlength{\parskip}{4pt}
@@ -18,19 +18,19 @@
 
 \maketitle
 \begin{abstract}
-When should a conversational agent follow up on an unanswered message, initiate quiet internal reflection, or share a remembered thought? We study this continuous-time scheduling problem using VA-CfC, a recurrent model that uses elapsed time to predict valence, arousal and two action urges. First, on the v1 benchmark of 226 synthetic trajectories (12 scenario families, 118 test probes), we compare VA-CfC with standard CfC, a time-aware GRU, a fixed scheduler and exponentially decaying features. On that regular split, all three recurrent models reach F1 = 1.00 on follow-up and recall before guards, with standard CfC achieving the lowest affect MAE (0.0206); under leave-one-scenario-out (LOSO) exclusion, the GRU achieves the lowest affect error (0.1327) and simple rules match or exceed recurrent models on guarded F1 (0.455 follow-up, 0.800 recall). Second, in v2 we introduce VA-CfC v4, a 12-dimensional pure-factual formulation that unifies follow-up and sharing into a single expression urge and adds a native zero-clue reflection urge, evaluated on an expanded 18-scenario corpus (382 trajectories, 201 test probes). On the v4 regular split across three seeds, VA-CfC achieves lower affect MAE (0.0264 $\pm$ 0.0015) and higher zero-clue reflection recall (0.993) than matched standard CfC (0.0363, 0.979) and GRU+time (0.0428, 0.951), with 0.000 post-reflection cooldown false-positive rate and 4/4 monotonic decay checks, while outperforming a transitional logistic readout (0.0599 MAE, 0.030 cooldown FPR) and a zero-state ablation (0.1891 MAE, 0.121 cooldown FPR). Under LOSO exclusion of the six new reflection families, errors still rise on omitted low-energy (0.1408 MAE, 0.769 reflection F1) and interrupt-suppression (0.143 reflection FPR) templates. All experiments use synthetic replays and provide no evidence of effectiveness in live human conversations.
+When should a conversational agent follow up on an unanswered message, initiate quiet internal reflection, or share a remembered thought? We study this continuous-time scheduling problem with VA-CfC, a recurrent model mapping elapsed time and factual event streams to valence, arousal and two action urges across three auditable corpus revisions. In v1 (226 synthetic trajectories, 12 families, 118 test probes), VA-CfC, standard CfC and GRU+time all reach F1 = 1.00 on the regular split (standard CfC lowest affect MAE, 0.0206), whereas under leave-one-scenario-out (LOSO) exclusion GRU achieves lower error (0.1327) and simple rules match or exceed recurrent models on guarded F1 (0.455 follow-up, 0.800 recall). In v2 (VA-CfC v4, 18 families, 382 trajectories, 201 test probes), unifying outward outreach and adding native zero-clue reflection yields lower affect MAE for VA-CfC (0.0264 $\pm$ 0.0015) and higher zero-clue recall (0.993) than matched standard CfC (0.0363, 0.979), GRU+time (0.0428, 0.951), a transitional logistic readout (0.0599) and zero-state ablation (0.1891), though LOSO still degrades on omitted low-energy (0.1408 MAE) and interrupt templates. In v3, we diagnose sub-minute attenuation and long-horizon drift in single-step minute-scale updating (v4.3.0) and introduce Jump-Flow VA-CfC (v4.4.2), which decouples continuous-time inter-event flow (true $\Delta t$) from unit-step liquid event jumps ($\Delta=1.0$) with a 276-parameter local adapter (\texttt{cfc-adapter-v3}). On a 9-family corpus (1,700 trajectories, 9,960 probes; 21.6\% of training probes anchored to CPED/DailyDialog turns and dyadic timing skeletons, 78.4\% synthesized from explicit dynamics priors), 20.5K Jump-Flow VA-CfC is the only tested capacity passing all 7/7 in-distribution regression gates across 3/3 seeds (0.0119 $\pm$ 0.0005 test VA MAE), outperforming validation-tuned matched-parameter single-step VA-CfC (0.0261), Jump-Flow standard CfC (0.0129, 2/3 six-gate passes), parameter-matched 19.7K GRU+time (0.0154, 1/3 six-gate passes), an explicit EMA baseline (0.0455 overall, 0.0192 on EMA-like families 7--9) and zero-state ablation (0.1942). Four-fold LOSO on v4.4.2 shows that continuous long-horizon dynamics transfer (0.0147--0.0262 MAE, 7/7 gates), whereas reflection permission-revocation gating does not emerge zero-shot (0.7000 accuracy, 0.483--0.869 leaked urge). A disentangled anonymized 81-event diagnostic trace separates data-correction gains from Jump-Flow's sub-minute crisis responsiveness. All benchmark labels remain synthetic or dynamics-prior reconstructions without controlled human evaluation.
 \end{abstract}
 \textbf{Keywords}\quad proactive agents, continuous-time networks, affective state, autonomous reflection, event replay
 
 \section{Introduction}
 A conversational agent that initiates a follow-up faces a timing problem. An immediate response may be premature, a later response may be unwelcome, and a saved clue may become relevant again. A scheduler can use elapsed time, event history and explicit constraints such as clue validity. The challenge is to distinguish these sources of information and measure what a recurrent state contributes.
 
-We study a model that represents conversational context through a 24-dimensional hidden state. The model exposes two affect coordinates and two action scores. These coordinates are computational targets defined by the replay corpus. They should not be interpreted as measurements of a person's emotions.
+We study a model that represents conversational context through a continuous-time hidden state (24-dimensional in v1--v2; scaled to 32 and 48 dimensions in v3). The model exposes two affect coordinates and two action scores. These coordinates are computational targets defined by the replay corpus. They should not be interpreted as measurements of a person's emotions.
 
-Our questions are whether the state can reproduce the corpus targets, whether a modified time update improves on standard recurrent alternatives, and whether the result survives changes in scenario structure. The main contribution is an auditable comparison of implementations and evaluation protocols across two corpus revisions: the original 12-scenario follow-up/recall benchmark (v1) and an expanded 18-scenario formulation (VA-CfC v4, introduced in Preprint v2) that unifies external outreach into an expression urge and adds native zero-clue autonomous reflection. We also examine the distinction between scores at isolated probes and behavior when actions feed back into the event stream.
+Our questions are whether the state can reproduce the corpus targets, whether a modified time update improves on standard recurrent alternatives, and whether the result survives changes in scenario structure and live turn-spacing regimes. The main contribution is an auditable comparison of implementations and evaluation protocols across three corpus revisions: the original 12-scenario follow-up/recall benchmark (v1), an expanded 18-scenario formulation (VA-CfC v4, introduced in Preprint v2) that unifies external outreach into an expression urge and adds native zero-clue autonomous reflection, and a Jump-Flow continuous-time formulation (VA-CfC v4.3--v4.4.2, introduced in Preprint v3) motivated by real sub-minute chat attenuation, long-horizon hidden-state drift, reflection permission-revocation leakage, and threshold-ceiling calibration. We also examine the distinction between scores at isolated probes and behavior when actions feed back into the event stream.
 
 \subsection{Scope}
-The evaluation uses synthetic events and fixed replay targets. It excludes live conversations, language-model appraisal and online personalization.
+The v1 and v2 evaluations use synthetic events and fixed replay targets, excluding live conversations, language-model appraisal and online personalization. Preprint v3 adds corpus-calibrated pulse distributions from public multi-turn dialogues, a local nightly adapter benchmark on replay anchors, and one anonymized single-case deployment diagnostic (aggregate statistics only, no raw text), while still excluding controlled human evaluation of conversational quality.
 \section{Related work}
 Recurrent neural networks summarize sequential inputs in a hidden representation. The gated recurrent unit introduced by Cho et al. provides a discrete recurrent comparison \cite{cho}. In this study the GRU receives elapsed time as an additional input, which gives it access to the same timing information.
 
@@ -107,6 +107,14 @@ python -m v4.dataset
 python -m v4.train --epochs 260
 python -m v4.evaluate --generalization
 python -m unittest discover -s v4/tests -v
+
+# v4.3 single-step & v4.4.2 Jump-Flow study (9 families, 1,700 trajectories)
+python -m v4_3.train --ablation
+python -m v4_4.train --winner-only --epochs 380
+python -m v4_4.paper_benchmarks --epochs 380
+python -m v4_4.paper_supplements --epochs 380
+python -m v4_4.paper_tuning --epochs 380
+python -m unittest v4_4.test_v44 -v
 \end{verbatim}
 \section{Results}
 \subsection{Regular split}
@@ -258,22 +266,192 @@ Omitted family & VA MAE & Expr F1 & Refl F1 & 0-Clue Rec & Cool FPR\\
 
 Unseen calm reflection (\texttt{arc13}), hook--reflection coexistence (\texttt{arc16}) and delayed expression (\texttt{arc18}) transfer cleanly with 0.000 cooldown FPR across all folds. However, omitting low-energy silent reflection (\texttt{arc15}) raises VA MAE to 0.1408 and drops zero-clue recall to 0.625 (5/8), omitting \texttt{arc14} reduces expression recall to 0.600 (3/5), and omitting \texttt{arc17} yields one false-positive reflection under partner interruption (1/7). As in v1, strong regular-split scores do not guarantee uniform transfer across structurally distinct quiet-recovery patterns.
 
+\section{VA-CfC v4.3--v4.4: Failure Analysis and Jump-Flow Dynamics}
+Preprint v3 preserves all v1 (Sections~1--5) and v2 (Section~6) data, weights and tables unchanged, and documents the architectural evolution from single-step unified expression (\texttt{v4.3.0}) to Jump-Flow continuous-time dynamics (\texttt{v4.4.2}).
+
+\subsection{From v4.0 to v4.3: Pure 4-output unified expression and corpus grounding}
+Between v4.0 and v4.3, we removed the external waiting flag (\texttt{waiting\_reply}) and intermediate reply-expectation head (\texttt{expect\_head}, used in v4.2) so that partner expectation, routine solo/group isolation, and reflection thoughts are driven directly through the recurrent state. In the 12-dimensional factual vector $x\in\mathbb{R}^{12}$, coordinate $x_2$ becomes a continuous \texttt{reach\_impulse} $\in\{0.00, 0.30, 0.65, 1.00\}$ supplied by the inline observer (forced to $0$ on group chats and routine alarms), while $x_6$ marks solo or group events (\texttt{is\_solo\_or\_group}). The urge readout takes $[h';\hat v;\hat a;x_{7:10}]\in\mathbb{R}^{H+5}$, where $H$ is the hidden dimension.
+
+To reduce reliance on hand-authored turn rhythms, \texttt{v4.3} ingests two open-licensed multi-turn dialogue datasets under strict source-split isolation: CPED~\cite{chen2022} (900 train / 200 val / 250 test dialogues) and DailyDialog~\cite{li2017} (400 train / 100 val / 100 test dialogues), totaling 1,950 dialogues, paired with 14 dyadic 1-on-1 timing skeletons (591 train / 148 val / 171 test real chat sessions). A stratified subset of 231 dialogues (615 turns: 154 train / 39 val / 38 test) is scored offline with the production observer prompt to estimate train-only emotion--dialogue-act priors. On this 6-family single-step corpus, a 3-capacity $\times$ 3-seed sweep (\texttt{5.4K} / \texttt{13.2K} / \texttt{20.5K}) selects \texttt{13.2K} ($H=32$, seed 73) with 0.0227 test VA MAE, 0.9943 expression accuracy, 1.0000 reflection accuracy, and 6/6 behavioral gates (\texttt{v4.3.0}).
+
+\subsection{Deployment failure analysis of single-step v4.3.0}
+Despite strong offline metrics, single-step \texttt{v4.3.0} exhibited three distinct failure modes when audited against live sub-minute chat spacing and long evening conversations:
+\begin{enumerate}
+\item \textbf{Sub-minute update attenuation.} To support 1--3 minute interleaved alarms, \texttt{v4.3.0} lowered the event minimum step from $\Delta_{\min}=0.25$\,h (15\,min in v4.0--v4.2) to $\Delta_{\min}=1/60$\,h (1\,min). In a single-step CfC cell, $h' = e^{-r\Delta}h + (1-e^{-r\Delta})\tilde f$. With learned decay rates $r\approx 1.2\,\mathrm{h}^{-1}$ optimized for multi-hour silence, a 1-minute step shrinks the event injection weight $1-e^{-r\Delta}$ to roughly $2$--$4\%$, flattening rapid 20--90\,s conversational turns.
+\item \textbf{Long-horizon hidden-state drift.} Training trajectories in \texttt{v4.3.0} had a median of 4 real events (max 10). Under 30--80 turn evening sessions, $\|h\|$ drifted from $\approx 1.3$ into an out-of-distribution cooldown regime ($\|h\|\approx 2.0$--$2.4$) biased toward negative valence and low arousal.
+\item \textbf{Calibration skew and expression sink.} In the train-only observer calibration split (411 turns), negative valence turns outnumbered positive turns by 2.7:1 (227 negative, 85 positive, 99 neutral). Furthermore, \texttt{expression\_sent} events were almost never followed by partner replies during training, turning proactive outreach into an absorbing negative sink.
+\end{enumerate}
+
+\subsection{Jump-Flow dynamics and v4.4 contract regressions (VA-CfC v4.4.2)}
+To preserve full liquid responsiveness on sub-minute turns without sacrificing exact continuous-time evolution over multi-minute alarms and multi-hour silences, VA-CfC v4.4 replaces the single event transition with a two-step \emph{Jump-Flow} decomposition. Given a real event arriving at time $t_k$ after previous event time $t_{k-1}$ with true elapsed interval $\Delta_{\mathrm{raw}} = \max(0, t_k - t_{k-1})$ (in hours):
+\begin{align*}
+ h_k^{-} &= \begin{cases}
+   \operatorname{Cell}(x_{\mathrm{flow}}(t_k, c_{k-1}),\, h_{k-1},\, \Delta_{\mathrm{raw}}), & \text{if } h_{k-1}\neq\mathrm{null},\ \Delta_{\mathrm{raw}}>0,\\
+   h_{k-1}, & \text{otherwise},
+ \end{cases}\\
+ h_k &= \begin{cases}
+   h_k^{-}, & \text{if control-only (\texttt{alarm\_started/ended})},\\
+   \operatorname{Cell}(x_{\mathrm{event}}(t_k, c_k),\, h_k^{-},\, 1.0), & \text{otherwise}.
+ \end{cases}
+\end{align*}
+Here $x_{\mathrm{flow}}$ carries zero event pulses/indicators and the \emph{pre-event} thought context $c_{k-1}$, advancing the hidden state strictly through continuous-time decay over $\Delta_{\mathrm{raw}}$ (down to sub-second resolution). The subsequent Jump step mutates factual state and injects the event impulse at a fixed unit step $\Delta_{\mathrm{jump}}=1.0$, decoupling impulse magnitude from inter-event spacing. Read-only probes remain single-step continuous evaluations $\operatorname{Cell}(x_{\mathrm{probe}}(t, c), h_k, t - t_k)$ that leave $h_k$ unmodified.
+
+\paragraph{Contract regressions surfaced during v4.4 development.}
+Integrating \texttt{v4.4.0} into the host regression suite exposed two \emph{new} regressions that had not occurred in \texttt{v4.3.0} (where both checks passed at 0.0275 and 0.9355):
+(i) \textbf{Reflection permission-revocation leakage}: because the unit Jump step encoded reflection urgency inside $h$ while training lacked paired probes with thought availability cleared (revoked permission or already expressed), revoking permission right after reflection still yielded $\hat u_{\mathrm{expr}} = 0.595$--$0.946 > 0.45$ at $\Delta=0$, triggering ungrounded outreach (\texttt{clue\_id=null}) even with memory text hidden; and
+(ii) \textbf{Threshold-ceiling saturation}: under $[0.025, 0.975]$ label smoothing, the higher-capacity 20.5K network converged to peak post-reflection urges of $0.973$--$0.979$, exceeding the host's maximum user-configurable slider ($0.95$) and preventing users from muting outreach. Resolving both required paired readable-vs-revoked training trajectories (\texttt{v4.4.1}) and recalibrated $[0.04, 0.90]$ BCE smoothing (\texttt{v4.4.2}).
+
+\paragraph{Expanded 9-family corpus and data composition.}
+We retain \texttt{v4.3}'s 6 families and add three strictly valence-balanced families (Family 7: 12--26 turn active-chat stability across 20\,s--12\,min gaps; Family 8: symmetric warm/conflict partner reconnect after \texttt{expression\_sent} and unanswered cooldown; Family 9: multi-cycle evening sessions) plus focused boundary trajectories for early-alarm wait survival, extreme-distress hooks, post-reflection solo sharing, and paired readable-vs-revoked reflection probes. The resulting corpus contains 1,700 trajectories and 9,960 probes (1,072 train / 6,292 probes; 314 val / 1,822 probes; 314 test / 1,846 probes). \textbf{We state two methodological caveats explicitly:} first, Family~1 (\texttt{real\_multiturn\_chat}, anchored to CPED and DailyDialog turns with real dyadic gaps) supplies 21.6\% of training probes (1,359 / 6,292) and 21.9\% of test probes (405 / 1,846), whereas the remaining 78.4\% of training probes (4,933 / 6,292) are synthesized from explicit behavioral and psychological dynamics priors; second, affect targets in Families 7--9 apply $\Delta t$-independent jump EMA updates ($v_k = 0.70 p_{v,k} + 0.30 v_{k-1}$ across 20\,s--12\,min gaps), which share Jump-Flow's inductive bias and structurally disadvantage single-step models.
+
+\paragraph{Calibration and local adapter (\texttt{cfc-adapter-v3}).}
+Training uses AdamW (lr $0.008\to 0.0002$, weight decay $0.0015$, 380 epochs, gradient clip 1.0) with Smooth-L1 affect loss (weight 2.5) and masked BCE on urges (weights 1.6 / 1.2) using calibrated targets $[0.04, 0.90]$ so negative states stay below the $0.05$ minimum threshold and positive states stay strictly below the $0.95$ host ceiling. For optional nightly personalization, the frozen base model is paired with an additive outer-layer adapter (\texttt{cfc-adapter-v3}) updating only $3H + 4D + 4$ parameters ($276$ parameters at $H=48, D=32$, or $1.38\%$ of the 20,068-parameter network: \texttt{time\_a}, \texttt{time\_b}, and \texttt{ff2} biases plus output-head parameters) regularized against a 130-trajectory replay pack and guarded by sleep, alarm, dead-silence, and 48-hour anti-spam checks. Across all 1,846 held-out test probes under the exported \texttt{v4.4.2} checkpoint (seed 42), the maximum absolute discrepancy between PyTorch and the pure-Python or TypeScript runtimes is $5.0\times 10^{-5}$ (at the 4-decimal rounding bound).
+
+\subsection{v4.4.2 capacity ablation, matched comparators, and calibration}
+All learned models below are trained from scratch across three seeds (17, 42, 73) on the exact \texttt{v4.4.2} corpus and evaluated on 314 test trajectories (1,846 probes) and seven behavioral/safety gates: (1) test accuracy, (2) partner-wait survival across interleaved alarms/group chats, (3) solo high-reach sharing + group isolation + reflection revocation/ceiling, (4) same-VA reach contrast + extreme distress, (5) 48-hour anti-spam, (6) 276-parameter dynamic local adapter bidirectional personalization, and (7) long-horizon stability + 30-second rapid crisis drop/rebound. Because each gate has corresponding training families in the 9-family corpus, passing 7/7 verifies \emph{in-distribution regression contract compliance} rather than out-of-distribution generalization (tested separately by LOSO in Section~7.5).
+
+\begin{table}[htbp]
+\centering
+\caption{Three-capacity $\times$ three-seed controlled ablation on the final VA-CfC v4.4.2 Jump-Flow corpus (314 test trajectories, 1,846 test probes, seeds 17/42/73). Means and population standard deviations are across three seeds.}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Capacity ($H$/$B$/$D$) & Params & Test VA MAE & Expr Acc & Refl Acc & Combined & 7/7 Gates\\
+\midrule
+\texttt{5.4K} (24/32/16) & 5,428 & 0.0156 $\pm$ 0.0005 & 0.9976 & 1.0000 & 0.0168 $\pm$ 0.0007 & 0/3\\
+\texttt{13.2K} (32/64/24) & 13,228 & 0.0129 $\pm$ 0.0004 & 0.9972 & 1.0000 & 0.0142 $\pm$ 0.0005 & 1/3\\
+\texttt{20.5K} (48/64/32) & 20,068 & \textbf{0.0119 $\pm$ 0.0005} & \textbf{0.9978} & \textbf{1.0000} & \textbf{0.0130 $\pm$ 0.0008} & \textbf{3/3}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Unlike the simpler 6-family single-step \texttt{v4.3.0} task (where \texttt{13.2K} led with 2/3 six-gate passes), the 9-family Jump-Flow task with reflection-revocation gating and dynamic local adaptation shows clear capacity scaling: all three \texttt{5.4K} seeds fail the nightly adapter gate (and two fail solo/revocation gating), \texttt{13.2K} passes 1/3 seeds, and only \texttt{20.5K} ($H=48$) passes all 7/7 gates across 3/3 seeds (exported winner: seed 42, 0.0115 test VA MAE, 0.9983 expression accuracy, 0.0123 combined).
+
+\begin{table}[htbp]
+\centering
+\caption{Architecture, step-rule, and explicit-EMA comparison on the v4.4.2 corpus (3 seeds, 1,846 test probes). Models marked $^\dagger$ use hyperparameters selected independently on the validation split over $\mathrm{lr}\in\{0.0015,0.004,0.008\}\times\mathrm{wd}\in\{0.0005,0.0015\}$ (all chose $\mathrm{lr}=0.008$; Standard CfC chose $\mathrm{wd}=0.0015$, GRU-64 and Single-Step chose $\mathrm{wd}=0.0005$). All 30\,s drop values are 3-seed means. Paired trajectory-weighted bootstrap (314 trajectories, 5,000 resamples, seed 20261215) reports Jump-Flow VA-CfC minus each comparator (negative favors Jump-Flow).}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrrrl}
+\toprule
+Model & Params & VA MAE & Expr Acc & 6-Gate & 30\,s Drop ($V,A$) & $\Delta$MAE (95\% CI)\\
+\midrule
+VA-CfC Jump-Flow & 20,068 & \textbf{0.0119} $\pm$ 0.0005 & \textbf{0.9978} & \textbf{3/3} & $(-0.406, +0.377)$ & ---\\
+Standard CfC (JF)$^\dagger$ & 19,940 & 0.0129 $\pm$ 0.0006 & 0.9965 & 2/3 & $(-0.404, +0.373)$ & $-0.00139$ $[-0.00173,-0.00105]$\\
+GRU + time (JF, $H{=}64$)$^\dagger$ & 19,748 & 0.0154 $\pm$ 0.0007 & 0.9950 & 1/3 & $(-0.396, +0.370)$ & $-0.00398$ $[-0.00462,-0.00336]$\\
+GRU + time (JF, $H{=}48$) & 12,628 & 0.0171 $\pm$ 0.0005 & 0.9948 & 3/3 & $(-0.382, +0.355)$ & $-0.00584$ $[-0.00660,-0.00508]$\\
+VA-CfC Single-Step$^\dagger$ & 20,068 & 0.0261 $\pm$ 0.0014 & 0.9921 & 3/3 & $(-0.341, +0.354)$ & $-0.01071$ $[-0.01230,-0.00924]$\\
+Explicit EMA (val-tuned) & 2 & 0.0455 & --- & --- & --- & $-0.03946$ $[-0.04185,-0.03706]$\\
+Zero state (\texttt{zero\_h}) & 20,068 & 0.1942 & 0.8961 & --- & --- & $-0.17281$ $[-0.18446,-0.16201]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~6 supports four nuanced conclusions:
+(i) \textbf{Jump-Flow vs.\ Single-Step}: at identical parameter count (20,068) and with independent validation tuning ($\mathrm{wd}=0.0005$), single-step VA-CfC passes the 6 behavioral gates (3/3 seeds), yet its test VA MAE remains $2.19\times$ higher (0.0261 vs.\ 0.0119; 95\% CI $[-0.01230, -0.00924]$) and its 30-second crisis drop is shallower ($-0.341$ vs.\ $-0.406$)—with the caveat noted above that Families 7--9 use $\Delta t$-independent jump targets.
+(ii) \textbf{Cell comparison under Jump-Flow}: across the validation grid, lower learning rates ($0.0015, 0.004$) degraded validation error monotonically for all three baselines. Under validation-optimal settings, VA-CfC and \texttt{ncps} Standard CfC achieve virtually identical 30-second crisis drops ($-0.406$ vs.\ $-0.404$), while VA-CfC yields slightly lower VA MAE (0.0119 vs.\ 0.0129) and higher gate reliability (3/3 vs.\ 2/3; Standard CfC seed 73 fails 48-hour anti-spam with 6 sends and solo/revocation gating). Widening GRU+time to match VA-CfC's parameter budget ($H=64$, 19,748 params) and tuning weight decay to $0.0005$ lowers its MAE to 0.0154 ($\Delta = -0.00398$) and restores 48-hour anti-spam across all 3 seeds, yet still passes only 1/3 six-gate runs (seeds 42 and 73 both fail solo/revocation gating).
+(iii) \textbf{Explicit EMA baseline}: a two-parameter validation-tuned explicit EMA with exponential silence decay ($\alpha=0.75$, $\tau=3.0$\,h) achieves strong accuracy on the EMA-like Families 7--9 (0.0192 mean MAE: 0.0121 on Family 7, 0.0146 on Family 9, 0.0310 on Family 8), confirming honestly how close those targets are to an explicit EMA; however, it degrades to 0.0581 MAE on Families 1--6 (0.0455 overall) where non-EMA waiting, reflection, and backoff affect shifts occur, and it cannot predict expression or reflection urges.
+(iv) \textbf{State dependence}: zeroing $h$ degrades VA MAE to 0.1942 and drops expression/reflection accuracy to 0.8961 / 0.8798.
+
+\begin{figure}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}c@{\qquad\quad}c@{}}
+\textbf{(A) Threshold-vs-latency ramp (\texttt{v4.4.2})} & \textbf{(B) Calibration ceiling ablation (seed 42)}\\[3pt]
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$\theta_{\mathrm{expr}}$ & \texttt{reach=0.65} & \texttt{reach=1.00}\\
+\midrule
+0.10 & 16\,min & 13\,min\\
+0.25 & 18\,min & 14\,min\\
+0.45 & 19\,min & 15\,min\\
+0.70 & 20\,min & 16\,min\\
+0.90 & 24\,min & none\\
+0.95 & none & none\\
+\bottomrule
+\end{tabular}
+&
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & $[0.025, 0.975]$ & $[0.04, 0.90]$\\
+\midrule
+Test VA MAE & 0.0115 & 0.0115\\
+Test Expr Acc & 0.9978 & 0.9983\\
+\texttt{refl\_neg\_15m} & 0.973 & 0.897\\
+\texttt{hook\_refl\_15m} & 0.979 & 0.906\\
+\texttt{revoked\_0m} & 0.024 & 0.041\\
+Mute at $\theta=0.95$ & FAIL & PASS\\
+\bottomrule
+\end{tabular}
+\end{tabular}
+\caption{Operational calibration on exported VA-CfC v4.4.2. (A) Lowering the runtime expression threshold smoothly shifts first-contact latency earlier along the learned 13--24\,min ramp, while $\theta_{\mathrm{expr}}=0.95$ cleanly mutes outreach (peak urges 0.9116 / 0.8954; post-reflection urge 0.9072). (B) Recalibrating BCE label smoothing from $[0.025, 0.975]$ to $[0.04, 0.90]$ preserves affect MAE (0.0115) while eliminating ceiling violations above $\theta=0.95$.}
+\end{figure}
+
+Figure~2(A) also clarifies the boundary between runtime thresholds and nightly adapter updates: because the base network's expression urge stays flat near $0.04$ during the initial quiet period before ramping steeply across minutes 13--24, outer-layer adapter updates (\texttt{cfc-adapter-v3}) adjust trigger strength and decay on observed experiences without inventing triggers at unobserved early timestamps; users wishing earlier contact adjust $\theta_{\mathrm{expr}}$ directly.
+
+\subsection{v4.4.2 leave-one-family-out (LOSO) generalization stress test}
+Continuing the stress-test protocol of Sections~5.4 and~6.4, we omit each of the three new v4.4 trajectory families (Families 7--9) and the focused revoked-reflection slice (\texttt{edge\_refl\_revoked}) from both training and validation in turn, retrain 20.5K Jump-Flow VA-CfC (seed 42) on the remaining trajectories, and evaluate on the omitted test probes and all seven behavioral gates.
+
+\begin{table}[htbp]
+\centering
+\caption{Leave-one-family-out (LOSO) evaluation on VA-CfC v4.4.2 (20.5K Jump-Flow, seed 42). Omitted columns measure accuracy strictly on the held-out family's test probes; diagnostic columns inspect the targeted behavior on the full 7-gate suite.}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrrrl}
+\toprule
+Omitted slice & Probes & Omit MAE & Omit Expr & Full MAE & 7-Gate & Key diagnostic\\
+\midrule
+Family 7 (\texttt{long\_active\_chat}) & 192 & 0.0147 & 1.0000 & 0.0119 & 7/7 & 60m+15$\times$30s: $(+0.445, +0.176)$\\
+Family 8 (\texttt{post\_expr\_recovery}) & 173 & 0.0262 & 0.9942 & 0.0128 & 7/7 & post-expr 5$\times$30s: $(+0.454, +0.175)$\\
+Family 9 (\texttt{multi\_cycle\_evening}) & 140 & 0.0181 & 1.0000 & 0.0123 & 7/7 & 30s drop: $(-0.410, +0.391)$\\
+\texttt{edge\_refl\_revoked} & 20 & 0.0595 & \textbf{0.7000} & 0.0121 & \textbf{6/7} & \texttt{revoked\_0m}: 0.483 / 0.869 (FAIL)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~7 draws a sharp structural boundary. Omitting any of the three continuous-dynamics families (Families 7--9) raises omitted-family MAE moderately (0.0147--0.0262 vs.\ 0.0115 in-distribution) while preserving 7/7 gate compliance and full 30-second shock/recovery stability, because Jump-Flow's unit-jump / continuous-flow separation structurally transfers across session lengths and cycles. In contrast, omitting \texttt{edge\_refl\_revoked} causes a sharp contract failure: omitted expression accuracy drops to 0.7000 and revoked-thought probes immediately leak high urges (0.483 after calm reflection, 0.869 after hook+reflection), failing the solo/revocation gate. Host permission invariants do not emerge zero-shot from recurrent dynamics and require explicit contrastive supervision (and runtime guards).
+
+\subsection{Anonymized single-case deployment diagnostic (non-public)}
+To separate the contributions of \emph{data correction} (removing the 2.7:1 negative skew and adding long-horizon/recovery families) from the \emph{Jump-Flow architecture} on real turn spacing, we replayed one anonymized evening event stream from an updated host instance (81 timestamped events with observer pulses; zero raw text or personally identifiable information). In this session, 39 of 80 inter-event gaps (48.8\%) were $\le 60$\,s and 49 of 80 (61.3\%) were $\le 120$\,s (median 65.9\,s). \emph{Because this trace comes from a private deployment log, it cannot be redistributed as a public benchmark and serves strictly as a single-case failure diagnostic.}
+
+\begin{table}[htbp]
+\centering
+\caption{Disentangled anonymized single-case evening replay diagnostic (81 events, 65.9\,s median gap; non-public trace, aggregate statistics only). The Single-Step (v4.4.2 data) row reports 3-seed means to isolate data-correction gains from Jump-Flow's architectural contribution.}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrrrllr}
+\toprule
+Model & Mean $V$ & Mean $A$ & $|\Delta V|$ & $|\Delta A|$ & Warm & Anx. & Shock $(V,A)$ & Rebound $(V,A)$ & $\|h\|$\\
+\midrule
+\texttt{v4.2.0} (15\,m floor) & $+0.161$ & $+0.152$ & 0.134 & 0.116 & 51 & 7 & $(-0.392, +0.386)$ & $(+0.465, +0.195)$ & 1.341\\
+\texttt{v4.3.0} (1\,m, v4.3 data) & $+0.058$ & $-0.049$ & 0.044 & 0.024 & 30 & 0 & $(-0.054, -0.042)$ & $(+0.064, -0.068)$ & 1.955\\
+Single-Step (1\,m, v4.4.2 data) & $+0.125$ & $+0.180$ & 0.114 & 0.090 & 49.7 & 2.7 & $(-0.188, +0.319)$ & $(+0.286, +0.198)$ & 1.897\\
+\texttt{v4.4.2} (Jump-Flow) & $+0.143$ & $+0.128$ & 0.126 & 0.111 & 50 & 5 & $(-0.376, +0.382)$ & $(+0.421, +0.178)$ & 1.758\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~8 separates the two causal factors cleanly. First, retraining single-step VA-CfC on the balanced \texttt{v4.4.2} corpus already recovers most of the global mean valence ($+0.058\to +0.125$), warm-turn count ($30\to 49.7$), and average step magnitude ($|\Delta V|: 0.044\to 0.114$), proving that roughly half of \texttt{v4.3.0}'s collapse stemmed from calibration skew and short training trajectories rather than step rule alone. Second, even with identical \texttt{v4.4.2} data, single-step updating still halves acute sub-minute crisis depth (mean shock $V=-0.188$ vs.\ $-0.376$, with high cross-seed instability ranging from $-0.258$ to $-0.089$, and $\|h\|$ reaching $2.141$ on seed 73) and attenuates warm rebound ($+0.286$ vs.\ $+0.421$). Jump-Flow \texttt{v4.4.2} restores the full shock--rebound amplitude ($-0.376$ to $+0.421$) while preserving true continuous-time decay between events.
+
 \section{Discussion and conclusion}
 \subsection{Limitations and next steps}
-The synthetic targets reflect the generator's assumptions. In the v1 split, only five test trajectories contain positive follow-up labels. The three seeds capture limited training variability. Model sizes differ, and each architecture uses the same optimization schedule without separate hyperparameter searches.
+The synthetic targets reflect the generator's assumptions. In the v1 split, only five test trajectories contain positive follow-up labels. In \texttt{v4.4.2}, although CPED, DailyDialog, and dyadic timing skeletons ground real turn cadence and observer pulse distributions, 78.4\% of training probes remain synthesized from explicit dynamics priors rather than human-labeled continuous affect curves; moreover, Families 7--9 use $\Delta t$-independent jump EMA targets ($0.70 p + 0.30 v$), aligning with Jump-Flow's inductive bias (as confirmed by the 0.0192 explicit-EMA MAE on those families). Strong benchmark accuracy therefore measures fidelity to those priors rather than validated human emotional dynamics. The 7 behavioral gates have matching training slices and measure in-distribution regression compliance; as Table~7 demonstrates, security/permission invariants such as reflection revocation do not generalize zero-shot when their training slice is removed. The three seeds capture limited training variability, and although the v3 comparators received an independent 6-point validation search over learning rate and weight decay (all peaking at the upper $\mathrm{lr}=0.008$ boundary), learning rates above $0.008$ and alternative optimizers were not explored.
 
-The factory checkpoint serves as an implementation reference. Its evaluation cannot provide independent validation of the synthetic labels. Zeroing its state changes the distribution of hidden inputs. A model trained from scratch without memory could behave differently.
+The factory checkpoints serve as implementation references. Their evaluation cannot provide independent validation of the synthetic labels. Zeroing hidden states changes the distribution of hidden inputs; a model trained from scratch without memory could behave differently. The 81-event evening replay in Table~8 is a single non-public deployment diagnostic and cannot substitute for reproducible multi-user evaluation. Likewise, while \texttt{cfc-adapter-v3} passes offline replay-regularized personalization gates, multi-week online stability of 276-parameter nightly adaptation on 48-dimensional Jump-Flow states remains unverified in live longitudinal deployment.
 
-Further evaluation should inspect failure cases and test policies under explicit feedback rules. Human evaluation would require consent, a defensible annotation protocol and measures of interruption cost. A language-model appraisal component could map text to event features, but its calibration and errors would need separate evaluation. Periodic training on collected interactions would also require a data governance plan and a held-out evaluation set. In addition, the two-dimensional valence--arousal representation cannot numerically distinguish high-dominance negative high-arousal states (such as irritation or anger) from low-dominance ones (such as anxiety or fear); extending both the semantic head and continuous-time cell to a three-dimensional valence--arousal--dominance (VAD) space remains future work.
+Further evaluation should inspect failure cases and test policies under explicit feedback rules. Human evaluation would require consent, a defensible annotation protocol and measures of interruption cost. A language-model appraisal component maps text to event features, and its calibration biases (such as the 2.7:1 negative skew observed in CPED/DailyDialog calibration) need ongoing auditing alongside the recurrent engine. In addition, the two-dimensional valence--arousal representation cannot numerically distinguish high-dominance negative high-arousal states (such as irritation or anger) from low-dominance ones (such as anxiety or fear); extending both the appraisal schema and continuous-time cell to a three-dimensional valence--arousal--dominance (VAD) space remains future work.
 
 \subsection{Conclusion}
-On the v1 synthetic corpus, the regular split makes several distinct policies look equally accurate, and removing whole scenario families exposes errors that pooled scores conceal without showing a consistent advantage for the modified cell. On the expanded 18-scenario v4 corpus with unified expression and native zero-clue reflection, the modified continuous-time cell achieves lower affect error and higher zero-clue reflection recall than matched standard CfC, GRU+time and the transitional logistic baseline, while keeping cooldown false positives at zero. Nevertheless, scenario-exclusion stress tests still reveal degradation on omitted low-energy and interrupt templates, and evaluating any proactive scheduler for live conversations will require human evidence regarding interruption cost and conversational preferences.
+On the v1 synthetic corpus, the regular split makes several distinct policies look equally accurate, and removing whole scenario families exposes errors that pooled scores conceal without showing a consistent advantage for the modified cell. On the expanded 18-scenario v4 corpus with unified expression and native zero-clue reflection, the modified continuous-time cell achieves lower affect error and higher zero-clue reflection recall than matched standard CfC, GRU+time and the transitional logistic baseline, while keeping cooldown false positives at zero. Extending the study to live sub-minute chat spacing and long multi-turn sessions in Preprint v3 shows that \texttt{v4.3.0}'s deployment flattening resulted from both calibration/horizon bias and single-step $\Delta_{\min}=1$\,min attenuation. Separating continuous-time inter-event Flow from unit-step liquid Jump transitions (VA-CfC v4.4.2, 20.5K parameters) halves affect MAE relative to validation-tuned matched single-step VA-CfC (0.0119 vs.\ 0.0261), outperforms validation-tuned Jump-Flow standard CfC (0.0129, 2/3 six-gate passes), 19.7K GRU+time (0.0154, 1/3 six-gate passes) and explicit EMA (0.0455), passes 7/7 in-distribution regression gates across 3/3 seeds, and restores acute sub-minute shock--rebound depth on the disentangled 81-event diagnostic. At the same time, LOSO testing confirms that while Jump-Flow affect stability transfers across omitted long-horizon families, permission-revocation gating does not emerge zero-shot. Because most training targets remain dynamics-prior reconstructions, evaluating any proactive scheduler for live conversations will require controlled human evidence regarding interruption cost and conversational preferences.
 
 \section*{Disclosure}
-OpenAI Codex assisted with the v1 study design, baseline implementation, data analysis and initial manuscript preparation. Google Antigravity assisted with the VA-CfC v4 architecture, retraining, evaluation and v2 manuscript revision. All reported experiments used synthetic trajectories and did not include human evaluation.
+OpenAI Codex assisted with the v1 study design, baseline implementation, data analysis and initial manuscript preparation. Google Antigravity assisted with the VA-CfC v4 / v4.3 / v4.4.2 architectures, retraining, deployment failure analysis, comparator benchmarks and Preprint v2--v3 manuscript revisions. All benchmark datasets use synthetic or dynamics-prior trajectories, the single-case evening diagnostic reports only anonymized aggregate statistics with no raw text, and no controlled human evaluation was conducted.
 \begin{thebibliography}{9}
 \bibitem{hasani} R. Hasani et al. Closed-form Continuous-time Neural Models. 2021. \url{https://arxiv.org/abs/2106.13898}.
 \bibitem{cho} K. Cho et al. Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation. 2014. \url{https://arxiv.org/abs/1406.1078}.
+\bibitem{li2017} Y. Li et al. DailyDialog: A Manually Labelled Multi-turn Dialogue Dataset. IJCNLP 2017. \url{https://aclanthology.org/I17-1099/}.
+\bibitem{chen2022} Y. Chen et al. CPED: A Large-Scale Chinese Personalized and Emotional Dialogue Dataset for Conversational AI. 2022. \url{https://arxiv.org/abs/2205.14727}.
 \bibitem{liu} X. B. Liu et al. Proactive Conversational Agents with Inner Thoughts. 2025. \url{https://arxiv.org/abs/2501.00383v2}.
 \bibitem{subaharan} S. Subaharan. Controlling Long-Horizon Behavior in Language Model Agents with Explicit State Dynamics. 2026. \url{https://arxiv.org/abs/2601.16087}.
 \bibitem{wang} R. Wang et al. When Should AI Chime In? Benchmarking Timely Contribution of Proactive Agents in Multi-Party Chat. 2026. \url{https://arxiv.org/abs/2610.25896}.
